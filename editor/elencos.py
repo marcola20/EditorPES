@@ -48,6 +48,26 @@ class Elenco:
         usadas = {v[1] for v in self.vagas}
         return next(n for n in list(range(2, 100)) + [1] if n not in usadas)
 
+    def definir_camisas(self, desejado):
+        """desejado = {pid: camisa}. Quem está no elenco recebe a camisa pedida; quem não veio no pedido e ficou
+        com um número repetido ganha um livre. Devolve [(pid, de, para)] do que mudou."""
+        desejado = {p: n for p, n in desejado.items() if p in self.ids and 1 <= n <= 99}
+        if len(set(desejado.values())) != len(desejado):
+            raise ErroElenco(f"time {self.tid}: camisa repetida no pedido")
+        antes = {v[0]: v[1] for v in self.vagas}
+        for v in self.vagas:
+            if v[0] in desejado:
+                v[1] = desejado[v[0]]
+        usados = set(desejado.values())
+        for v in self.vagas:
+            if v[0] in desejado:
+                continue
+            if v[1] in usados or not 1 <= v[1] <= 99:
+                v[1] = next(n for n in list(range(2, 100)) + [1]
+                            if n not in usados and n not in {x[1] for x in self.vagas if x[0] not in desejado})
+            usados.add(v[1])
+        return [(v[0], antes[v[0]], v[1]) for v in self.vagas if antes[v[0]] != v[1]]
+
     def substituir(self, sai, entra):
         """O que entra ocupa a vaga (e a camisa, e o lugar na escalação) de quem sai."""
         k = self.ids.index(sai)
@@ -94,6 +114,9 @@ class Elenco:
             raise ErroElenco(f"time {self.tid}: capitão/batedor aponta para vaga inexistente")
         if len(set(self.ids)) != n:
             raise ErroElenco(f"time {self.tid}: jogador repetido")
+        nums = [v[1] for v in self.vagas]
+        if len(set(nums)) != n:
+            raise ErroElenco(f"time {self.tid}: camisa repetida")
 
     def gravar(self, data):
         self.validar()

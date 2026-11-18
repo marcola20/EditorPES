@@ -117,6 +117,13 @@ class Site:
             raise ErroSite("Sem token do site (dados/site.json).")
         return self._pedir("POST", "/api/admin/pes/sincronizar", {"aplicadas": aplicadas, "atributos": atributos})
 
+    def enviar_camisas(self, itens):
+        """itens = [{"playerId", "numero"}] com as camisas do jogo. O site só preenche quem ainda não tem número
+        (nunca troca o que o técnico escolheu). -> {gravados, jaTinham, iguais, conflitos}"""
+        if not self.token:
+            raise ErroSite("Sem token do site (dados/site.json).")
+        return self._pedir("PUT", "/api/admin/pes/camisas", itens)
+
     def jogadores(self):
         """Lista resumida de todos os jogadores (paginada de 100 em 100)."""
         todos, pagina = [], 1

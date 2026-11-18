@@ -362,6 +362,8 @@ class App(tk.Tk):
             side="right", padx=(0, 8))
         ttk.Button(topo, text="Enviar atributos ao site…", command=self.enviar_atributos_ao_site).pack(
             side="right", padx=(0, 8))
+        ttk.Button(topo, text="Enviar camisas ao site…", command=self.enviar_camisas_ao_site).pack(
+            side="right", padx=(0, 8))
         ttk.Button(topo, text="Ajustar todos pelo site…", command=self.ajustar_todos).pack(side="right", padx=8)
         self.lbl_jogo = tk.Label(topo, text="", padx=10, pady=3, font=("Segoe UI Semibold", 9))
         self.lbl_jogo.pack(side="right", padx=8)
@@ -669,6 +671,10 @@ class App(tk.Tk):
                 res["aposentados"] = s.buscar_aposentados()
             except Exception:  # noqa: BLE001 - site sem a parte de aposentadoria: segue sem
                 res["aposentados"] = []
+            try:
+                res["elencos"] = s.buscar_elencos_do_site()
+            except Exception:  # noqa: BLE001 - sem as camisas do site desta vez
+                res["elencos"] = []
 
         th = threading.Thread(target=rodar, daemon=True)
         th.start()
@@ -687,6 +693,7 @@ class App(tk.Tk):
                 self.modo = ("evolucoes", None)
             idades, avisos_idade = self.sessao.aplicar_idades_do_site()
             saidas, avisos_apos = self.sessao.aplicar_aposentados(res.get("aposentados", []))
+            camisas, avisos_cam = self.sessao.aplicar_camisas_do_site(res.get("elencos", []))
             self._refazer_lista()
             if self.pid is not None:
                 self._preencher(self.pid)
@@ -697,6 +704,8 @@ class App(tk.Tk):
                 self._avisar_idades(idades, avisos_idade)
             if saidas or avisos_apos:
                 self._avisar_aposentados(saidas, avisos_apos)
+            if camisas or avisos_cam:
+                self._avisar_camisas(camisas, avisos_cam)
 
         esperar()
 
@@ -712,6 +721,50 @@ class App(tk.Tk):
         if avisos:
             texto += ("\n\n" if texto else "") + "Não consegui aplicar:\n" + "\n".join(avisos)
         messagebox.showinfo("Aposentados do site", texto, parent=self)
+
+    def _avisar_camisas(self, camisas, avisos):
+        linhas = [f"• {time}: {nome} {de if de else 'sem número'} → {para}" for time, nome, de, para in camisas[:20]]
+        if len(camisas) > 20:
+            linhas.append(f"… e mais {len(camisas) - 20}")
+        texto = ""
+        if camisas:
+            texto = (f"Os técnicos mudaram {len(camisas)} camisa(s) no site:\n\n" + "\n".join(linhas) +
+                     "\n\nJá deixei os números prontos (quem estava com um desses números no jogo ganha outro livre). "
+                     "Clique em “Gravar alterações”.")
+        if avisos:
+            texto += ("\n\n" if texto else "") + "\n".join(avisos)
+        messagebox.showinfo("Camisas do site", texto, parent=self)
+
+    def enviar_camisas_ao_site(self):
+        """Manda ao site os números das camisas que estão no jogo. O site só preenche quem ainda não tem número."""
+        if not self.carregado:
+            return
+        if not messagebox.askyesno(
+                "Enviar camisas ao site",
+                "Mandar ao site os números das camisas que estão no jogo (save gravado)?\n\n"
+                "Só entra quem ainda não tem número no site e só se o número estiver livre no time: o que os técnicos "
+                "já escolheram na aba Camisas não muda. Jogador que no jogo está em outro clube fica sem número.",
+                parent=self):
+            return
+
+        def depois(r):
+            r = r or {}
+            texto = f"{r.get('gravados', 0)} camisa(s) gravadas no site."
+            if r.get("iguais"):
+                texto += f"\n{r['iguais']} já estavam iguais."
+            if r.get("jaTinham"):
+                texto += f"\n{r['jaTinham']} já tinham outro número escolhido no site (não mexi)."
+            if r.get("outroClube"):
+                texto += (f"\n{r['outroClube']} estão em outro clube no jogo (transferência ainda não gravada): "
+                          f"ficaram sem número.")
+            conflitos = r.get("conflitos") or []
+            if conflitos:
+                texto += "\n\nNúmero já ocupado no time:\n" + "\n".join("• " + c for c in conflitos[:20])
+                if len(conflitos) > 20:
+                    texto += f"\n… e mais {len(conflitos) - 20}"
+            messagebox.showinfo("Enviar camisas ao site", texto, parent=self)
+
+        self._em_segundo_plano("Mandando as camisas do jogo ao site…", self.sessao.enviar_camisas_ao_site, depois)
 
     def _avisar_idades(self, idades, avisos):
         linhas = [f"• {nome}: {de} → {para}" for _, nome, de, para in idades[:15]]
@@ -1335,6 +1388,8 @@ class App(tk.Tk):
         if idades:
             exemplos = ", ".join(f"{s.jogadores[p].nome} {s.jogadores[p].idade}→{i}" for p, i in idades[:5])
             linhas.append(f"• Idade do site em {len(idades)} jogador(es): {exemplos}" + ("…" if len(idades) > 5 else ""))
+        if s.camisas:
+            linhas.append(f"• Camisas do site: {len(s.pids_camisas())} jogador(es) em {len(s.camisas)} time(s)")
         aberto = ", ".join(self._jogo_aberto)
         pergunta = (f"Gravar {s.total_pendentes()} jogador(es)?\n\n" + "\n".join(linhas) +
                     f"\n\nAntes de gravar faço backup do EDIT e do Player.bin em\n{s.cfg.backups}")
@@ -1377,6 +1432,8 @@ class App(tk.Tk):
                 partes.append(f"{len(info['evolucoes'])} evolução(ões) da venda rápida foram para o jogo.")
             if info and info.get("idades"):
                 partes.append(f"Idade do site gravada em {info['idades']} jogador(es).")
+            if info and info.get("camisas"):
+                partes.append(f"{info['camisas']} camisa(s) trocadas nos elencos.")
             if erro_sinc is not None:
                 partes.append(f"Não consegui avisar o site agora ({erro_sinc}). Fica anotado: aviso na próxima vez "
                               f"que o editor abrir.")

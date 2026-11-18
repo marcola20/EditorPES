@@ -51,6 +51,7 @@ class Sessao:
             self.times = ler_times(descomprimir_pesdb(f.read()))
         self.elencos, self.offs_elencos = ler_elencos(self.data)
         self.transferencias = []   # [(pid, tid destino)] pendentes
+        self.camisas = {}          # tid -> {pid: camisa} pedidas pelo site (aba Camisas), pendentes
         self.selecoes = set(range(1, 100)) | set(range(1000, 1100)) | {1550, 1551}
         if os.path.exists(cfg.selecoes):
             with open(cfg.selecoes, encoding="utf-8") as f:
@@ -421,7 +422,15 @@ class Sessao:
     def total_pendentes(self):
         """Jogadores com alguma coisa esperando gravar (atributos, campos como a idade ou saída de clube)."""
         transferidos = {pid for pid, _ in getattr(self, "transferencias", [])}
-        return len(set(self.pendentes) | set(self.campos_pendentes) | transferidos)
+        return len(set(self.pendentes) | set(self.campos_pendentes) | transferidos | set(self.pids_camisas()))
+
+    def pids_camisas(self):
+        """Quem muda de camisa pelo site (só quem já está no clube no jogo com outro número ou chega nele)."""
+        out = []
+        for tid, pedido in getattr(self, "camisas", {}).items():
+            atual = dict(self.elencos.get(tid, []))
+            out += [p for p, n in pedido.items() if atual.get(p) != n]
+        return out
 
     # ------------------------------------------------------------ aposentados do site
 
@@ -456,6 +465,92 @@ class Sessao:
         if lista is None:
             raise ErroSite("O site não tem a lista de jogadores com ID do PES (/api/admin/pes/ligacoes).")
         return lista
+
+    # ------------------------------------------------------------ camisas (aba Camisas do site)
+
+    def _clubes_dos_times_do_site(self, lista):
+        """nome do time no site -> tid do clube no jogo. Vale o referencia/site_times.json; time que não está lá
+        usa o clube do jogo onde está a maioria dos jogadores dele (pelo menos metade)."""
+        try:
+            with open(self.cfg.site_times, encoding="utf-8") as f:
+                mapa = dict(json.load(f).get("times", {}))
+        except (OSError, ValueError):
+            mapa = {}
+        contagem, total = {}, {}
+        for j in lista:
+            time, pid = j.get("teamName"), j.get("pesId")
+            if not time or time in mapa:
+                continue
+            total[time] = total.get(time, 0) + 1
+            for t in self.times_do.get(pid, []):
+                if t not in self.selecoes:
+                    contagem.setdefault(time, {}).setdefault(t, 0)
+                    contagem[time][t] += 1
+        for time, c in contagem.items():
+            tid, n = max(c.items(), key=lambda x: x[1])
+            if n * 2 >= total[time]:
+                mapa[time] = tid
+        return mapa
+
+    def camisas_do_jogo(self, lista):
+        """Para "Enviar camisas ao site": [{playerId, numero}] de quem está no clube do jogo do time dele no site.
+        lista = /api/admin/pes/ligacoes. Devolve (itens, quantos ficaram de fora por estar em outro clube no jogo)."""
+        clubes = self._clubes_dos_times_do_site(lista)
+        itens, fora = [], 0
+        for j in lista:
+            tid = clubes.get(j.get("teamName"))
+            pid = j.get("pesId")
+            if tid is None or pid is None:
+                continue
+            numero = dict(self.elencos.get(tid, [])).get(pid)
+            if numero and 1 <= numero <= 99:
+                itens.append({"playerId": j["playerId"], "numero": numero})
+            else:
+                fora += 1
+        return itens, fora
+
+    def enviar_camisas_ao_site(self):
+        """Baixa a lista do site e manda as camisas que estão no save (o site só preenche quem não tem número)."""
+        from .site_api import Site
+        lista = self.buscar_elencos_do_site()
+        itens, fora = self.camisas_do_jogo(lista)
+        r = Site.de_config(self.cfg).enviar_camisas(itens) or {}
+        r["outroClube"] = fora
+        return r
+
+    def aplicar_camisas_do_site(self, lista):
+        """Os números que os técnicos escolheram no site vão para os elencos do jogo (fica pendente, vai ao gravar).
+        Só nos times do site ligados a um clube do jogo e só para quem está nesse clube no jogo (ou chegando nele
+        por transferência pendente). Devolve (mudancas [(time, nome, de, para)], avisos)."""
+        clubes = self._clubes_dos_times_do_site(lista)
+        destino = dict(self.transferencias)
+        pedidos, avisos = {}, []
+        for j in lista:
+            tid, pid, numero = clubes.get(j.get("teamName")), j.get("pesId"), j.get("numeroCamisa")
+            if tid is None or pid is None or not numero:
+                continue
+            fica = tid in self.times_do.get(pid, []) and destino.get(pid, tid) == tid
+            if not fica and destino.get(pid) != tid:
+                continue   # ainda em outro clube no jogo: vai quando a transferência for feita
+            pedidos.setdefault(tid, {})[pid] = numero
+        self.camisas, mudancas = {}, []
+        for tid, pedido in pedidos.items():
+            atual = dict(self.elencos.get(tid, []))
+            if all(atual.get(p) == n for p, n in pedido.items()):
+                continue
+            self.camisas[tid] = pedido
+            nome = self.times.get(tid, str(tid))
+            for p, n in pedido.items():
+                if atual.get(p) != n and p in self.jogadores:
+                    mudancas.append((nome, self.jogadores[p].nome, atual.get(p), n))
+        if self.camisas:   # confere numa cópia: número repetido ou elenco estranho não pode estragar o save
+            try:
+                self.montar_novos()
+            except ErroElenco as e:
+                self.camisas = {}
+                avisos.append(f"Não apliquei as camisas: {e}")
+                mudancas = []
+        return mudancas, avisos
 
     def conferir_transferencias(self, lista):
         """Compara os elencos dos times do site (referencia/site_times.json) com os do jogo: cada um desses times
@@ -641,18 +736,26 @@ class Sessao:
             self.mudancas_elencos = aplicar_transferencias(
                 data, self.offs_elencos, self.transferencias, self.times_do, self.selecoes,
                 lambda pid: self.jogadores[pid].pos if pid in self.jogadores else -1)
+        self.mudancas_camisas = []
+        if self.camisas:   # depois das transferências: quem chegou também recebe a camisa do site
+            elencos = abrir_elencos(data, self.offs_elencos)
+            for tid, pedido in self.camisas.items():
+                if tid in elencos:
+                    self.mudancas_camisas += elencos[tid].definir_camisas(pedido)
+                    elencos[tid].gravar(data)
         return data, banco
 
     def gravar(self):
         data, banco = self.montar_novos()
         extra = []
-        if self.transferencias:
+        if self.transferencias or self.camisas:
             extra = [(INICIO_ELENCOS, fim_elencos(self.offs_elencos)),
                      (INICIO_TATICAS, fim_taticas(self.offs_elencos))]
         info = gravacao.gravar(self.cfg, self.save_raw, self.data, data, self.banco_raw, self.banco, banco,
                                regioes_extra=extra)
         info["elencos"] = self.mudancas_elencos
         info["idades"] = sum("idade" in c for c in self.campos_pendentes.values())
+        info["camisas"] = len(self.mudancas_camisas)
         # o que foi para o save e o site precisa saber (confirmado em sincronizar_site)
         gravadas = self.evo_local.setdefault("gravadas", {})
         for eid, e in self.evolucoes.items():
@@ -684,6 +787,7 @@ class Sessao:
         evolucoes = dict(self.evolucoes)
         transferencias = list(self.transferencias)   # elencos: refeitos sobre o que o jogo gravou
         tinha_idades = any("idade" in c for c in self.campos_pendentes.values())
+        camisas = dict(self.camisas)   # espelho do site: vale de novo sobre o que o jogo gravou
         antes = {pid: list(self.jogadores[pid].atributos) for pid in pendentes}
         self.carregar()
         conflitos = []
@@ -696,6 +800,7 @@ class Sessao:
         if tinha_idades:  # espelho do site: é só copiar de novo sobre o que o jogo gravou
             self.aplicar_idades_do_site()
         self.transferencias = transferencias
+        self.camisas = camisas
         return (self.gravar() if self.total_pendentes() else None), conflitos
 
     # ------------------------------------------------------------ evoluções do site (venda rápida)
