@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Segredo: token de admin do site Fc25_Draft
+dados/site.json
+
+# Caches, logs e cópias de segurança (regeráveis ou já cobertos pelo git)
+dados/site_cache.json
+dados/pesdb/
+dados/*_backup_*.json
+*.log
+backup-editor-*/
+
+# Dados binários do jogo (Konami), grandes: ficam só no disco
+referencia/*.dat
+referencia/*.bin

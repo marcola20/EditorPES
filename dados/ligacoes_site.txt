@@ -1,0 +1,683 @@
+Ligação site <-> PES prevista pela regra do site — site baixado em 2026-09-28T15:39:15
+985 jogadores: 716 seguros · 174 por desempate · 1 ERRADOS (conferidos) · 2 colisões · 94 sem ligação
+
+== ERRADOS: diferente do ID conferido em site_rosters.tsv (1) ==
+  site #1314 Coutinho (Meia Atacante, 17a, ovr 86, Cruzeiro)
+      site ligaria a PES 14433 Coutinho (MEI, 24a, Criciúma)
+      certo é      PES 42641 Philippe Coutinho (MEI, 17a, Cruzeiro)
+
+== COLISÕES: dois jogadores do site no mesmo ID do PES (2) ==
+  PES 35882 Mauro Zárate (SA, 21a, SS Lazio) <- site #1504 Mauro Zárate (Centroavante, 22a, ovr 78, sem time) | site #1562 Mauro Zárate (Segundo Atacante, 22a, ovr 78, sem time)
+  PES 5821 Ricardo Osorio (LD, 28a, VfB Stuttgart) <- site #1127 Ricardo Osorio (Lateral Direito, 29a, ovr 77, sem time) | site #1004 Ricardo Osorio (Zagueiro, 29a, ovr 77, sem time)
+
+== POR DESEMPATE (havia homônimos no PES; conferir) (174) ==
+  site #937 Adailton (Zagueiro, 26a, ovr 75, sem time) -> PES 68659 Adailton (ZAG, 25a, sem time) [desempate por posição/idade]
+      outro: PES 36668 Adaílton (SA, 31a, Bologna)
+      outro: PES 61139 Adailton (MEI, 18a, sem time)
+  site #1452 Adriano (Centroavante, 27a, ovr 88, Coritiba) -> PES 136057 Adriano (CA, 27a, Coritiba) [desempate por posição/idade]
+      outro: PES 2278 Adriano (CA, 29a, FC Porto)
+      outro: PES 8907 Adriano (LD, 26a, AS Monaco)
+      outro: PES 14399 Adriano (VOL, 29a, CA Bragantino)
+      outro: PES 15560 Adriano (ME, 26a, sem time)
+  site #1035 Adriano (Lateral Esquerdo, 25a, ovr 78, sem time) -> PES 30238 Adriano (LE, 24a, Sevilla) [desempate por posição/idade]
+      outro: PES 2278 Adriano (CA, 29a, FC Porto)
+      outro: PES 8907 Adriano (LD, 26a, AS Monaco)
+      outro: PES 14399 Adriano (VOL, 29a, CA Bragantino)
+      outro: PES 15560 Adriano (ME, 26a, sem time)
+  site #1102 Adriano (Lateral Direito, 27a, ovr 76, sem time) -> PES 8907 Adriano (LD, 26a, AS Monaco) [desempate por posição/idade]
+      outro: PES 2278 Adriano (CA, 29a, FC Porto)
+      outro: PES 14399 Adriano (VOL, 29a, CA Bragantino)
+      outro: PES 15560 Adriano (ME, 26a, sem time)
+      outro: PES 30238 Adriano (LE, 24a, Sevilla)
+  site #1196 Adílson (Volante, 22a, ovr 76, sem time) -> PES 115369 Adílson (VOL, 21a, sem time) [desempate por posição/idade]
+      outro: PES 14157 Adílson (LE, 27a, Bahia)
+      outro: PES 14168 Adílson (GOL, 34a, Ceará)
+      outro: PES 63110 Adilson (LE, 32a, FC Seoul)
+  site #830 Agenor (Goleiro, 20a, ovr 75, sem time) -> PES 38293 Agenor (GOL, 19a, sem time) [desempate por posição/idade]
+      outro: PES 14225 Agenor (VOL, 27a, Goiás)
+  site #1435 Alan (Ponta Direita, 30a, ovr 79, sem time) -> PES 32440 Alan (PD, 29a, SC Braga) [desempate por posição/idade]
+      outro: PES 14292 Alan (ZAG, 30a, ABC)
+      outro: PES 58629 Alan (CA, 19a, sem time)
+  site #1482 Alan (Centroavante, 20a, ovr 77, sem time) -> PES 58629 Alan (CA, 19a, sem time) [desempate por posição/idade]
+      outro: PES 14292 Alan (ZAG, 30a, ABC)
+      outro: PES 32440 Alan (PD, 29a, SC Braga)
+  site #1105 Alessandro (Lateral Direito, 32a, ovr 75, sem time) -> PES 46407 Alessandro (LD, 31a, sem time) [desempate por posição/idade]
+      outro: PES 971 ALESSANDRO (SA, 34a, sem time)
+      outro: PES 5737 Alessandro (LD, 29a, sem time)
+      outro: PES 45635 Alessandro (GOL, 20a, sem time)
+      outro: PES 63744 Alessandro (CA, 26a, Albirex Niigata)
+  site #1289 Alex (Meia Atacante, 29a, ovr 84, Juventude) -> PES 36253 Alex (MEI, 28a, EC Juventude) [desempate por posição/idade]
+      outro: PES 183 Alex (ME, 31a, Urawa Red Diamonds)
+      outro: PES 5369 Alex (ME, 25a, Kashiwa Reysol)
+      outro: PES 5672 Alex (LD, 29a, VfL Wolfsburg)
+      outro: PES 7103 Alex (ZAG, 27a, Flamengo)
+  site #875 Alex (Zagueiro, 27a, ovr 84, Flamengo) -> PES 7103 Alex (ZAG, 27a, Flamengo) [desempate por posição/idade]
+      outro: PES 183 Alex (ME, 31a, Urawa Red Diamonds)
+      outro: PES 5369 Alex (ME, 25a, Kashiwa Reysol)
+      outro: PES 5672 Alex (LD, 29a, VfL Wolfsburg)
+      outro: PES 35266 ALEX (CA, 19a, sem time)
+  site #1070 Alex Sandro (Lateral Esquerdo, 18a, ovr 84, Paraná) -> PES 43985 Alex Sandro (LE, 18a, Paraná) [desempate por posição/idade]
+      outro: PES 14432 Alex Sandro (MC, 32a, Criciúma)
+  site #1245 Anderson (Meia de Ligação, 21a, ovr 84, sem time) -> PES 32441 Anderson (MC, 21a, EC Juventude) [desempate por posição/idade]
+      outro: PES 14558 Anderson (LE, 26a, CRB)
+      outro: PES 15031 Anderson (CA, 30a, Consadole Sapporo)
+      outro: PES 68234 Anderson (CA, 25a, Eskişehirspor)
+      outro: PES 116194 Anderson (GOL, 25a, sem time)
+  site #1311 Andrezinho (Meia Atacante, 26a, ovr 75, sem time) -> PES 37518 Andrezinho (MEI, 25a, sem time) [desempate por posição/idade]
+      outro: PES 14275 Andrezinho (LE, 23a, São Caetano)
+      outro: PES 65662 Andrézinho (LD, 27a, Vitória Guimarães SC)
+  site #885 André Dias (Zagueiro, 30a, ovr 84, sem time) -> PES 34029 André Dias (ZAG, 30a, Goiás) [desempate por posição/idade]
+      outro: PES 4976 André Dias (CA, 27a, Al Ain FC)
+  site #1036 André Santos (Lateral Esquerdo, 26a, ovr 85, São Paulo) -> PES 40428 André Santos (LE, 26a, São Paulo) [desempate por posição/idade]
+      outro: PES 42303 André Santos (VOL, 19a, União de Leiria)
+  site #896 Betão (Zagueiro, 26a, ovr 85, Juventude) -> PES 33316 Betão (ZAG, 26a, EC Juventude) [desempate por posição/idade]
+      outro: PES 14413 Betão (CA, 21a, CA Bragantino)
+  site #1461 Borges (Centroavante, 29a, ovr 84, sem time) -> PES 15331 Borges (CA, 29a, sem time) [desempate por posição/idade]
+      outro: PES 138117 BORGES (CA, 17a, sem time)
+  site #828 Bosco (Goleiro, 35a, ovr 75, São Paulo) -> PES 33635 Bosco (GOL, 35a, São Paulo) [desempate por posição/idade]
+      outro: PES 14296 Bosco (LD, 28a, ABC)
+  site #1654 Bruno Alves (Zagueiro, 28a, ovr 86, sem time) -> PES 9060 Bruno Alves (ZAG, 28a, Goiás) [desempate por posição/idade]
+      outro: PES 62013 Bruno Alves (ZAG, 17a, sem time)
+  site #934 Bruno Alves (Zagueiro, 18a, ovr 75, sem time) -> PES 62013 Bruno Alves (ZAG, 17a, sem time) [desempate por posição/idade]
+      outro: PES 9060 Bruno Alves (ZAG, 28a, Goiás)
+  site #1388 Bruno Henrique (Ponta Esquerda, 19a, ovr 82, sem time) -> PES 106609 Bruno Henrique (PE, 19a, América-RN) [desempate por posição/idade]
+      outro: PES 60776 Bruno Henrique (VOL, 19a, sem time)
+  site #1182 Bruno Henrique (Volante, 20a, ovr 78, sem time) -> PES 60776 Bruno Henrique (VOL, 19a, sem time) [desempate por posição/idade]
+      outro: PES 106609 Bruno Henrique (PE, 19a, América-RN)
+  site #1473 Bruno Moraes (Centroavante, 26a, ovr 78, sem time) -> PES 5725 Bruno Moraes (CA, 25a, Vitória de Setúbal) [desempate por posição/idade]
+      outro: PES 60777 Bruno Moraes (CA, 19a, Santo André)
+  site #1194 Bruno Soares (Volante, 28a, ovr 76, sem time) -> PES 68642 Bruno Soares (VOL, 27a, Portuguesa) [desempate por posição/idade]
+      outro: PES 129830 Bruno Soares (ZAG, 20a, sem time)
+  site #1295 Carlos Alberto (Meia Atacante, 25a, ovr 79, sem time) -> PES 6325 Carlos Alberto (MEI, 24a, sem time) [desempate por posição/idade]
+      outro: PES 68176 Carlos Alberto (LE, 28a, Denizlispor)
+      outro: PES 68486 Carlos Alberto (LD, 30a, sem time)
+      outro: PES 68643 Carlos Alberto (VOL, 27a, Portuguesa)
+  site #1309 Carlos Eduardo (Meia Atacante, 20a, ovr 76, sem time) -> PES 46431 Carlos Eduardo (MEI, 19a, sem time) [desempate por posição/idade]
+      outro: PES 14192 Carlos Eduardo (ZAG, 28a, América-RN)
+      outro: PES 40724 Carlos Eduardo (MEI, 21a, TSG Hoffenheim)
+      outro: PES 75889 Carlos Eduardo (VOL, 23a, Avaí)
+  site #1678 Cesc Fàbregas (Meia de Ligação, 22a, ovr 87, Palmeiras) -> PES 7959 Cesc Fàbregas (MC, 22a, Palmeiras) [desempate por posição/idade]
+      outro: PES 137012 CESC FABREGAS (CA, 17a, sem time)
+  site #899 Chicão (Zagueiro, 28a, ovr 83, Flamengo) -> PES 41192 Chicão (ZAG, 28a, Flamengo) [desempate por posição/idade]
+      outro: PES 14181 Chicão (VOL, 27a, Ceará)
+  site #1082 Cicinho (Lateral Direito, 29a, ovr 84, Sport) -> PES 30376 Cicinho (LD, 29a, Sport) [desempate por posição/idade]
+      outro: PES 46092 Cicinho (LD, 22a, Santo André)
+      outro: PES 46351 Cicinho (LD, 20a, sem time)
+  site #876 Cris (Zagueiro, 32a, ovr 83, Grêmio) -> PES 3268 Cris (ZAG, 32a, Grêmio) [desempate por posição/idade]
+      outro: PES 14384 Cris (ZAG, 29a, CA Bragantino)
+      outro: PES 44910 Cris (VOL, 24a, Académica de Coimbra)
+  site #810 Cássio (Goleiro, 22a, ovr 82, Paraná) -> PES 36943 Cássio (GOL, 22a, Paraná) [desempate por posição/idade]
+      outro: PES 43581 Cássio (CA, 25a, União de Leiria)
+      outro: PES 44145 Cássio (GOL, 28a, Paços de Ferreira)
+      outro: PES 68564 Cássio (ZAG, 22a, sem time)
+      outro: PES 71350 Cássio (ZAG, 28a, Adelaide United)
+  site #1258 Cícero (Meia de Ligação, 25a, ovr 77, sem time) -> PES 45955 Cícero (MC, 24a, sem time) [desempate por posição/idade]
+      outro: PES 44226 Cícero (CA, 22a, Vitória Guimarães SC)
+  site #1291 Danilo (Meia Atacante, 30a, ovr 80, Vasco) -> PES 30385 Danilo (MEI, 29a, Vasco) [desempate por posição/idade]
+      outro: PES 43989 Danilo (LD, 18a, Grêmio)
+      outro: PES 45061 Danilo (ZAG, 24a, Atlético Paranaense)
+      outro: PES 72414 Danilo (GOL, 26a, Equatorial Guinea)
+      outro: PES 101468 Danilo (CA, 17a, sem time)
+  site #1137 Danilo (Lateral Direito, 18a, ovr 80, Grêmio) -> PES 43989 Danilo (LD, 18a, Grêmio) [desempate por posição/idade]
+      outro: PES 30385 Danilo (MEI, 29a, Vasco)
+      outro: PES 45061 Danilo (ZAG, 24a, Atlético Paranaense)
+      outro: PES 72414 Danilo (GOL, 26a, Equatorial Guinea)
+      outro: PES 101468 Danilo (CA, 17a, sem time)
+  site #922 Danilo (Zagueiro, 25a, ovr 76, sem time) -> PES 45061 Danilo (ZAG, 24a, Atlético Paranaense) [desempate por posição/idade]
+      outro: PES 30385 Danilo (MEI, 29a, Vasco)
+      outro: PES 43989 Danilo (LD, 18a, Grêmio)
+      outro: PES 72414 Danilo (GOL, 26a, Equatorial Guinea)
+      outro: PES 101468 Danilo (CA, 17a, sem time)
+  site #1780 David Beckham (Meia Atacante, 34a, ovr 91, sem time) -> PES 84 David Beckham (MEI, 34a, Gama) [desempate por posição/idade]
+      outro: PES 815 David Beckham (MD, 33a, LA Galaxy)
+  site #1751 David Silva (Meia Atacante, 23a, ovr 85, Grêmio) -> PES 33237 David Silva (MEI, 22a, Grêmio) [desempate por posição/idade]
+      outro: PES 76153 David Silva (ME, 22a, CSKA Sofia)
+  site #881 Dedé (Zagueiro, 21a, ovr 81, Internacional) -> PES 45640 Dedé (ZAG, 21a, Inter) [desempate por posição/idade]
+      outro: PES 2213 Dedê (LE, 30a, Borussia Dortmund)
+      outro: PES 14179 Dedé (VOL, 21a, Ceará)
+      outro: PES 14276 Dedê (LD, 23a, São Caetano)
+      outro: PES 37735 Dédé (PD, 24a, sem time)
+  site #1186 Dedé (Volante, 22a, ovr 76, sem time) -> PES 14179 Dedé (VOL, 21a, Ceará) [desempate por posição/idade]
+      outro: PES 2213 Dedê (LE, 30a, Borussia Dortmund)
+      outro: PES 14276 Dedê (LD, 23a, São Caetano)
+      outro: PES 37735 Dédé (PD, 24a, sem time)
+      outro: PES 45640 Dedé (ZAG, 21a, Inter)
+  site #1034 Dedê (Lateral Esquerdo, 31a, ovr 78, sem time) -> PES 2213 Dedê (LE, 30a, Borussia Dortmund) [desempate por posição/idade]
+      outro: PES 14179 Dedé (VOL, 21a, Ceará)
+      outro: PES 14276 Dedê (LD, 23a, São Caetano)
+      outro: PES 37735 Dédé (PD, 24a, sem time)
+      outro: PES 45640 Dedé (ZAG, 21a, Inter)
+  site #1469 Deivid (Centroavante, 30a, ovr 79, sem time) -> PES 5570 Deivid (CA, 29a, Fenerbahçe) [desempate por posição/idade]
+      outro: PES 58667 Deivid (VOL, 19a, Atlético Paranaense)
+  site #1384 Denilson (Ponta Esquerda, 32a, ovr 86, Santos) -> PES 63030 Denilson (PE, 32a, Santos) [desempate por posição/idade]
+      outro: PES 13206 Denílson (CA, 32a, Pohang Steelers)
+      outro: PES 33639 Denílson (MC, 20a, Arsenal)
+      outro: PES 75468 Denílson (MEI, 25a, Millonarios)
+      outro: PES 75969 Denilson (CA, 20a, Helsingborgs IF)
+  site #1265 Denílson (Meia de Ligação, 21a, ovr 75, sem time) -> PES 33639 Denílson (MC, 20a, Arsenal) [desempate por posição/idade]
+      outro: PES 13206 Denílson (CA, 32a, Pohang Steelers)
+      outro: PES 63030 Denilson (PE, 32a, Santos)
+      outro: PES 75468 Denílson (MEI, 25a, Millonarios)
+      outro: PES 75969 Denilson (CA, 20a, Helsingborgs IF)
+  site #804 Dida (Goleiro, 36a, ovr 86, Grêmio) -> PES 1621 Dida (GOL, 36a, Grêmio) [desempate por posição/idade]
+      outro: PES 14232 Dida (GOL, 24a, sem time)
+      outro: PES 68633 Dida (GOL, 20a, Portuguesa)
+  site #990 Diego López (Zagueiro, 35a, ovr 84, sem time) -> PES 5861 Diego López (ZAG, 35a, sem time) [desempate por posição/idade]
+      outro: PES 9308 Diego López (GOL, 27a, Villarreal CF)
+  site #1558 Diego Souza (Centroavante, 24a, ovr 84, Náutico) -> PES 34873 Diego Souza (CA, 24a, Náutico) [desempate por posição/idade]
+      outro: PES 15180 Diego Souza (MEI, 24a, Tokyo Verdy)
+  site #1468 Dodô (Centroavante, 35a, ovr 80, sem time) -> PES 63815 Dodô (CA, 34a, sem time) [desempate por posição/idade]
+      outro: PES 41200 Dodô (LE, 16a, sem time)
+  site #1364 Douglas (Meia Atacante, 27a, ovr 81, Grêmio) -> PES 43781 Douglas (MEI, 27a, Grêmio) [desempate por posição/idade]
+      outro: PES 16513 Douglas (SA, 21a, sem time)
+      outro: PES 37456 Douglas (ZAG, 20a, FC Twente)
+      outro: PES 44278 Douglas (GOL, 25a, sem time)
+      outro: PES 63432 Douglas (CA, 22a, Vitória Guimarães SC)
+  site #1305 Ederson (Meia Atacante, 23a, ovr 76, sem time) -> PES 30313 Ederson (MEI, 22a, Olympique Lyon) [desempate por posição/idade]
+      outro: PES 46815 Ederson (GOL, 15a, sem time)
+      outro: PES 58669 Éderson (CA, 19a, Ceará)
+  site #1167 Edmílson (Volante, 33a, ovr 85, Santos) -> PES 3151 Edmílson (VOL, 33a, Santos) [desempate por time]
+      outro: PES 11034 Edmílson (CA, 26a, Urawa Red Diamonds)
+      outro: PES 15222 Edmilson (VOL, 32a, Ōita Trinita)
+  site #1569 Edú (Segundo Atacante, 30a, ovr 80, sem time) -> PES 4240 Edú (SA, 29a, Real Betis) [desempate por posição/idade]
+      outro: PES 6535 Edú (CA, 27a, Suwon Samsung Bluewings)
+      outro: PES 65638 Edú (VOL, 32a, CD Trofense)
+      outro: PES 68259 Edu (CA, 21a, Gaziantepspor)
+  site #1262 Elias (Meia de Ligação, 24a, ovr 84, Grêmio) -> PES 41195 Elias (MC, 24a, Grêmio) [desempate por posição/idade]
+      outro: PES 14163 Elias (MEI, 25a, Bahia)
+      outro: PES 14445 Elias (VOL, 19a, Criciúma)
+      outro: PES 65674 Elias (VOL, 27a, Vitória de Setúbal)
+  site #1174 Fabinho (Volante, 29a, ovr 79, sem time) -> PES 15078 Fabinho (VOL, 28a, sem time) [desempate por posição/idade]
+      outro: PES 63607 Fábinho (LE, 23a, Ponte Preta)
+      outro: PES 68567 Fabinho (VOL, 32a, sem time)
+      outro: PES 107421 Fabinho (VOL, 22a, sem time)
+  site #1177 Fabrício (Volante, 27a, ovr 78, sem time) -> PES 33314 Fabrício (VOL, 26a, sem time) [desempate por posição/idade]
+      outro: PES 42268 Fabrício (ZAG, 18a, TSG Hoffenheim)
+      outro: PES 68164 Fabrício (MC, 22a, Bursaspor)
+      outro: PES 112737 Fabricio (SA, 18a, sem time)
+      outro: PES 130084 Fabrício (GOL, 22a, sem time)
+  site #958 Facundo Quiroga (Zagueiro, 31a, ovr 77, sem time) -> PES 4520 Facundo Quiroga (ZAG, 30a, River Plate) [desempate por posição/idade]
+      outro: PES 68715 Facundo Quiroga (ZAG, 23a, Argentinos Juniors)
+  site #820 Felipe (Goleiro, 25a, ovr 86, Figueirense) -> PES 41188 Felipe (GOL, 25a, Figueirense) [desempate por posição/idade]
+      outro: PES 4412 Felipe (ZAG, 25a, Inter)
+      outro: PES 40698 Felipe (ZAG, 21a, sem time)
+      outro: PES 46240 Felipe (ZAG, 19a, sem time)
+      outro: PES 46262 Felipe (CA, 30a, sem time)
+  site #883 Felipe (Zagueiro, 25a, ovr 84, Internacional) -> PES 4412 Felipe (ZAG, 25a, Inter) [desempate por posição/idade]
+      outro: PES 40698 Felipe (ZAG, 21a, sem time)
+      outro: PES 41188 Felipe (GOL, 25a, Figueirense)
+      outro: PES 46240 Felipe (ZAG, 19a, sem time)
+      outro: PES 46262 Felipe (CA, 30a, sem time)
+  site #1252 Fernandinho (Meia de Ligação, 24a, ovr 81, Coritiba) -> PES 31052 Fernandinho (MC, 24a, Coritiba) [desempate por posição/idade]
+      outro: PES 7178 Fernandinho (PE, 27a, Shimizu S-Pulse)
+      outro: PES 41240 Fernandinho (PE, 23a, Grêmio Barueri)
+  site #1391 Fernandinho (Ponta Esquerda, 24a, ovr 75, sem time) -> PES 41240 Fernandinho (PE, 23a, Grêmio Barueri) [desempate por posição/idade]
+      outro: PES 7178 Fernandinho (PE, 27a, Shimizu S-Pulse)
+      outro: PES 31052 Fernandinho (MC, 24a, Coritiba)
+  site #1171 Fernando (Volante, 22a, ovr 84, Corinthians) -> PES 36774 Fernando (VOL, 22a, Corinthians) [desempate por time]
+      outro: PES 4208 FERNANDO (CA, 24a, sem time)
+      outro: PES 4226 Fernando (MEI, 29a, Málaga CF)
+      outro: PES 14492 Fernando (ZAG, 28a, Marília)
+      outro: PES 42266 Fernando (VOL, 22a, sem time)
+  site #1189 Fernando (Volante, 17a, ovr 76, sem time) -> PES 43786 Fernando (VOL, 16a, sem time) [desempate por posição/idade]
+      outro: PES 4208 FERNANDO (CA, 24a, sem time)
+      outro: PES 4226 Fernando (MEI, 29a, Málaga CF)
+      outro: PES 14492 Fernando (ZAG, 28a, Marília)
+      outro: PES 36774 Fernando (VOL, 22a, Corinthians)
+  site #1454 Fernandão (Centroavante, 31a, ovr 85, Flamengo) -> PES 2577 Fernandão (CA, 31a, Flamengo) [desempate por posição/idade]
+      outro: PES 58778 Fernandão (CA, 21a, sem time)
+  site #1264 Fransérgio (Meia de Ligação, 19a, ovr 76, sem time) -> PES 63765 Fransérgio (MC, 18a, Atlético Paranaense) [desempate por posição/idade]
+      outro: PES 68350 Fransergio (MC, 28a, Kocaelispor)
+  site #1550 Fred (Centroavante, 26a, ovr 84, Vasco) -> PES 141591 Fred (CA, 25a, Vasco) [desempate por posição/idade]
+      outro: PES 57433 Fred (MC, 15a, Atlético MG)
+      outro: PES 68586 Fred (GOL, 24a, ABC)
+      outro: PES 71151 Fred (MC, 29a, DC United)
+  site #1047 Fábinho (Lateral Esquerdo, 24a, ovr 76, sem time) -> PES 63607 Fábinho (LE, 23a, Ponte Preta) [desempate por posição/idade]
+      outro: PES 15078 Fabinho (VOL, 28a, sem time)
+      outro: PES 68567 Fabinho (VOL, 32a, sem time)
+      outro: PES 107421 Fabinho (VOL, 22a, sem time)
+  site #809 Fábio (Goleiro, 29a, ovr 81, Palmeiras) -> PES 4039 Fábio (GOL, 29a, Palmeiras) [desempate por posição/idade]
+      outro: PES 861 FABIO (SA, 31a, sem time)
+      outro: PES 38589 Fábio (LE, 19a, Figueirense)
+      outro: PES 144498 Fabio (CA, 17a, sem time)
+  site #1050 Fábio (Lateral Esquerdo, 19a, ovr 80, Figueirense) -> PES 38589 Fábio (LE, 19a, Figueirense) [desempate por posição/idade]
+      outro: PES 861 FABIO (SA, 31a, sem time)
+      outro: PES 4039 Fábio (GOL, 29a, Palmeiras)
+      outro: PES 144498 Fabio (CA, 17a, sem time)
+  site #1045 Fábio Santos (Lateral Esquerdo, 24a, ovr 76, sem time) -> PES 30377 Fábio Santos (LE, 23a, sem time) [desempate por posição/idade]
+      outro: PES 34990 Fábio Santos (MC, 28a, Olympique Lyon)
+  site #826 Gabriel (Goleiro, 17a, ovr 76, sem time) -> PES 43694 Gabriel (GOL, 16a, sem time) [desempate por posição/idade]
+      outro: PES 14298 Gabriel (LD, 21a, ABC)
+      outro: PES 33731 Gabriel (LD, 27a, Panathinaikos)
+      outro: PES 46021 Gabriel (VOL, 16a, sem time)
+      outro: PES 46280 Gabriel (ZAG, 25a, Malmö FF)
+  site #1200 Gabriel (Volante, 17a, ovr 75, sem time) -> PES 46021 Gabriel (VOL, 16a, sem time) [desempate por posição/idade]
+      outro: PES 14298 Gabriel (LD, 21a, ABC)
+      outro: PES 33731 Gabriel (LD, 27a, Panathinaikos)
+      outro: PES 43694 Gabriel (GOL, 16a, sem time)
+      outro: PES 46280 Gabriel (ZAG, 25a, Malmö FF)
+  site #1793 Gabriel Batistuta (Centroavante, 41a, ovr 89, sem time) -> PES 296 Gabriel Batistuta (CA, 41a, Ceará) [desempate por posição/idade]
+      outro: PES 1741 Gabriel Batistuta (CA, 30a, sem time)
+  site #902 Gil (Zagueiro, 22a, ovr 78, sem time) -> PES 41220 Gil (ZAG, 21a, sem time) [desempate por posição/idade]
+      outro: PES 46380 Gil (MC, 21a, sem time)
+  site #1369 Gilberto (Meia Esquerda, 34a, ovr 80, sem time) -> PES 2262 Gilberto (ME, 33a, Tottenham Hotspur) [desempate por posição/idade]
+      outro: PES 32956 Gilberto (ME, 26a, Angola)
+      outro: PES 45507 Gilberto (CA, 19a, sem time)
+      outro: PES 63702 Gilberto (LD, 15a, sem time)
+  site #816 Guilherme (Goleiro, 24a, ovr 79, sem time) -> PES 37481 Guilherme (GOL, 23a, Lokomotiv Moskva) [desempate por posição/idade]
+      outro: PES 14336 Guilherme (VOL, 25a, Vila Nova)
+      outro: PES 38952 Guilherme (CA, 20a, sem time)
+      outro: PES 42473 Guilherme (PD, 17a, sem time)
+      outro: PES 46174 Guilherme (VOL, 17a, sem time)
+  site #1178 Guilherme (Volante, 18a, ovr 78, sem time) -> PES 46174 Guilherme (VOL, 17a, sem time) [desempate por posição/idade]
+      outro: PES 14336 Guilherme (VOL, 25a, Vila Nova)
+      outro: PES 37481 Guilherme (GOL, 23a, Lokomotiv Moskva)
+      outro: PES 38952 Guilherme (CA, 20a, sem time)
+      outro: PES 42473 Guilherme (PD, 17a, sem time)
+  site #1481 Guilherme (Centroavante, 21a, ovr 77, sem time) -> PES 38952 Guilherme (CA, 20a, sem time) [desempate por posição/idade]
+      outro: PES 14336 Guilherme (VOL, 25a, Vila Nova)
+      outro: PES 37481 Guilherme (GOL, 23a, Lokomotiv Moskva)
+      outro: PES 42473 Guilherme (PD, 17a, sem time)
+      outro: PES 46174 Guilherme (VOL, 17a, sem time)
+  site #1183 Hernani (Volante, 33a, ovr 78, sem time) -> PES 104502 Hernani (VOL, 32a, São Caetano) [desempate por posição/idade]
+      outro: PES 47579 Hernâni (MD, 17a, sem time)
+  site #1296 Hugo (Meia Atacante, 29a, ovr 79, sem time) -> PES 33311 Hugo (MEI, 28a, sem time) [desempate por posição/idade]
+      outro: PES 4519 Hugo (ZAG, 32a, Vitória de Setúbal)
+      outro: PES 68677 Hugo (MEI, 25a, sem time)
+  site #1359 Indio (Meia Atacante, 28a, ovr 76, sem time) -> PES 13405 Índio (MEI, 27a, sem time) [desempate por posição/idade]
+      outro: PES 35261 Índio (ZAG, 33a, ABC)
+      outro: PES 47545 Índio (CA, 17a, sem time)
+  site #976 J. Murillo (Zagueiro, 17a, ovr 77, sem time) -> PES 60551 J. Murillo (ZAG, 16a, sem time) [desempate por posição/idade]
+      outro: PES 118866 J. Murillo (LE, 16a, sem time)
+      outro: PES 121318 J. Murillo (PE, 16a, sem time)
+  site #905 Jardel (Zagueiro, 23a, ovr 78, sem time) -> PES 44181 Jardel (ZAG, 22a, sem time) [desempate por posição/idade]
+      outro: PES 14367 Jardel (VOL, 22a, Brasiliense FC)
+      outro: PES 44088 Jardel (MC, 25a, CF Estrela)
+  site #1097 Jean (Lateral Direito, 23a, ovr 76, sem time) -> PES 41231 Jean (LD, 22a, sem time) [desempate por posição/idade]
+      outro: PES 46405 Jean (ZAG, 27a, sem time)
+      outro: PES 61743 Jean (CA, 26a, sem time)
+  site #808 Jefferson (Goleiro, 26a, ovr 81, Botafogo) -> PES 43297 Jefferson (GOL, 26a, Botafogo) [desempate por posição/idade]
+      outro: PES 14209 Jefferson (VOL, 32a, América-RN)
+      outro: PES 47032 Jefferson (LE, 20a, sem time)
+      outro: PES 131864 Jefferson (GOL, 17a, sem time)
+  site #1460 Jonas (Centroavante, 25a, ovr 85, sem time) -> PES 33745 Jonas (CA, 25a, sem time) [desempate por posição/idade]
+      outro: PES 37516 Jonas (LD, 21a, sem time)
+      outro: PES 67518 Jonas (ZAG, 25a, US Boulogne)
+  site #1418 Jorge Núñez (Meia Direita, 25a, ovr 78, sem time) -> PES 42103 Jorge Núñez (MD, 24a, Club Nacional) [desempate por posição/idade]
+      outro: PES 30129 Jorge Núñez (LE, 30a, Rosario Central)
+  site #1067 Jorge Rojas (Lateral Esquerdo, 25a, ovr 75, sem time) -> PES 30175 Jorge Rojas (LE, 24a, New York Red Bulls) [desempate por posição/idade]
+      outro: PES 109717 Jorge Rojas (GOL, 15a, sem time)
+  site #1175 Josué (Volante, 30a, ovr 79, Vasco) -> PES 30390 Josué (VOL, 29a, Vasco) [desempate por posição/idade]
+      outro: PES 42402 Josué (MEI, 18a, sem time)
+  site #915 João Carlos (Zagueiro, 27a, ovr 77, sem time) -> PES 110295 João Carlos (ZAG, 26a, KRC Genk) [desempate por posição/idade]
+      outro: PES 108823 João Carlos (GOL, 20a, Ipatinga)
+      outro: PES 142811 João Carlos (LD, 16a, sem time)
+  site #1591 João Pedro (Segundo Atacante, 17a, ovr 78, sem time) -> PES 42893 João Pedro (SA, 16a, sem time) [desempate por posição/idade]
+      outro: PES 44140 João Pedro (MD, 22a, União de Leiria)
+  site #1660 João Pereira (Lateral Direito, 25a, ovr 81, sem time) -> PES 5676 João Pereira (LD, 24a, SC Braga) [desempate por posição/idade]
+      outro: PES 44900 João Pereira (ZAG, 18a, sem time)
+  site #1030 Juan (Lateral Esquerdo, 27a, ovr 84, sem time) -> PES 42264 Juan (LE, 27a, Goiás) [desempate por posição/idade]
+      outro: PES 3970 Júan (ZAG, 31a, Paraná)
+  site #1294 Jádson (Meia Atacante, 26a, ovr 80, sem time) -> PES 30429 Jádson (MEI, 25a, Shakhtar Donetsk) [desempate por posição/idade]
+      outro: PES 75895 Jádson (MEI, 17a, sem time)
+  site #877 Júan (Zagueiro, 31a, ovr 83, Paraná) -> PES 3970 Júan (ZAG, 31a, Paraná) [desempate por posição/idade]
+      outro: PES 42264 Juan (LE, 27a, Goiás)
+  site #805 Júlio César (Goleiro, 30a, ovr 84, Corinthians) -> PES 4768 Júlio César (GOL, 30a, Corinthians) [desempate por time / estar num elenco]
+      outro: PES 7341 Júlio César (ZAG, 30a, Gaziantepspor)
+      outro: PES 14270 Júlio César (GOL, 30a, São Caetano)
+      outro: PES 14277 Júlio César (LD, 30a, São Caetano)
+      outro: PES 14466 Júlio César (VOL, 28a, Gama)
+  site #1281 Kaká (Meia Atacante, 27a, ovr 92, sem time) -> PES 140691 Kaká (MEI, 26a, AC Milan) [desempate por posição/idade]
+      outro: PES 43121 Kaká (ZAG, 27a, Hertha BSC)
+      outro: PES 47578 Káká (LE, 16a, Vitória Guimarães SC)
+  site #1028 Kléber (Lateral Esquerdo, 29a, ovr 81, Palmeiras) -> PES 6407 Kléber (LE, 29a, Palmeiras) [desempate por posição/idade]
+      outro: PES 14373 Kléber (CA, 25a, Sport)
+      outro: PES 42345 Kléber (CA, 18a, Atlético MG)
+  site #1130 L. Rodríguez (Lateral Direito, 19a, ovr 75, sem time) -> PES 41323 L. Rodríguez (LD, 18a, sem time) [desempate por posição/idade]
+      outro: PES 55045 L. Rodríguez (CA, 17a, sem time)
+  site #1033 Leandro (Lateral Esquerdo, 30a, ovr 79, sem time) -> PES 7078 Leandro (LE, 29a, sem time) [desempate por posição/idade]
+      outro: PES 9710 Leandro (CA, 28a, Tokyo Verdy)
+      outro: PES 14144 Leandro (MC, 22a, Fortaleza EC)
+      outro: PES 14172 Leandro (ZAG, 25a, Ceará)
+      outro: PES 15340 Leandro (CA, 23a, Vissel Kobe)
+  site #1382 Leonardo (Ponta Esquerda, 26a, ovr 84, sem time) -> PES 2104 Leonardo (PE, 25a, sem time) [desempate por posição/idade]
+      outro: PES 2138 LEONARDO (VOL, 29a, sem time)
+      outro: PES 30401 Leonardo (ZAG, 22a, São Caetano)
+      outro: PES 37491 Leonardo (LE, 23a, Olympiakos Piraeus)
+      outro: PES 47317 Leonardo (CA, 26a, sem time)
+  site #1042 Lucas Lima (Lateral Esquerdo, 18a, ovr 77, sem time) -> PES 47315 Lucas Lima (LE, 17a, sem time) [desempate por posição/idade]
+      outro: PES 57442 Lucas Lima (MEI, 18a, sem time)
+  site #1412 Luciano (Meia Direita, 34a, ovr 76, sem time) -> PES 4368 Luciano (MD, 33a, Chievo Verona) [desempate por posição/idade]
+      outro: PES 14186 Luciano (CA, 27a, Ceará)
+      outro: PES 36931 Luciano (GOL, 28a, FC Groningen)
+  site #972 Luis Perea (Zagueiro, 30a, ovr 84, Náutico) -> PES 5050 Luis Perea (ZAG, 30a, Náutico) [desempate por posição/idade]
+      outro: PES 104764 Luis Perea (CA, 22a, Atlético Nacional)
+  site #880 Luisão (Zagueiro, 29a, ovr 82, Vitória) -> PES 4769 Luisão (ZAG, 29a, Vitória) [desempate por posição/idade]
+      outro: PES 68531 Luisão (ZAG, 19a, sem time)
+  site #926 Luisão (Zagueiro, 20a, ovr 76, sem time) -> PES 68531 Luisão (ZAG, 19a, sem time) [desempate por posição/idade]
+      outro: PES 4769 Luisão (ZAG, 29a, Vitória)
+  site #1044 Léo (Lateral Esquerdo, 34a, ovr 76, sem time) -> PES 7106 Léo (LE, 33a, SL Benfica) [desempate por posição/idade]
+      outro: PES 38691 Léo (CA, 25a, US Lecce)
+      outro: PES 40658 Léo (CA, 18a, sem time)
+      outro: PES 42895 Léo (ZAG, 20a, sem time)
+  site #927 Léo (Zagueiro, 21a, ovr 75, sem time) -> PES 42895 Léo (ZAG, 20a, sem time) [desempate por posição/idade]
+      outro: PES 7106 Léo (LE, 33a, SL Benfica)
+      outro: PES 38691 Léo (CA, 25a, US Lecce)
+      outro: PES 40658 Léo (CA, 18a, sem time)
+  site #874 Lúcio (Zagueiro, 31a, ovr 88, Palmeiras) -> PES 1633 Lúcio (ZAG, 31a, Palmeiras) [desempate por posição/idade]
+      outro: PES 14147 Lúcio (MEI, 33a, Fortaleza EC)
+      outro: PES 43774 Lúcio (LE, 29a, Hertha BSC)
+  site #1081 Maicon (Lateral Direito, 28a, ovr 87, Fluminense) -> PES 7072 Maicon (LD, 28a, Fluminense) [desempate por posição/idade]
+      outro: PES 40407 Maicon (ZAG, 21a, Figueirense)
+      outro: PES 45956 Maicon (MC, 23a, sem time)
+      outro: PES 121167 Maicón (PD, 18a, sem time)
+  site #890 Maicon (Zagueiro, 21a, ovr 84, Figueirense) -> PES 40407 Maicon (ZAG, 21a, Figueirense) [desempate por posição/idade]
+      outro: PES 7072 Maicon (LD, 28a, Fluminense)
+      outro: PES 45956 Maicon (MC, 23a, sem time)
+      outro: PES 121167 Maicón (PD, 18a, sem time)
+  site #1794 Marcelinho Carioca (Meia Atacante, 39a, ovr 86, sem time) -> PES 784 Marcelinho Carioca (MEI, 39a, Ceará) [desempate por posição/idade]
+      outro: PES 75932 Marcelinho Carioca (MEI, 37a, Santo André)
+  site #1026 Marcelo (Lateral Esquerdo, 21a, ovr 86, Fluminense) -> PES 34908 Marcelo (LE, 21a, Fluminense) [desempate por posição/idade]
+      outro: PES 39387 Marcelo (ZAG, 21a, sem time)
+      outro: PES 44991 Marcelo (ZAG, 19a, sem time)
+  site #898 Marcelo (Zagueiro, 22a, ovr 78, sem time) -> PES 39387 Marcelo (ZAG, 21a, sem time) [desempate por posição/idade]
+      outro: PES 34908 Marcelo (LE, 21a, Fluminense)
+      outro: PES 44991 Marcelo (ZAG, 19a, sem time)
+  site #815 Marcos (Goleiro, 36a, ovr 79, Fluminense) -> PES 12637 Marcos (GOL, 36a, Fluminense) [desempate por posição/idade]
+      outro: PES 42471 Marcos (GOL, 32a, CS Marítimo)
+      outro: PES 46489 Marcos (CA, 29a, RC Strasbourg)
+      outro: PES 68482 Marcos (ZAG, 33a, Atlético MG)
+  site #1408 Mariano González (Meia Direita, 28a, ovr 78, sem time) -> PES 8909 Mariano González (MD, 27a, sem time) [desempate por posição/idade]
+      outro: PES 63094 Mariano González (PD, 27a, FC Porto)
+  site #1195 Maurício (Volante, 21a, ovr 76, sem time) -> PES 111005 Maurício (VOL, 20a, sem time) [desempate por posição/idade]
+      outro: PES 59511 Maurício (ZAG, 20a, sem time)
+      outro: PES 111167 Maurício (ZAG, 16a, sem time)
+  site #1031 Maxwell (Lateral Esquerdo, 28a, ovr 80, Vitória) -> PES 2585 Maxwell (LE, 27a, Vitória) [desempate por posição/idade]
+      outro: PES 68560 Maxwell (LE, 19a, sem time)
+  site #1181 Maycon (Volante, 24a, ovr 78, sem time) -> PES 35276 Maycon (VOL, 23a, sem time) [desempate por posição/idade]
+      outro: PES 14248 Maycon (PD, 21a, sem time)
+  site #1445 Miguel Torres (Ponta Direita, 27a, ovr 78, sem time) -> PES 41245 Miguel Torres (PD, 26a, Universitario) [desempate por posição/idade]
+      outro: PES 35129 Miguel Torres (LD, 22a, Real Madrid)
+  site #1168 Mineiro (Volante, 34a, ovr 86, sem time) -> PES 30382 Mineiro (VOL, 34a, ABC) [desempate por posição/idade]
+      outro: PES 36310 Mineiro (LE, 27a, Gamba Osaka)
+  site #1279 Moisés (Meia de Ligação, 21a, ovr 76, sem time) -> PES 46623 Moisés (MC, 20a, sem time) [desempate por posição/idade]
+      outro: PES 6918 Moises (CA, 25a, sem time)
+      outro: PES 35553 MOISES (MEI, 23a, sem time)
+      outro: PES 46773 Moisés (PD, 18a, Vitória de Setúbal)
+      outro: PES 58726 Moisés (VOL, 18a, sem time)
+  site #878 Naldo (Zagueiro, 27a, ovr 83, Grêmio) -> PES 32585 Naldo (ZAG, 27a, Grêmio) [desempate por posição/idade]
+      outro: PES 46153 Naldo (ZAG, 20a, sem time)
+      outro: PES 106620 Naldo (VOL, 18a, sem time)
+  site #923 Naldo (Zagueiro, 21a, ovr 76, sem time) -> PES 46153 Naldo (ZAG, 20a, sem time) [desempate por posição/idade]
+      outro: PES 32585 Naldo (ZAG, 27a, Grêmio)
+      outro: PES 106620 Naldo (VOL, 18a, sem time)
+  site #1653 Nani (Ponta Direita, 23a, ovr 86, sem time) -> PES 32607 Nani (PD, 22a, Manchester United) [desempate por posição/idade]
+      outro: PES 65561 Nani (MEI, 18a, SC Braga)
+  site #1093 Nei (Lateral Direito, 24a, ovr 77, sem time) -> PES 40920 Nei (LD, 23a, Atlético Paranaense) [desempate por posição/idade]
+      outro: PES 76161 Nei (CA, 28a, CSKA Sofia)
+  site #1565 Nenê (Segundo Atacante, 28a, ovr 84, Internacional) -> PES 7474 Nenê (SA, 28a, Inter) [desempate por posição/idade]
+      outro: PES 7475 Nené (ZAG, 33a, Urawa Red Diamonds)
+      outro: PES 40230 Nenê (CA, 25a, CD Nacional)
+  site #1792 Oliver Kahn (Goleiro, 41a, ovr 90, sem time) -> PES 1002 Oliver Kahn (GOL, 41a, Ceará) [desempate por posição/idade]
+      outro: PES 1006 Oliver Kahn (GOL, 39a, sem time)
+  site #891 Pablo (Zagueiro, 18a, ovr 84, Sport) -> PES 46152 Pablo (ZAG, 17a, Sport) [desempate por posição/idade]
+      outro: PES 38702 Pablo (LD, 20a, Málaga CF)
+      outro: PES 59526 Pablo (CA, 16a, sem time)
+      outro: PES 110912 Pablo (PD, 16a, sem time)
+  site #1238 Pablo Pérez (Meia de Ligação, 24a, ovr 78, sem time) -> PES 42177 Pablo Pérez (MC, 23a, Newell's Old Boys) [desempate por posição/idade]
+      outro: PES 102873 Pablo Pérez (MEI, 15a, Sporting Gijón)
+  site #1138 Pará (Lateral Direito, 23a, ovr 78, sem time) -> PES 43977 Pará (LD, 22a, sem time) [desempate por posição/idade]
+      outro: PES 14389 Pará (LE, 21a, CA Bragantino)
+  site #1083 Paulinho (Lateral Direito, 27a, ovr 86, sem time) -> PES 74343 Paulinho (LD, 26a, América-RN) [desempate por posição/idade]
+      outro: PES 14406 Paulinho (MEI, 28a, CA Bragantino)
+      outro: PES 15144 Paulinho (SA, 26a, Kyoto Sanga FC)
+      outro: PES 30029 Paulinho (CA, 22a, AS Livorno)
+      outro: PES 42675 Paulinho (MC, 21a, Vitória)
+  site #1250 Paulinho (Meia de Ligação, 21a, ovr 84, Vitória) -> PES 42675 Paulinho (MC, 21a, Vitória) [desempate por posição/idade]
+      outro: PES 14406 Paulinho (MEI, 28a, CA Bragantino)
+      outro: PES 15144 Paulinho (SA, 26a, Kyoto Sanga FC)
+      outro: PES 30029 Paulinho (CA, 22a, AS Livorno)
+      outro: PES 46778 Paulinho (LD, 17a, sem time)
+  site #1574 Paulinho (Segundo Atacante, 27a, ovr 75, sem time) -> PES 15144 Paulinho (SA, 26a, Kyoto Sanga FC) [desempate por posição/idade]
+      outro: PES 14406 Paulinho (MEI, 28a, CA Bragantino)
+      outro: PES 30029 Paulinho (CA, 22a, AS Livorno)
+      outro: PES 42675 Paulinho (MC, 21a, Vitória)
+      outro: PES 46778 Paulinho (LD, 17a, sem time)
+  site #1361 Pedrinho (Meia Atacante, 32a, ovr 78, sem time) -> PES 61727 Pedrinho (MEI, 31a, sem time) [desempate por posição/idade]
+      outro: PES 44060 Pedrinho (LD, 23a, Académica de Coimbra)
+      outro: PES 113938 Pedrinho (MEI, 16a, sem time)
+  site #1774 Pedro (Ponta Direita, 22a, ovr 85, sem time) -> PES 38567 Pedro (PD, 21a, FC Barcelona) [desempate por posição/idade]
+      outro: PES 38142 Pedro (MD, 24a, Sporting Gijón)
+  site #1092 Rafael (Lateral Direito, 19a, ovr 81, Botafogo) -> PES 38590 Rafael (LD, 19a, Botafogo) [desempate por posição/idade]
+      outro: PES 41204 Rafael (GOL, 19a, sem time)
+      outro: PES 43745 Rafael (GOL, 24a, sem time)
+      outro: PES 43976 Rafael (GOL, 18a, sem time)
+      outro: PES 59454 Rafael (GOL, 26a, sem time)
+  site #825 Rafael (Goleiro, 20a, ovr 76, sem time) -> PES 41204 Rafael (GOL, 19a, sem time) [desempate por posição/idade]
+      outro: PES 38590 Rafael (LD, 19a, Botafogo)
+      outro: PES 43745 Rafael (GOL, 24a, sem time)
+      outro: PES 43976 Rafael (GOL, 18a, sem time)
+      outro: PES 59454 Rafael (GOL, 26a, sem time)
+  site #1003 Rafael Márquez (Zagueiro, 30a, ovr 87, Flamengo) -> PES 1558 Rafael Márquez (ZAG, 30a, Flamengo) [desempate por posição/idade]
+      outro: PES 75491 Rafael Márquez (ZAG, 22a, Real Cartagena)
+  site #1090 Rafinha (Lateral Direito, 24a, ovr 84, Corinthians) -> PES 33184 Rafinha (LD, 24a, Corinthians) [desempate por posição/idade]
+      outro: PES 33739 Rafinha (PE, 25a, São Caetano)
+      outro: PES 47244 Rafinha (MEI, 15a, FC Barcelona)
+      outro: PES 58788 Rafinha (PD, 16a, sem time)
+      outro: PES 58820 Rafinha (PE, 16a, sem time)
+  site #1313 Rafinha (Meia Atacante, 16a, ovr 79, sem time) -> PES 47244 Rafinha (MEI, 15a, FC Barcelona) [desempate por posição/idade]
+      outro: PES 33184 Rafinha (LD, 24a, Corinthians)
+      outro: PES 33739 Rafinha (PE, 25a, São Caetano)
+      outro: PES 58788 Rafinha (PD, 16a, sem time)
+      outro: PES 58820 Rafinha (PE, 16a, sem time)
+  site #1745 Raúl (Segundo Atacante, 32a, ovr 87, Flamengo) -> PES 141596 Raúl (SA, 31a, Flamengo) [desempate por posição/idade]
+      outro: PES 14126 Raul (GOL, 20a, Fortaleza EC)
+      outro: PES 68495 Raul (LD, 18a, Atlético Paranaense)
+      outro: PES 68578 Raul (MEI, 27a, sem time)
+  site #1038 Reinaldo (Lateral Esquerdo, 20a, ovr 78, sem time) -> PES 46338 Reinaldo (LE, 19a, sem time) [desempate por posição/idade]
+      outro: PES 12720 Reinaldo (CA, 29a, JEF United Chiba)
+      outro: PES 13253 Reinaldo (CA, 24a, Busan IPark)
+  site #1432 Renatinho (Ponta Direita, 22a, ovr 78, sem time) -> PES 15929 Renatinho (PD, 21a, Kawasaki Frontale) [desempate por posição/idade]
+      outro: PES 16655 Renatinho (MD, 20a, sem time)
+  site #1246 Renato (Meia de Ligação, 30a, ovr 80, Fluminense) -> PES 5847 Renato (MC, 30a, Fluminense) [desempate por posição/idade]
+      outro: PES 14382 Renato (GOL, 20a, CA Bragantino)
+      outro: PES 41194 Renato (ZAG, 18a, sem time)
+  site #1288 Renato Augusto (Meia Atacante, 21a, ovr 85, Coritiba) -> PES 39215 Renato Augusto (MEI, 20a, Coritiba) [desempate por posição/idade]
+      outro: PES 106624 Renato Augusto (MC, 16a, sem time)
+  site #1040 Renê (Lateral Esquerdo, 17a, ovr 77, sem time) -> PES 46332 Renê (LE, 16a, sem time) [desempate por posição/idade]
+      outro: PES 14495 Renê (ZAG, 22a, Marília)
+      outro: PES 75897 Renê (GOL, 31a, Grêmio Barueri)
+      outro: PES 100027 René (GOL, 25a, sem time)
+  site #1287 Ricardinho (Meia Atacante, 33a, ovr 85, Sport) -> PES 7183 Ricardinho (MEI, 33a, Sport) [desempate por posição/idade]
+      outro: PES 14542 Ricardinho (MEI, 23a, Marília)
+      outro: PES 14545 Ricardinho (CA, 30a, Marília)
+      outro: PES 46363 Ricardinho (MEI, 23a, sem time)
+      outro: PES 68556 Ricardinho (CA, 24a, sem time)
+  site #1655 Ricardo (Goleiro, 33a, ovr 83, sem time) -> PES 2650 Ricardo (GOL, 32a, Real Betis) [desempate por posição/idade]
+      outro: PES 3758 RICARDO (MEI, 26a, sem time)
+      outro: PES 3804 Ricardo (GOL, 37a, CA Osasuna)
+      outro: PES 74226 Ricardo (MEI, 28a, FC Moscow)
+  site #1791 Rivaldo (Segundo Atacante, 38a, ovr 88, sem time) -> PES 1274 Rivaldo (SA, 38a, Ceará) [desempate por posição/idade]
+      outro: PES 1628 Rivaldo (MEI, 36a, Bunyodkor PFK)
+      outro: PES 30417 Rivaldo (VOL, 23a, Vaduz)
+  site #1307 Robinho (Meia Atacante, 22a, ovr 76, sem time) -> PES 43979 Robinho (MEI, 21a, sem time) [desempate por posição/idade]
+      outro: PES 134845 Robinho (PE, 24a, Manchester City)
+  site #928 Rodrigo (Zagueiro, 29a, ovr 75, sem time) -> PES 30006 Rodrigo (ZAG, 28a, sem time) [desempate por posição/idade]
+      outro: PES 42538 Rodrigo (CA, 17a, Real Madrid)
+  site #1255 Rogério (Meia de Ligação, 23a, ovr 78, sem time) -> PES 14142 Rogério (MC, 22a, Fortaleza EC) [desempate por posição/idade]
+      outro: PES 46413 Rogério (PE, 18a, sem time)
+      outro: PES 74355 Rogério (CA, 28a, FC Aarau)
+  site #1553 Romario (Centroavante, 43a, ovr 87, sem time) -> PES 1630 Romário (CA, 42a, sem time) [desempate por posição/idade]
+      outro: PES 14131 Romário (ZAG, 18a, Fortaleza EC)
+      outro: PES 47459 Romário (LE, 16a, sem time)
+  site #1453 Ronaldo (Centroavante, 32a, ovr 86, Corinthians) -> PES 139875 Ronaldo (CA, 32a, Corinthians) [desempate por posição/idade]
+      outro: PES 65628 Ronaldo (CA, 28a, Rio Ave)
+      outro: PES 102827 Ronaldo (VOL, 18a, Mantova 1911)
+  site #1260 Sandro (Meia de Ligação, 20a, ovr 77, sem time) -> PES 38925 Sandro (MC, 19a, sem time) [desempate por posição/idade]
+      outro: PES 13553 Sandro (CA, 28a, Changsha Ginde)
+      outro: PES 46191 Sandro (ZAG, 20a, sem time)
+  site #813 Santos (Goleiro, 19a, ovr 84, sem time) -> PES 58666 Santos (GOL, 19a, sem time) [desempate por posição/idade]
+      outro: PES 7674 Santos (CA, 29a, Sochaux)
+      outro: PES 75736 Santos (ME, 28a, Elche CF)
+  site #893 Sidnei (Zagueiro, 20a, ovr 79, sem time) -> PES 63592 Sidnei (ZAG, 19a, SL Benfica) [desempate por posição/idade]
+      outro: PES 14443 Sidnei (ME, 25a, Criciúma)
+      outro: PES 44571 Sidnei (MEI, 22a, CS Marítimo)
+  site #1647 Simão (Ponta Esquerda, 30a, ovr 85, sem time) -> PES 847 Simão (PE, 29a, Atlético Madrid) [desempate por posição/idade]
+      outro: PES 14145 Simão (MC, 24a, Fortaleza EC)
+      outro: PES 63248 Simão (VOL, 20a, Panathinaikos)
+  site #1592 Souza (Meia de Ligação, 30a, ovr 85, sem time) -> PES 30386 Souza (MC, 30a, Goiás) [desempate por posição/idade]
+      outro: PES 13229 Souza (CA, 27a, Jeju United)
+      outro: PES 14200 Souza (MEI, 33a, América-RN)
+      outro: PES 38559 Souza (CA, 26a, Panathinaikos)
+      outro: PES 46398 Souza (VOL, 20a, sem time)
+  site #1099 Thiaguinho (Lateral Direito, 25a, ovr 76, sem time) -> PES 46320 Thiaguinho (LD, 24a, sem time) [desempate por posição/idade]
+      outro: PES 14295 Thiaguinho (LD, 21a, ABC)
+      outro: PES 14370 Thiaguinho (VOL, 23a, Brasiliense FC)
+      outro: PES 14477 Thiaguinho (MEI, 24a, Gama)
+      outro: PES 68621 Thiaguinho (MEI, 18a, sem time)
+  site #1651 Tiago (Meia de Ligação, 28a, ovr 83, sem time) -> PES 4494 Tiago (MC, 27a, Juventus) [desempate por posição/idade]
+      outro: PES 61728 Tiago (GOL, 25a, sem time)
+      outro: PES 65653 Tiago (VOL, 33a, União de Leiria)
+      outro: PES 74667 Tiago (CA, 31a, Beijing Guoan)
+  site #1248 Tinga (Meia de Ligação, 32a, ovr 84, Vitória) -> PES 6329 Tinga (MC, 32a, Vitória) [desempate por posição/idade]
+      outro: PES 63512 Tinga (MC, 18a, sem time)
+  site #812 Victor (Goleiro, 26a, ovr 84, sem time) -> PES 41142 Victor (GOL, 25a, Goiás) [desempate por posição/idade]
+      outro: PES 125525 Victor (ZAG, 19a, sem time)
+  site #1088 Vítor (Lateral Direito, 27a, ovr 83, Paraná) -> PES 63444 Vítor (LD, 27a, Paraná) [desempate por posição/idade]
+      outro: PES 14133 Vitor (ZAG, 24a, Fortaleza EC)
+      outro: PES 44986 Vitor (MEI, 24a, sem time)
+  site #827 Walter (Goleiro, 22a, ovr 76, sem time) -> PES 58756 Walter (GOL, 21a, sem time) [desempate por posição/idade]
+      outro: PES 38516 Walter (CA, 19a, sem time)
+  site #1457 Washington (Centroavante, 34a, ovr 86, sem time) -> PES 134563 Washington (CA, 33a, sem time) [desempate por posição/idade]
+      outro: PES 68653 Washington (CA, 30a, Portuguesa)
+  site #1094 Wendel (Lateral Direito, 28a, ovr 77, sem time) -> PES 47489 Wendel (LD, 27a, sem time) [desempate por posição/idade]
+      outro: PES 7087 Wendel (ME, 26a, Girondins Bordeaux)
+  site #1015 William (Zagueiro, 33a, ovr 78, sem time) -> PES 41193 William (ZAG, 32a, sem time) [desempate por posição/idade]
+      outro: PES 12276 William (CA, 25a, Avaí)
+      outro: PES 44254 William (CA, 26a, Paços de Ferreira)
+      outro: PES 74111 William (LE, 26a, Amkar Perm)
+      outro: PES 118759 William (MC, 22a, sem time)
+  site #1383 Willian (Ponta Esquerda, 21a, ovr 83, Botafogo) -> PES 38297 Willian (PE, 21a, Botafogo) [desempate por posição/idade]
+      outro: PES 43687 Willian (CA, 22a, sem time)
+  site #1476 Willian (Centroavante, 23a, ovr 78, sem time) -> PES 43687 Willian (CA, 22a, sem time) [desempate por posição/idade]
+      outro: PES 38297 Willian (PE, 21a, Botafogo)
+  site #1191 Zé Luis (Volante, 30a, ovr 76, sem time) -> PES 68666 Zé Luis (VOL, 29a, sem time) [desempate por posição/idade]
+      outro: PES 44550 Zé Luís (CA, 17a, sem time)
+  site #1243 Zé Roberto (Meia de Ligação, 35a, ovr 86, Vasco) -> PES 1638 Zé Roberto (MC, 35a, Vasco) [desempate por posição/idade]
+      outro: PES 11012 Zé Roberto (MEI, 28a, Schalke 04)
+  site #1244 Émerson (Meia de Ligação, 33a, ovr 83, São Paulo) -> PES 1626 Émerson (MC, 33a, São Paulo) [desempate por posição/idade]
+      outro: PES 14159 Émerson (VOL, 30a, Bahia)
+      outro: PES 46376 Emerson (ZAG, 25a, Avaí)
+      outro: PES 63638 Émerson (LE, 22a, LOSC Lille)
+  site #886 Índio (Zagueiro, 34a, ovr 84, sem time) -> PES 35261 Índio (ZAG, 33a, ABC) [desempate por posição/idade]
+      outro: PES 13405 Índio (MEI, 27a, sem time)
+      outro: PES 47545 Índio (CA, 17a, sem time)
+
+== SEM LIGAÇÃO (fica para a busca manual) (94) ==
+  site #837 Abbondanzieri (Goleiro, 37a, ovr 80, sem time): nenhum jogador do PES com esse nome
+  site #1496 Aguero (Centroavante, 21a, ovr 81, Figueirense): nenhum jogador do PES com esse nome
+  site #1315 Aimar (Meia Atacante, 30a, ovr 87, sem time): nenhum jogador do PES com esse nome
+  site #1139 Alessandro Nunes (Lateral Direito, 30a, ovr 78, sem time): nenhum jogador do PES com esse nome
+  site #1280 Alex de Souza (Meia Atacante, 32a, ovr 86, Fluminense): nenhum jogador do PES com esse nome
+  site #1488 André Balada (Centroavante, 19a, ovr 75, sem time): nenhum jogador do PES com esse nome
+  site #836 Armani (Goleiro, 23a, ovr 84, Náutico): nenhum jogador do PES com esse nome
+  site #855 Azcona (Goleiro, 25a, ovr 76, sem time): nenhum jogador do PES com esse nome
+  site #985 Balbuena (Zagueiro, 18a, ovr 77, sem time): nenhum jogador do PES com esse nome
+  site #1343 Baldivieso (Meia Atacante, 38a, ovr 76, sem time): nenhum jogador do PES com esse nome
+  site #1344 Bongioanni (Meia Atacante, 31a, ovr 75, sem time): nenhum jogador do PES com esse nome
+  site #1277 Carlos Sánchez (Meia de Ligação, 25a, ovr 79, sem time): ambíguo (2 com esse nome)
+      candidato: PES 3857 Carlos Sánchez (GOL, 30a, CD Castellón)
+      candidato: PES 37039 Carlos Sánchez (VOL, 22a, Valenciennes)
+  site #1542 Cavani (Centroavante, 22a, ovr 85, sem time): nenhum jogador do PES com esse nome
+  site #1541 Chevatón (Centroavante, 29a, ovr 79, sem time): nenhum jogador do PES com esse nome
+  site #854 Christian Mora (Goleiro, 30a, ovr 76, sem time): nenhum jogador do PES com esse nome
+  site #1416 Cuadrado (Meia Direita, 21a, ovr 77, sem time): nenhum jogador do PES com esse nome
+  site #1354 Cueva (Meia Atacante, 18a, ovr 75, sem time): nenhum jogador do PES com esse nome
+  site #1509 Di Santo (Centroavante, 20a, ovr 74, sem time): nenhum jogador do PES com esse nome
+  site #1318 D’Alessandro (Meia Atacante, 29a, ovr 81, Corinthians): nenhum jogador do PES com esse nome
+  site #1257 Edenílon (Meia de Ligação, 20a, ovr 78, sem time): nenhum jogador do PES com esse nome
+  site #1580 Enner Valencia (Segundo Atacante, 20a, ovr 79, sem time): nenhum jogador do PES com esse nome
+  site #912 Eric Botteghin (Zagueiro, 22a, ovr 77, sem time): nenhum jogador do PES com esse nome
+  site #1444 Farfán (Ponta Direita, 25a, ovr 78, sem time): nenhum jogador do PES com esse nome
+  site #1554 Forlán (Centroavante, 27a, ovr 89, Palmeiras): nenhum jogador do PES com esse nome
+  site #1057 Fran Fabra (Lateral Esquerdo, 18a, ovr 77, sem time): nenhum jogador do PES com esse nome
+  site #962 Funes Mori (Zagueiro, 18a, ovr 77, sem time): nenhum jogador do PES com esse nome
+  site #949 Gabriel Mercado (Zagueiro, 23a, ovr 83, Sport): nenhum jogador do PES com esse nome
+  site #857 Gallese (Goleiro, 19a, ovr 75, sem time): nenhum jogador do PES com esse nome
+  site #1706 Genaro Gattuso (Meia de Ligação, 31a, ovr 84, Juventude): nenhum jogador do PES com esse nome
+  site #1692 Gianluca Zambrota (Lateral Direito, 32a, ovr 85, Internacional): nenhum jogador do PES com esse nome
+  site #932 Henrique Buss (Zagueiro, 23a, ovr 84, sem time): nenhum jogador do PES com esse nome
+  site #917 Henrique Souza (Zagueiro, 26a, ovr 76, sem time): nenhum jogador do PES com esse nome
+  site #1646 Huntelaar (Centroavante, 26a, ovr 85, sem time): nenhum jogador do PES com esse nome
+  site #1667 Joan Capdevilla (Lateral Esquerdo, 31a, ovr 85, Coritiba): nenhum jogador do PES com esse nome
+  site #1226 Jonathan dis Santos (Meia de Ligação, 19a, ovr 78, sem time): nenhum jogador do PES com esse nome
+  site #1110 Jorge Carrasco (Lateral Direito, 27a, ovr 76, sem time): ambíguo (2 com esse nome)
+      candidato: PES 41457 Jorge Carrasco (LD, 26a, Colo-Colo)
+      candidato: PES 75556 Jorge Carrasco (LD, 26a, Palestino)
+  site #913 João Paulo (Zagueiro, 25a, ovr 77, sem time): ambíguo (8 com esse nome)
+      candidato: PES 14251 João Paulo (ZAG, 25a, Ponte Preta)
+      candidato: PES 14300 João Paulo (CA, 20a, ABC)
+      candidato: PES 34801 João Paulo (ZAG, 27a, FC Porto)
+      candidato: PES 46189 João Paulo (ZAG, 24a, sem time)
+  site #838 Juan Carrizo (Goleiro, 25a, ovr 79, sem time): nenhum jogador do PES com esse nome
+  site #1443 Juan Iturbe (Ponta Direita, 17a, ovr 76, sem time): nenhum jogador do PES com esse nome
+  site #1722 Juninho Pernambucano (Meia Atacante, 34a, ovr 87, Paraná): nenhum jogador do PES com esse nome
+  site #823 Júlio César Santos (Goleiro, 25a, ovr 77, sem time): nenhum jogador do PES com esse nome
+  site #868 Kasey Jekker (Goleiro, 40a, ovr 77, sem time): nenhum jogador do PES com esse nome
+  site #1465 Kleber Gladiador (Centroavante, 26a, ovr 83, Sport): nenhum jogador do PES com esse nome
+  site #1425 Lamela (Ponta Direita, 17a, ovr 75, sem time): nenhum jogador do PES com esse nome
+  site #1394 Lavezzi (Ponta Esquerda, 24a, ovr 86, sem time): nenhum jogador do PES com esse nome
+  site #1721 Luka Modrić (Meia de Ligação, 24a, ovr 85, Paraná): nenhum jogador do PES com esse nome
+  site #1449 Maicosuel (Ponta Direita, 23a, ovr 77, sem time): apelido com posição diferente
+      candidato: PES 46008 Maicosuel (PE, 22a, sem time)
+  site #835 Marchesín (Goleiro, 21a, ovr 81, Corinthians): nenhum jogador do PES com esse nome
+  site #1760 Marcos Reus (Ponta Esquerda, 20a, ovr 84, sem time): nenhum jogador do PES com esse nome
+  site #1025 Mariano Bítollo (Lateral Esquerdo, 19a, ovr 77, sem time): nenhum jogador do PES com esse nome
+  site #1641 Martin Petrov (Ponta Esquerda, 30a, ovr 82, sem time): nenhum jogador do PES com esse nome
+  site #944 Matías Lequí (Zagueiro, 28a, ovr 81, Coritiba): nenhum jogador do PES com esse nome
+  site #1409 Menseguez (Meia Direita, 26a, ovr 77, sem time): nenhum jogador do PES com esse nome
+  site #1757 Neven Subotić (Zagueiro, 21a, ovr 84, sem time): nenhum jogador do PES com esse nome
+  site #1398 Nico Gaitán (Ponta Esquerda, 21a, ovr 78, sem time): nenhum jogador do PES com esse nome
+  site #1493 Palermo (Centroavante, 36a, ovr 83, Coritiba): nenhum jogador do PES com esse nome
+  site #948 Palomino (Zagueiro, 19a, ovr 79, sem time): nenhum jogador do PES com esse nome
+  site #1396 Papu Gomez (Ponta Esquerda, 21a, ovr 79, sem time): nenhum jogador do PES com esse nome
+  site #1596 Payet (Ponta Esquerda, 22a, ovr 84, sem time): nenhum jogador do PES com esse nome
+  site #1358 Petkovic (Meia Atacante, 37a, ovr 86, Coritiba): nenhum jogador do PES com esse nome
+  site #963 Pezella (Zagueiro, 18a, ovr 77, sem time): nenhum jogador do PES com esse nome
+  site #1535 Pizarro (Centroavante, 31a, ovr 80, sem time): nenhum jogador do PES com esse nome
+  site #873 Rafael Cabral (Goleiro, 19a, ovr 78, sem time): nenhum jogador do PES com esse nome
+  site #1636 Remy Cabella (Meia Atacante, 19a, ovr 84, Sport): nenhum jogador do PES com esse nome
+  site #1518 Rentería (Centroavante, 25a, ovr 88, sem time): nenhum jogador do PES com esse nome
+  site #1525 Riascos (Centroavante, 23a, ovr 74, sem time): nenhum jogador do PES com esse nome
+  site #1290 Riquelme (Meia Atacante, 31a, ovr 86, Vasco): nenhum jogador do PES com esse nome
+  site #940 Robert Ayala (Zagueiro, 36a, ovr 84, Náutico): nenhum jogador do PES com esse nome
+  site #1072 Roberti Rosales (Lateral Direito, 21a, ovr 76, sem time): nenhum jogador do PES com esse nome
+  site #862 Rochet (Goleiro, 17a, ovr 75, sem time): nenhum jogador do PES com esse nome
+  site #1403 Ronaldinho (Ponta Esquerda, 29a, ovr 88, Corinthians): nenhum jogador do PES com esse nome
+  site #1546 Rondón (Centroavante, 20a, ovr 79, sem time): nenhum jogador do PES com esse nome
+  site #1276 Rubén Oliveira (Meia de Ligação, 26a, ovr 80, sem time): nenhum jogador do PES com esse nome
+  site #1536 Ruidíaz (Centroavante, 19a, ovr 75, sem time): nenhum jogador do PES com esse nome
+  site #845 Rulli (Goleiro, 17a, ovr 75, sem time): nenhum jogador do PES com esse nome
+  site #1744 Ruud van Nistelrooy (Centroavante, 33a, ovr 89, Fluminense): nenhum jogador do PES com esse nome
+  site #1423 Salvio (Ponta Direita, 19a, ovr 77, sem time): nenhum jogador do PES com esse nome
+  site #1593 Samaris (Volante, 20a, ovr 87, sem time): nenhum jogador do PES com esse nome
+  site #1497 Saviola (Centroavante, 27a, ovr 79, sem time): nenhum jogador do PES com esse nome
+  site #1584 Sebastián Fernádez (Segundo Atacante, 24a, ovr 75, sem time): nenhum jogador do PES com esse nome
+  site #860 Sebastián Vieira (Goleiro, 26a, ovr 76, sem time): nenhum jogador do PES com esse nome
+  site #1560 Slimani (Centroavante, 21a, ovr 80, sem time): nenhum jogador do PES com esse nome
+  site #1601 Sorín (Lateral Esquerdo, 33a, ovr 85, sem time): nenhum jogador do PES com esse nome
+  site #1540 Stuani (Centroavante, 23a, ovr 79, sem time): nenhum jogador do PES com esse nome
+  site #1513 Suazo (Centroavante, 28a, ovr 80, sem time): nenhum jogador do PES com esse nome
+  site #1594 Thiago Alcântara (Meia de Ligação, 18a, ovr 81, Cruzeiro): nenhum jogador do PES com esse nome
+  site #1323 Torresi (Meia Atacante, 28a, ovr 79, sem time): nenhum jogador do PES com esse nome
+  site #1232 Verón (Meia de Ligação, 34a, ovr 84, Flamengo): nenhum jogador do PES com esse nome
+  site #833 Weverton (Goleiro, 22a, ovr 75, sem time): ambíguo (2 com esse nome)
+      candidato: PES 46279 Weverton (GOL, 21a, Vila Nova)
+      candidato: PES 63560 Weverton (GOL, 21a, sem time)
+  site #1539 Zalayeta (Centroavante, 31a, ovr 79, sem time): nenhum jogador do PES com esse nome
+  site #1781 Zinedine Zidane (Meia Atacante, 37a, ovr 92, sem time): ambíguo (2 com esse nome)
+      candidato: PES 883 Zinedine Zidane (MEI, 36a, sem time)
+      candidato: PES 65362 Zinedine Zidane (MEI, 36a, sem time)
+  site #1635 Zé (Ponta Direita, 22a, ovr 75, sem time): nenhum jogador do PES com esse nome
+  site #1442 Ángel Romero (Ponta Direita, 17a, ovr 84, Botafogo): nenhum jogador do PES com esse nome
+  site #1207 Éder Balanta (Volante, 16a, ovr 77, sem time): nenhum jogador do PES com esse nome

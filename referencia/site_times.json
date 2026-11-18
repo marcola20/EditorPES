@@ -1,0 +1,12 @@
+{
+  "_leia": "Liga os nomes de time do site (site_rosters.tsv) aos IDs de time do PES e corrige IDs de jogador que no site apontam para outro registro.",
+  "times": {
+    "Botafogo": 1246, "Corinthians": 1247, "Coritiba": 1931, "Cruzeiro": 274, "Figueirense": 1932,
+    "Flamengo": 1248, "Fluminense": 1249, "Grêmio": 1250, "Internacional": 1252, "Juventude": 5137,
+    "Náutico": 1935, "Palmeiras": 137, "Paraná": 2464, "Santos": 1254, "Sport": 1936, "São Paulo": 1255,
+    "Vasco": 136, "Vitória": 1937
+  },
+  "correcoes_id": {
+    "14433": 42641
+  }
+}
