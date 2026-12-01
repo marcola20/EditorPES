@@ -498,6 +498,21 @@ class Sessao:
         data, _ = self.montar_novos() if self.total_pendentes() else (self.data, None)
         return self._planejar_escalacoes(data, dados)
 
+    @staticmethod
+    def escalacoes_vistas(dados, times):
+        """[{teamName, atualizadaEmUtc}] das escalações de `times` (nomes do site) como vieram do site."""
+        times = set(times)
+        return [{"teamName": x["teamName"], "atualizadaEmUtc": x["atualizadaEmUtc"]}
+                for x in (dados or {}).get("escalacoes", []) if x.get("teamName") in times]
+
+    def marcar_escalacoes_vistas(self, itens):
+        """Avisa o site que essas escalações estão no jogo ("Marcar como visto" em /admin/escalacoes). Rede: rodar
+        fora da tela. Só no editor completo (o restrito não manda nada ao site). -> resposta do site ou None."""
+        if not itens or not getattr(self.cfg, "completo", True):
+            return None
+        from .site_api import Site
+        return Site.de_config(self.cfg).marcar_escalacoes_vistas(itens)
+
     def pedir_escalacoes(self, dados):
         """Deixa as escalações do site pendentes (vão para o save em "Gravar alterações")."""
         mudancas, _, _ = self._planejar_escalacoes(self.data, dados)
@@ -927,9 +942,9 @@ class Sessao:
         elif self.base_rodada:   # rodízio: os 11 da rodada, cada um com a camisa do sorteio
             lb.aplicar_escalacoes(data, self.offs_elencos, self.base_rodada[1], self.modelos_formacao(),
                                   camisas=lb.camisas_do_plano(self.plano_base_gravado()))
-        self.mudancas_escalacoes = []
+        self.mudancas_escalacoes, self.iguais_escalacoes = [], []
         if self.escalacoes_site:   # por último: vale sobre o elenco já com as transferências
-            self.mudancas_escalacoes, _, _ = self._planejar_escalacoes(data, self.escalacoes_site)
+            self.mudancas_escalacoes, _, self.iguais_escalacoes = self._planejar_escalacoes(data, self.escalacoes_site)
             esc.aplicar(data, self.offs_elencos, self.mudancas_escalacoes)
         return data, banco
 
@@ -951,6 +966,9 @@ class Sessao:
         info["idades"] = sum("idade" in c for c in self.campos_pendentes.values())
         info["camisas"] = len(self.mudancas_camisas)
         info["escalacoes"] = self.mudancas_escalacoes
+        # o que agora está no jogo igual ao site: o site pode dar baixa no aviso de mudanças desses times
+        info["escalacoes_vistas"] = self.escalacoes_vistas(
+            self.escalacoes_site, [m["time"] for m in self.mudancas_escalacoes] + list(self.iguais_escalacoes))
         # o que foi para o save e o site precisa saber (confirmado em sincronizar_site)
         gravadas = self.evo_local.setdefault("gravadas", {})
         for eid, e in self.evolucoes.items():

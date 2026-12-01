@@ -6,7 +6,8 @@
     --rodada-base N                         também põe o rodízio da liga de base da rodada N (os reservas que
                                             menos começaram entram; ver liga_base.rodizio)
 
-O Auto_PES21 roda isto antes de abrir o jogo. O PES precisa estar FECHADO (ele só lê o save ao abrir).
+Depois de gravar (ou se o jogo já estava igual), avisa o site: as escalações que estão no jogo ficam "vistas"
+em /admin/escalacoes (some o aviso de mudanças). O Auto_PES21 roda isto antes de abrir o jogo. O PES precisa estar FECHADO (ele só lê o save ao abrir).
 Saída: 0 = gravou ou já estava igual; 2 = jogo aberto, não gravou; 1 = erro.
 """
 import os
@@ -19,6 +20,24 @@ from editor.site_api import ErroSite  # noqa: E402
 from editor.liga_base import SIGLA_PT  # noqa: E402
 from editor.config import Config  # noqa: E402
 from editor.sessao import Sessao  # noqa: E402
+
+
+def marcar_vistas(s, itens):
+    """O site dá baixa no aviso de mudanças das escalações que estão no jogo. Erro aqui só avisa."""
+    if not itens:
+        return
+    try:
+        r = s.marcar_escalacoes_vistas(itens)
+    except Exception as e:  # noqa: BLE001 - o save já está certo; o aviso no site fica para a próxima
+        print(f"AVISO site: não marquei as escalações como vistas — {e}")
+        return
+    if not r:
+        return
+    print(f"Site: {len(r.get('marcadas') or [])} escalação(ões) marcadas como vistas.")
+    if r.get("mudaramDepois"):
+        print("AVISO site: mudaram de novo depois que eu li (seguem com aviso): " + ", ".join(r["mudaramDepois"]))
+    if r.get("naoAchadas"):
+        print("AVISO site: sem escalação ativa: " + ", ".join(r["naoAchadas"]))
 
 
 def main(argv):
@@ -84,6 +103,8 @@ def main(argv):
 
     if not mudancas and not base_muda:
         print("Escalações: nada a gravar.")
+        if not simular:
+            marcar_vistas(s, s.escalacoes_vistas(dados, iguais))
         return 0
     if simular:
         print(f"Escalações: {len(mudancas)} time(s) do site" + (" e o rodízio da base" if base_muda else "")
@@ -95,9 +116,12 @@ def main(argv):
     info, _ = s.gravar_reaplicando()
     if not info:
         print("Escalações: nada a gravar.")
+        marcar_vistas(s, s.escalacoes_vistas(dados, iguais))
         return 0
     extra = f" + rodízio da base (rodada {info['rodizio_base']})" if info.get("rodizio_base") else ""
     print(f"Escalações gravadas: {len(info['escalacoes'])} time(s){extra}. Backup: {os.path.basename(info['save'])}")
+    # só o rodízio da base gravou: as do site estavam iguais e também contam como vistas
+    marcar_vistas(s, info.get("escalacoes_vistas") if mudancas else s.escalacoes_vistas(dados, iguais))
     return 0
 
 

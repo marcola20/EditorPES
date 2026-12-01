@@ -125,6 +125,14 @@ class Site:
             raise ErroSite("Sem token do site (dados/site.json).")
         return self._pedir("PUT", "/api/admin/pes/liga-base", {"times": times, "temporada": temporada})
 
+    def marcar_escalacoes_vistas(self, itens):
+        """itens = [{"teamName", "atualizadaEmUtc"}] (como vieram de escalacoes()): o site dá baixa no aviso
+        "Mudanças desde a última vez que você viu" dessas versões. -> {marcadas, mudaramDepois, naoAchadas};
+        None se o site ainda não tem o endpoint."""
+        if not self.token:
+            raise ErroSite("Sem token do site (dados/site.json).")
+        return self._pedir("POST", "/api/admin/pes/escalacoes/vistas", itens)
+
     def escalacoes(self):
         """Só a escalação ATIVA de cada time: [{teamName, formacao, atualizadaEmUtc, titulares: [{codigo, nome,
         posicao, posicaoPes, podemJogar, x, y, playerId, jogador, pesId}], reservas: [{playerId, nome, pesId}]}].

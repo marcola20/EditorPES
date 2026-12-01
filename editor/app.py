@@ -1286,10 +1286,18 @@ class App(tk.Tk):
 
         def trabalho():
             dados = self.sessao.buscar_escalacoes()
-            return dados, self.sessao.conferir_escalacoes(dados)
+            conferido = self.sessao.conferir_escalacoes(dados)
+            mudancas, _, iguais = conferido
+            vistas = None
+            if not mudancas and iguais:   # o jogo já está igual ao site: some o aviso em /admin/escalacoes
+                try:
+                    vistas = self.sessao.marcar_escalacoes_vistas(self.sessao.escalacoes_vistas(dados, iguais))
+                except Exception:  # noqa: BLE001 - só o aviso do site
+                    vistas = None
+            return dados, conferido, vistas
 
         def depois(res):
-            dados, (mudancas, avisos, iguais) = res
+            dados, (mudancas, avisos, iguais), vistas = res
             linhas = []
             for m in mudancas:
                 txt = f"• {m['time']}: {m['formacao']}"
@@ -1306,6 +1314,8 @@ class App(tk.Tk):
                 linhas.append(txt)
             if iguais:
                 linhas.append(f"Já iguais ao site: {len(iguais)} time(s).")
+            if vistas and vistas.get("marcadas"):
+                linhas.append(f"Marcadas como vistas no site: {len(vistas['marcadas'])}.")
             if avisos:
                 linhas.append("\nAvisos (não mexi nestes):\n" + "\n".join("• " + a for a in avisos[:20]))
             if not mudancas:
@@ -1496,10 +1506,18 @@ class App(tk.Tk):
                     base = s.enviar_liga_base_ao_site()
                 except Exception as e:  # noqa: BLE001 - dá para mandar de novo pelo botão
                     base = e
+            vistas = None
+            if info and info.get("escalacoes_vistas"):   # escalações no jogo: some o aviso em /admin/escalacoes
+                try:
+                    vistas = s.marcar_escalacoes_vistas(info["escalacoes_vistas"])
+                except Exception as e:  # noqa: BLE001 - só o aviso do site; o save já está certo
+                    vistas = e
+            self._vistas_gravacao = vistas
             return info, conflitos, sinc, erro_sinc, base
 
         def depois(res):
             info, conflitos, sinc, erro_sinc, base = res
+            vistas = getattr(self, "_vistas_gravacao", None)
             self._carregou()
             partes = []
             if info:
@@ -1518,6 +1536,12 @@ class App(tk.Tk):
                 partes.append(f"{info['camisas']} camisa(s) trocadas nos elencos.")
             if info and info.get("escalacoes"):
                 partes.append("Escalação do site gravada em: " + ", ".join(m["time"] for m in info["escalacoes"]) + ".")
+            if isinstance(vistas, Exception):
+                partes.append(f"Não consegui marcar as escalações como vistas no site ({vistas}).")
+            elif vistas and vistas.get("marcadas"):
+                partes.append(f"Site: {len(vistas['marcadas'])} escalação(ões) marcadas como vistas." +
+                              ("\nMudaram de novo depois (seguem com aviso): " + ", ".join(vistas["mudaramDepois"])
+                               if vistas.get("mudaramDepois") else ""))
             if isinstance(base, Exception):
                 partes.append(f"Liga de base gravada no jogo, mas não consegui mandar ao site ({base}). Use "
                               f"“Liga de base…” › “Enviar ao site” depois.")
