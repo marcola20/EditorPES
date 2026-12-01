@@ -30,6 +30,8 @@ class Config:
     evolucoes: str = os.path.join(PASTA, "dados", "evolucoes_site.json")
     # Último sorteio da liga de base gravado no save (times, formações, titulares e reservas).
     liga_base: str = os.path.join(PASTA, "dados", "liga_base.json")
+    # Formações do site aprendidas do save (bytes da formação no jogo e lugar de cada posição do site).
+    formacoes_jogo: str = os.path.join(PASTA, "dados", "formacoes_jogo.json")
     # Nomes de processo (minúsculos, sem .exe) que impedem a gravação.
     processos_proibidos: tuple = field(default=("pes2021", "player data editor"))
 

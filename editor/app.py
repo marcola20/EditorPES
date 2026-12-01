@@ -362,6 +362,7 @@ class App(tk.Tk):
         ttk.Button(topo, text="Conferir transferências…", command=self.conferir_transferencias).pack(
             side="right", padx=(0, 8))
         ttk.Button(topo, text="Liga de base…", command=self.liga_base).pack(side="right", padx=(0, 8))
+        ttk.Button(topo, text="Escalações do site…", command=self.escalacoes_do_site).pack(side="right", padx=(0, 8))
         ttk.Button(topo, text="Enviar atributos ao site…", command=self.enviar_atributos_ao_site).pack(
             side="right", padx=(0, 8))
         ttk.Button(topo, text="Enviar camisas ao site…", command=self.enviar_camisas_ao_site).pack(
@@ -1262,6 +1263,41 @@ class App(tk.Tk):
 
         self._em_segundo_plano("Baixando os times do site…", self.sessao.buscar_elencos_do_site, depois)
 
+    def escalacoes_do_site(self):
+        """Formação, titulares e banco de cada time do site no jogo: mostra o que muda e deixa para gravar."""
+        if not self.carregado:
+            return
+
+        def trabalho():
+            dados = self.sessao.buscar_escalacoes()
+            return dados, self.sessao.conferir_escalacoes(dados)
+
+        def depois(res):
+            dados, (mudancas, avisos, iguais, aprendidas) = res
+            linhas = [f"Formação aprendida do jogo: {n} (do {t})" for n, t in aprendidas]
+            for m in mudancas:
+                txt = f"• {m['time']}: {m['formacao']}"
+                if m["troca_formacao"]:
+                    txt += " — troca a formação"
+                if m["entram"]:
+                    txt += " — entram " + ", ".join(m["entram"]) + "; saem " + ", ".join(m["saem"])
+                if not m["troca_formacao"] and not m["entram"]:
+                    txt += " — só lugares/banco"
+                linhas.append(txt)
+            if iguais:
+                linhas.append(f"Já iguais ao site: {len(iguais)} time(s).")
+            if avisos:
+                linhas.append("\nAvisos (não mexi nestes):\n" + "\n".join("• " + a for a in avisos[:20]))
+            if not mudancas:
+                messagebox.showinfo("Escalações do site", "Nada a mudar.\n\n" + "\n".join(linhas), parent=self)
+                return
+            if messagebox.askyesno("Escalações do site", "\n".join(linhas) +
+                                   f"\n\nDeixar os {len(mudancas)} time(s) para “Gravar alterações”?", parent=self):
+                self.sessao.pedir_escalacoes(dados)
+                self._atualizar_botao_gravar()
+
+        self._em_segundo_plano("Baixando as escalações do site…", trabalho, depois)
+
     def liga_base(self):
         """Sorteia os 10 times da liga de base (Série B do jogo) com os sem clube do site e mostra para conferir."""
         if not self.carregado:
@@ -1403,6 +1439,8 @@ class App(tk.Tk):
             linhas.append(f"• Idade do site em {len(idades)} jogador(es): {exemplos}" + ("…" if len(idades) > 5 else ""))
         if s.camisas:
             linhas.append(f"• Camisas do site: {len(s.pids_camisas())} jogador(es) em {len(s.camisas)} time(s)")
+        if s.escalacoes_site:
+            linhas.append("• Escalações do site (formação, titulares e banco)")
         if s.base_plano:
             linhas.append(f"• Liga de base: {len(s.base_plano['times'])} times da Série B do jogo com escalação "
                           f"e formação novas")
@@ -1456,6 +1494,8 @@ class App(tk.Tk):
                 partes.append(f"Idade do site gravada em {info['idades']} jogador(es).")
             if info and info.get("camisas"):
                 partes.append(f"{info['camisas']} camisa(s) trocadas nos elencos.")
+            if info and info.get("escalacoes"):
+                partes.append("Escalação do site gravada em: " + ", ".join(m["time"] for m in info["escalacoes"]) + ".")
             if isinstance(base, Exception):
                 partes.append(f"Liga de base gravada no jogo, mas não consegui mandar ao site ({base}). Use "
                               f"“Liga de base…” › “Enviar ao site” depois.")

@@ -8,6 +8,7 @@ import struct
 import unicodedata
 
 from . import gravacao
+from . import escalacoes as esc
 from . import liga_base as lb
 from .formato import (atributos_originais, descomprimir_pesdb, escrever_atributos, indice_banco, indice_save,
                       ler_elencos, ler_times, montar_jogadores)
@@ -54,6 +55,8 @@ class Sessao:
         self.transferencias = []   # [(pid, tid destino)] pendentes
         self.camisas = {}          # tid -> {pid: camisa} pedidas pelo site (aba Camisas), pendentes
         self.base_plano = None     # sorteio da liga de base pendente (escalação/formação ao gravar)
+        self.escalacoes_site = None  # escalações do site pendentes: ({lineups, ligacoes}), refeitas ao montar
+        self._pids_escalacoes = set()
         self._pids_base = set()    # quem tem transferência pendente por causa dele
         self._modelos_base = None
         self.selecoes = set(range(1, 100)) | set(range(1000, 1100)) | {1550, 1551}
@@ -429,7 +432,7 @@ class Sessao:
         base = {j["pid"] for t in (getattr(self, "base_plano", None) or {}).get("times", [])
                 for j in t["titulares"] + t["reservas"]}
         return len(set(self.pendentes) | set(self.campos_pendentes) | transferidos | set(self.pids_camisas())
-                   | base)
+                   | base | getattr(self, "_pids_escalacoes", set()))
 
     def pids_camisas(self):
         """Quem muda de camisa pelo site (só quem já está no clube no jogo com outro número ou chega nele)."""
@@ -462,6 +465,53 @@ class Sessao:
             self.transferir(pid, None)
             saidas.append((self.jogadores[pid].nome, [self.times.get(t, str(t)) for t in clubes]))
         return saidas, avisos
+
+    # ------------------------------------------------------------ escalações do site (formação e titulares)
+
+    def buscar_escalacoes(self):
+        """Escalações do site + jogadores com ID do PES (rede: rodar fora da tela). -> {lineups, ligacoes}"""
+        from .site_api import Site
+        site = Site.de_config(self.cfg)
+        return {"lineups": site.escalacoes(), "ligacoes": self.buscar_elencos_do_site()}
+
+    def _planejar_escalacoes(self, data, dados, aprender=False):
+        correcoes = self._correcoes_id()
+        pes_site = {j["playerId"]: j.get("pesId") for j in dados["ligacoes"]}
+
+        def pes_de(site_id):
+            pid = pes_site.get(site_id)
+            if pid is None:
+                pid = self.ligacoes.pes_de(site_id)
+            return correcoes.get(pid, pid)
+
+        clubes = self._clubes_dos_times_do_site(dados["ligacoes"])
+        biblioteca = esc.Biblioteca(self.cfg.formacoes_jogo)
+        aprendidas = []
+        if aprender:
+            aprendidas = esc.aprender(data, self.offs_elencos, dados["lineups"], clubes.get, pes_de, biblioteca)
+            if aprendidas:
+                biblioteca.gravar()
+        nome = lambda pid: self.jogadores[pid].nome if pid in self.jogadores else f"PES {pid}"  # noqa: E731
+        mudancas, avisos, iguais = esc.planejar(data, self.offs_elencos, dados["lineups"], clubes.get, pes_de,
+                                                biblioteca, nome)
+        if aprender:
+            return mudancas, avisos, iguais, aprendidas
+        return mudancas, avisos, iguais
+
+    def conferir_escalacoes(self, dados):
+        """Aprende as formações que já estão no jogo igual ao site e diz o que mudaria (sobre o save + o que já
+        está pendente). Não deixa nada pendente. -> (mudancas, avisos, iguais, aprendidas)"""
+        data, _ = self.montar_novos() if self.total_pendentes() else (self.data, None)
+        return self._planejar_escalacoes(data, dados, aprender=True)
+
+    def pedir_escalacoes(self, dados):
+        """Deixa as escalações do site pendentes (vão para o save em "Gravar alterações")."""
+        mudancas, _, _ = self._planejar_escalacoes(self.data, dados)
+        self.escalacoes_site = dados
+        elencos = abrir_elencos(self.data, self.offs_elencos)
+        # os titulares dos times que mudam contam como pendentes (o botão "Gravar" depende disso)
+        self._pids_escalacoes = {elencos[m["tid"]].vagas[v][0] for m in mudancas for v in m["escalacao"][:11]}
+        return mudancas
 
     # ------------------------------------------------------------ transferências do site (janela de transferências)
 
@@ -848,12 +898,16 @@ class Sessao:
                     elencos[tid].gravar(data)
         if self.base_plano:   # liga de base: titulares na ordem da formação, camisas e formação do modelo
             lb.aplicar_escalacoes(data, self.offs_elencos, self.base_plano, self.modelos_formacao())
+        self.mudancas_escalacoes = []
+        if self.escalacoes_site:   # por último: vale sobre o elenco já com as transferências
+            self.mudancas_escalacoes, _, _ = self._planejar_escalacoes(data, self.escalacoes_site)
+            esc.aplicar(data, self.offs_elencos, self.mudancas_escalacoes)
         return data, banco
 
     def gravar(self):
         data, banco = self.montar_novos()
         extra = []
-        if self.transferencias or self.camisas or self.base_plano:
+        if self.transferencias or self.camisas or self.base_plano or self.escalacoes_site:
             extra = [(INICIO_ELENCOS, fim_elencos(self.offs_elencos)),
                      (INICIO_TATICAS, fim_taticas(self.offs_elencos))]
         info = gravacao.gravar(self.cfg, self.save_raw, self.data, data, self.banco_raw, self.banco, banco,
@@ -864,6 +918,7 @@ class Sessao:
         info["elencos"] = self.mudancas_elencos
         info["idades"] = sum("idade" in c for c in self.campos_pendentes.values())
         info["camisas"] = len(self.mudancas_camisas)
+        info["escalacoes"] = self.mudancas_escalacoes
         # o que foi para o save e o site precisa saber (confirmado em sincronizar_site)
         gravadas = self.evo_local.setdefault("gravadas", {})
         for eid, e in self.evolucoes.items():
@@ -896,6 +951,7 @@ class Sessao:
         transferencias = list(self.transferencias)   # elencos: refeitos sobre o que o jogo gravou
         tinha_idades = any("idade" in c for c in self.campos_pendentes.values())
         camisas = dict(self.camisas)   # espelho do site: vale de novo sobre o que o jogo gravou
+        escalacoes_site = self.escalacoes_site   # idem: refeitas sobre o que o jogo gravou
         base_plano = self.base_plano   # a escalação confere o elenco de novo ao montar
         antes = {pid: list(self.jogadores[pid].atributos) for pid in pendentes}
         self.carregar()
@@ -911,6 +967,8 @@ class Sessao:
             self.aplicar_idades_do_site()
         self.transferencias = transferencias
         self.camisas = camisas
+        if escalacoes_site:
+            self.pedir_escalacoes(escalacoes_site)
         return (self.gravar() if self.total_pendentes() else None), conflitos
 
     # ------------------------------------------------------------ evoluções do site (venda rápida)

@@ -125,6 +125,13 @@ class Site:
             raise ErroSite("Sem token do site (dados/site.json).")
         return self._pedir("PUT", "/api/admin/pes/liga-base", {"times": times, "temporada": temporada})
 
+    def escalacoes(self):
+        """Todas as escalações dos times (a do site que o admin vê em /admin/escalacoes): [{teamName, formation,
+        isActive, starters: [{slotCode, player: {playerId, name}}], bench: [...], updatedAtUtc, …}]."""
+        if not self.token:
+            raise ErroSite("Sem token do site (dados/site.json).")
+        return self._get("/api/admin/lineups") or []
+
     def enviar_camisas(self, itens):
         """itens = [{"playerId", "numero"}] com as camisas do jogo. O site só preenche quem ainda não tem número
         (nunca troca o que o técnico escolheu). -> {gravados, jaTinham, iguais, conflitos}"""

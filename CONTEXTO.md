@@ -39,6 +39,8 @@ Tudo aqui foi descoberto e testado em 2026-09-28. Os scripts de referência est�
   marcação 1 = colocado pelo editor), ~736 times, fim 0x3FFFF. Lista sem buracos, até 40.
 - Táticas: blocos de 628 bytes a partir de 0xa09880, mesma ordem dos elencos. +484..+523 = ordem da escalação
   (índices de vaga, 255 = vazio). **Ao mudar elenco, atualizar essa ordem** (senão aparece "---").
+  +4, +37, +70 = formação EM USO (3 conjuntos de 33 bytes: 11 papéis + 11 pares profundidade/lado, lado maior =
+  direita); +164… e +324… são outras formações guardadas, que a partida não usa. Ver `editor/escalacoes.py`.
 - Time com poucos jogadores (9) faz o jogo recusar o save inteiro. 12+ funciona.
 - Seleções: ids 1–99, 1000–1099, 1550/1551 + inscritas em torneios de seleções (`referencia/selecoes.json`).
   Transferência tira do clube antigo e mantém na seleção.
