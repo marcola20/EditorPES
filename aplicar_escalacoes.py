@@ -3,6 +3,8 @@
 
     python aplicar_escalacoes.py            confere e grava (com backup), se algo mudou
     python aplicar_escalacoes.py --simular  só mostra o que mudaria, não grava
+    --rodada-base N                         também põe o rodízio da liga de base da rodada N (os reservas que
+                                            menos começaram entram; ver liga_base.rodizio)
 
 O Auto_PES21 roda isto antes de abrir o jogo. O PES precisa estar FECHADO (ele só lê o save ao abrir).
 Saída: 0 = gravou ou já estava igual; 2 = jogo aberto, não gravou; 1 = erro.
@@ -12,6 +14,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from editor import gravacao  # noqa: E402
+from editor.elencos import ErroElenco  # noqa: E402
+from editor.site_api import ErroSite  # noqa: E402
+from editor.liga_base import SIGLA_PT  # noqa: E402
 from editor.config import Config  # noqa: E402
 from editor.sessao import Sessao  # noqa: E402
 
@@ -20,6 +25,10 @@ def main(argv):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     simular = "--simular" in argv
+    rodada_base = None
+    if "--rodada-base" in argv:
+        i = argv.index("--rodada-base")
+        rodada_base = int(argv[i + 1]) if i + 1 < len(argv) and argv[i + 1].isdigit() else None
     cfg = Config()
     abertos = gravacao.processos_abertos(cfg)
     if abertos and not simular:
@@ -28,8 +37,15 @@ def main(argv):
 
     s = Sessao(cfg)
     s.carregar()
-    dados = s.buscar_escalacoes()
-    mudancas, avisos, iguais = s.conferir_escalacoes(dados)
+    try:
+        dados = s.buscar_escalacoes()
+        mudancas, avisos, iguais = s.conferir_escalacoes(dados)
+    except ErroSite as e:
+        if not rodada_base:
+            raise
+        # o rodízio da base não depende do site: segue só com ele
+        print(f"AVISO escalações do site: {e}")
+        dados, mudancas, avisos, iguais = None, [], [], []
 
     if iguais:
         print(f"Já iguais ao site: {len(iguais)} time(s)")
@@ -49,19 +65,39 @@ def main(argv):
     for a in avisos:
         print("AVISO " + a)
 
-    if not mudancas:
+    base_muda = False
+    if rodada_base:
+        try:
+            da_rodada, trocas, igual = s.rodizio_da_rodada(rodada_base)
+            if igual:
+                print(f"Liga de base, rodada {rodada_base}: o jogo já está com os titulares da rodada.")
+            else:
+                print(f"Liga de base, rodada {rodada_base}: {len(trocas)} reserva(s) começam jogando")
+                for time, entra, sai, papel in trocas:
+                    print(f"  {time}: entra {entra}, sai {sai} ({SIGLA_PT.get(papel, papel)})")
+                base_muda = True
+                if not simular:
+                    s.pedir_rodizio(rodada_base, da_rodada)
+        except ErroElenco as e:
+            print(f"AVISO liga de base: rodízio não aplicado — {e}")
+            base_muda = False
+
+    if not mudancas and not base_muda:
         print("Escalações: nada a gravar.")
         return 0
     if simular:
-        print(f"Escalações: {len(mudancas)} time(s) mudariam (simulação, nada gravado).")
+        print(f"Escalações: {len(mudancas)} time(s) do site" + (" e o rodízio da base" if base_muda else "")
+              + " mudariam (simulação, nada gravado).")
         return 0
 
-    s.pedir_escalacoes(dados)
+    if mudancas:
+        s.pedir_escalacoes(dados)
     info, _ = s.gravar_reaplicando()
     if not info:
         print("Escalações: nada a gravar.")
         return 0
-    print(f"Escalações gravadas: {len(info['escalacoes'])} time(s). Backup: {os.path.basename(info['save'])}")
+    extra = f" + rodízio da base (rodada {info['rodizio_base']})" if info.get("rodizio_base") else ""
+    print(f"Escalações gravadas: {len(info['escalacoes'])} time(s){extra}. Backup: {os.path.basename(info['save'])}")
     return 0
 
 

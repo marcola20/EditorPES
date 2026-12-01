@@ -55,6 +55,7 @@ class Sessao:
         self.transferencias = []   # [(pid, tid destino)] pendentes
         self.camisas = {}          # tid -> {pid: camisa} pedidas pelo site (aba Camisas), pendentes
         self.base_plano = None     # sorteio da liga de base pendente (escalação/formação ao gravar)
+        self.base_rodada = None    # rodízio da base pendente: (rodada, plano da rodada); o sorteio não muda
         self.escalacoes_site = None  # escalações do site pendentes: ({lineups, ligacoes}), refeitas ao montar
         self._pids_escalacoes = set()
         self._pids_base = set()    # quem tem transferência pendente por causa dele
@@ -429,8 +430,9 @@ class Sessao:
     def total_pendentes(self):
         """Jogadores com alguma coisa esperando gravar (atributos, campos como a idade ou saída de clube)."""
         transferidos = {pid for pid, _ in getattr(self, "transferencias", [])}
-        base = {j["pid"] for t in (getattr(self, "base_plano", None) or {}).get("times", [])
-                for j in t["titulares"] + t["reservas"]}
+        rodada = getattr(self, "base_rodada", None)
+        base = {j["pid"] for plano in (getattr(self, "base_plano", None), rodada and rodada[1])
+                for t in (plano or {}).get("times", []) for j in t["titulares"] + t["reservas"]}
         return len(set(self.pendentes) | set(self.campos_pendentes) | transferidos | set(self.pids_camisas())
                    | base | getattr(self, "_pids_escalacoes", set()))
 
@@ -817,6 +819,38 @@ class Sessao:
             times.append({"nome": t["nome"], "formacao": t["formacao"], "jogadores": jogadores})
         return Site.de_config(self.cfg).enviar_liga_base(times)
 
+    def historico_rodizio(self):
+        """{"N": {"tid": [pids dos 11]}}: o que o rodízio gravou no save em cada rodada da base."""
+        return self._ler_json(self.cfg.rodizio_base).get("rodadas", {})
+
+    def rodizio_da_rodada(self, rodada):
+        """(plano da rodada, trocas, já está no save?) — não deixa nada pendente."""
+        plano = self.plano_base_gravado()
+        if not plano:
+            raise ErroElenco("Nenhuma liga de base gravada ainda (dados/liga_base.json).")
+        da_rodada, trocas = lb.rodizio(plano, self.historico_rodizio(), rodada)
+        no_save = abrir_elencos(self.data, self.offs_elencos)
+        igual = all(t["tid"] in no_save and no_save[t["tid"]].ids == ordem
+                    for t in da_rodada["times"] for ordem in [lb.ordem_no_jogo({"times": [t]})[t["tid"]]])
+        return da_rodada, trocas, igual
+
+    def pedir_rodizio(self, rodada, da_rodada):
+        """Deixa o rodízio pendente; confere numa cópia em memória (levanta ErroElenco se não fechar)."""
+        self.base_rodada = (rodada, da_rodada)
+        try:
+            data, _ = self.montar_novos()
+            abrir_elencos(data, self.offs_elencos)
+        except ErroElenco:
+            self.base_rodada = None
+            raise
+
+    def _registrar_rodizio(self, rodada, da_rodada):
+        dados = self._ler_json(self.cfg.rodizio_base)
+        dados.setdefault("rodadas", {})[str(rodada)] = {
+            str(t["tid"]): [j["pid"] for j in t["titulares"]] for t in da_rodada["times"]}
+        dados["gravado_em"] = datetime.datetime.now().isoformat(timespec="seconds")
+        self._gravar_json(self.cfg.rodizio_base, dados)
+
     def _gravar_plano_base(self):
         plano = dict(self.base_plano, gravado_em=datetime.datetime.now().isoformat(timespec="seconds"))
         plano["times"] = [{k: v for k, v in t.items() if k != "soma"} for t in plano["times"]]
@@ -890,6 +924,9 @@ class Sessao:
                     elencos[tid].gravar(data)
         if self.base_plano:   # liga de base: titulares na ordem da formação, camisas e formação do modelo
             lb.aplicar_escalacoes(data, self.offs_elencos, self.base_plano, self.modelos_formacao())
+        elif self.base_rodada:   # rodízio: os 11 da rodada, cada um com a camisa do sorteio
+            lb.aplicar_escalacoes(data, self.offs_elencos, self.base_rodada[1], self.modelos_formacao(),
+                                  camisas=lb.camisas_do_plano(self.plano_base_gravado()))
         self.mudancas_escalacoes = []
         if self.escalacoes_site:   # por último: vale sobre o elenco já com as transferências
             self.mudancas_escalacoes, _, _ = self._planejar_escalacoes(data, self.escalacoes_site)
@@ -899,7 +936,7 @@ class Sessao:
     def gravar(self):
         data, banco = self.montar_novos()
         extra = []
-        if self.transferencias or self.camisas or self.base_plano or self.escalacoes_site:
+        if self.transferencias or self.camisas or self.base_plano or self.base_rodada or self.escalacoes_site:
             extra = [(INICIO_ELENCOS, fim_elencos(self.offs_elencos)),
                      (INICIO_TATICAS, fim_taticas(self.offs_elencos))]
         info = gravacao.gravar(self.cfg, self.save_raw, self.data, data, self.banco_raw, self.banco, banco,
@@ -907,6 +944,9 @@ class Sessao:
         if self.base_plano:
             self._gravar_plano_base()
             info["liga_base"] = len(self.base_plano["times"])
+        if self.base_rodada:
+            self._registrar_rodizio(*self.base_rodada)
+            info["rodizio_base"] = self.base_rodada[0]
         info["elencos"] = self.mudancas_elencos
         info["idades"] = sum("idade" in c for c in self.campos_pendentes.values())
         info["camisas"] = len(self.mudancas_camisas)
@@ -945,9 +985,11 @@ class Sessao:
         camisas = dict(self.camisas)   # espelho do site: vale de novo sobre o que o jogo gravou
         escalacoes_site = self.escalacoes_site   # idem: refeitas sobre o que o jogo gravou
         base_plano = self.base_plano   # a escalação confere o elenco de novo ao montar
+        base_rodada = self.base_rodada
         antes = {pid: list(self.jogadores[pid].atributos) for pid in pendentes}
         self.carregar()
         self.base_plano = base_plano
+        self.base_rodada = base_rodada
         conflitos = []
         for pid, valores in pendentes.items():
             if pid in self.jogadores and self.jogadores[pid].atributos == antes[pid]:

@@ -28,6 +28,8 @@ TIMES_NA_BASE = 10
 IDADE_MAX = 23            # a idade máxima do draft
 IDADE_MAX_DEFESA = 25     # zagueiros e laterais podem ser um pouco mais velhos (fecham a defesa)
 POR_TIME_MAX = 15         # 11 titulares + até 4 reservas
+TROCAS_POR_RODADA = 2     # rodízio: quantos reservas de linha começam jogando em cada rodada, por time
+GOLEIRO_A_CADA = 3        # rodízio: o goleiro reserva começa nas rodadas múltiplas disto (3, 6, 9…)
 QUASE_CHEIO = MAXIMO - 4  # jogador só do jogo para de entrar num time com isso (sobra vaga para dispensas)
 
 # Papéis na ORDEM DAS VAGAS dos times modelo do jogo (o papel k é o do titular na vaga k).
@@ -300,22 +302,121 @@ def planejar_movimentos(plano, elencos, times_do, selecoes, veteranos, colombia,
 
 # ------------------------------------------------------------------ escalação e formação
 
-def aplicar_escalacoes(data, offs, plano, modelos):
+def _camisas_do_time(t):
+    camisas = list(CAMISAS[t["formacao"]])
+    livres = iter(n for n in [12] + list(range(13, 100)) if n not in camisas)
+    return camisas + [next(livres) for _ in t["reservas"]]
+
+
+def camisas_do_plano(plano):
+    """pid -> camisa do sorteio (titulares pela formação, reservas do 12 em diante). No rodízio cada um fica
+    com a SUA camisa, mesmo começando no banco."""
+    out = {}
+    for t in plano["times"]:
+        ordem = [j["pid"] for j in t["titulares"]] + [j["pid"] for j in t["reservas"]]
+        out.update(zip(ordem, _camisas_do_time(t)))
+    return out
+
+
+def ordem_no_jogo(plano):
+    """tid -> pids na ordem que aplicar_escalacoes grava (titulares nas vagas, reservas depois)."""
+    return {t["tid"]: [j["pid"] for j in t["titulares"]] + [j["pid"] for j in t["reservas"]]
+            for t in plano["times"]}
+
+
+def aplicar_escalacoes(data, offs, plano, modelos, camisas=None):
     """Depois das transferências: cada time da base com os titulares na ordem da formação, reservas depois,
-    camisas novas e a formação copiada do time modelo. Os capitães/batedores voltam ao automático."""
+    camisas novas (ou as de `camisas`, pid -> número) e a formação copiada do time modelo. Os
+    capitães/batedores voltam ao automático."""
     elencos = abrir_elencos(data, offs)
     for t in plano["times"]:
         e = elencos[t["tid"]]
         ordem = [j["pid"] for j in t["titulares"]] + [j["pid"] for j in t["reservas"]]
         if sorted(e.ids) != sorted(ordem):
             raise ErroElenco(f"{t['nome']}: o elenco no jogo não bate com o sorteio depois das transferências")
-        camisas = list(CAMISAS[t["formacao"]])
-        livres = iter(n for n in [12] + list(range(13, 100)) if n not in camisas)
-        camisas += [next(livres) for _ in t["reservas"]]
-        e.vagas = [[pid, num, 1] for pid, num in zip(ordem, camisas)]
+        numeros = [camisas[p] for p in ordem] if camisas else _camisas_do_time(t)
+        e.vagas = [[pid, num, 1] for pid, num in zip(ordem, numeros)]
         e.escalacao = list(range(len(ordem)))
         e.refs = [255] * 10
         e.gravar(data)
         modelo = elencos[modelos[t["formacao"]]]
         a, b = TATICA_COPIA
         data[e.off_tatica + a:e.off_tatica + b] = data[modelo.off_tatica + a:modelo.off_tatica + b]
+
+
+# ------------------------------------------------------------------ rodízio por rodada
+
+def inicios_antes(plano, historico, rodada):
+    """pid -> quantas vezes começou jogando nas rodadas anteriores a `rodada`. historico = {"N": {"tid": [pids
+    dos 11]}} (o que foi gravado no save a cada rodada); a rodada 1 sem registro conta os titulares do sorteio."""
+    conta = {}
+    for k in range(1, rodada):
+        rod = (historico or {}).get(str(k))
+        if rod is None and k == 1:
+            rod = {str(t["tid"]): [j["pid"] for j in t["titulares"]] for t in plano["times"]}
+        for pids in (rod or {}).values():
+            for p in pids:
+                conta[p] = conta.get(p, 0) + 1
+    return conta
+
+
+def _nivel(pos, papel):
+    """0 = posição do papel, 1.. = improviso (na ordem de IMPROVISO), None = não joga ali."""
+    if pos == papel:
+        return 0
+    lista = IMPROVISO.get(papel, [])
+    return lista.index(pos) + 1 if pos in lista else None
+
+
+def rodizio(plano, historico, rodada, trocas=TROCAS_POR_RODADA, goleiro_a_cada=GOLEIRO_A_CADA):
+    """Escalação da rodada: parte dos titulares do sorteio e, em cada time, põe para começar os `trocas`
+    reservas de linha que MENOS começaram, cada um no lugar (da posição dele ou de um improviso aceitável) do
+    titular que MAIS começou. O goleiro reserva começa nas rodadas múltiplas de `goleiro_a_cada`. Mesmo
+    histórico + mesma rodada = mesma escalação (desempate sorteado com semente fixa).
+
+    Devolve (plano da rodada, trocas [(time, entra, sai, papel)])."""
+    inicios = inicios_antes(plano, historico, rodada)
+    rng = random.Random(f"{plano.get('semente')}-{rodada}")
+    novo = {k: v for k, v in plano.items() if k != "times"}
+    novo["times"], feitas = [], []
+    for t in plano["times"]:
+        tit = [dict(j) for j in t["titulares"]]
+        res = [dict(j) for j in t["reservas"]]
+        mexidos = set()
+
+        def trocar(k, r):
+            sai = tit[k]
+            tit[k] = dict(r, papel=sai["papel"], improvisado=r["pos"] != sai["papel"])
+            res.remove(r)
+            res.append({c: v for c, v in sai.items() if c not in ("papel", "improvisado")})
+            mexidos.add(k)
+            feitas.append((t["nome"], r["nome"], sai["nome"], sai["papel"]))
+
+        goleiros = [r for r in res if r["pos"] == "GK"]
+        if goleiro_a_cada and rodada % goleiro_a_cada == 0 and goleiros:
+            k = next((k for k, j in enumerate(tit) if j["papel"] == "GK"), None)
+            if k is not None:
+                trocar(k, min(goleiros, key=lambda r: (inicios.get(r["pid"], 0), -r["overall"])))
+
+        sorteio = {r["pid"]: rng.random() for r in res}
+        candidatos = sorted((r for r in res if r["pos"] != "GK"),
+                            key=lambda r: (inicios.get(r["pid"], 0), -r["overall"], sorteio[r["pid"]]))
+        feitas_aqui = 0
+        for r in candidatos:
+            if feitas_aqui >= trocas:
+                break
+            ini = inicios.get(r["pid"], 0)
+            opcoes = []
+            for k, j in enumerate(tit):
+                if k in mexidos or j["papel"] == "GK":
+                    continue
+                nivel = _nivel(r["pos"], j["papel"])
+                if nivel is None or inicios.get(j["pid"], 0) < ini:
+                    continue   # não troca por quem começou menos que ele
+                opcoes.append((nivel, -inicios.get(j["pid"], 0), j["overall"], rng.random(), k))
+            if opcoes:
+                trocar(min(opcoes)[-1], r)
+                feitas_aqui += 1
+        res.sort(key=lambda j: (j["pos"] != "GK", -j["overall"]))
+        novo["times"].append(dict(t, titulares=tit, reservas=res))
+    return novo, feitas
