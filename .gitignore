@@ -19,3 +19,7 @@ backup-editor-*/
 # Dados binários do jogo (Konami), grandes: ficam só no disco
 referencia/*.dat
 referencia/*.bin
+
+# Saida do empacotar.py (pacote da release)
+build/
+dist/

@@ -18,6 +18,14 @@ e ajuste. Sem ele, o editor procura o save sozinho em `Documentos\KONAMI` e usa 
 
 ## Usar em outro PC
 
+O jeito mais fácil é baixar o **`EditorPES-vX.Y.Z.zip`** na página de
+[releases](https://github.com/marcola20/EditorPES/releases) (o repositório é privado: precisa de acesso). Ele já traz
+um Python próprio, com o tkinter: não precisa instalar nada. Descompacte, siga o `LEIA-ME.txt` e abra pelo
+**`Abrir Editor PES.bat`**. Versão nova: descompacte o zip novo por cima (o `caminhos.ini`, o `dados/site.json` e os
+backups ficam).
+
+Pelo código (sem o zip):
+
 1. **Python 3.10+** (só a biblioteca padrão).
 2. **O mesmo PES 2021 com o patch "PES 2009 Remake"** (a pasta do patch, com faces e camisas instaladas).
 3. **PES2021 Player Data Editor** — o editor usa o `decrypter21.exe` e o `encrypter21.exe` de `Data\Lib` para abrir e
@@ -86,3 +94,13 @@ python testes\teste_editor.py
 ```
 
 Lê o save e o banco reais, mas só grava em cópias temporárias.
+
+## Publicar uma versão (release)
+
+```
+git tag v1.2.0
+git push origin v1.2.0
+```
+
+O GitHub roda o `empacotar.py` (código do git + Python embutido + tkinter) e cria a release com o zip
+(`.github/workflows/release.yml`). Para testar o pacote aqui: `python empacotar.py 1.2.0` (sai em `dist/`).
