@@ -5,6 +5,10 @@ __pycache__/
 # Segredo: token de admin do site Fc25_Draft
 dados/site.json
 
+# Caminhos deste PC (cada PC tem o seu; modelo em caminhos.exemplo.ini) e backups do save
+caminhos.ini
+backups/
+
 # Caches, logs e cópias de segurança (regeráveis ou já cobertos pelo git)
 dados/site_cache.json
 dados/pesdb/

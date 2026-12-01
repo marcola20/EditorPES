@@ -12,8 +12,32 @@ Precisa de Python 3.10 ou mais novo (só biblioteca padrão, nada para instalar)
 - dê dois cliques em **`EditorPES.pyw`** (abre com `pythonw`, sem janela de console); ou
 - pelo terminal, na pasta do projeto: `python EditorPES.pyw` (mostra erros no console).
 
-Os caminhos do save, do `Player.bin` do patch, do `decrypter21.exe`/`encrypter21.exe` e da pasta de backups
-estão em [`editor/config.py`](editor/config.py). Ajuste lá se algo mudar de lugar.
+Os caminhos deste PC (pasta do PES, pasta do PES2021 Player Data Editor, save e backups) ficam em
+**`caminhos.ini`**, que não vai para o git. Copie [`caminhos.exemplo.ini`](caminhos.exemplo.ini) para `caminhos.ini`
+e ajuste. Sem ele, o editor procura o save sozinho em `Documentos\KONAMI` e usa os caminhos padrão.
+
+## Usar em outro PC
+
+1. **Python 3.10+** (só a biblioteca padrão).
+2. **O mesmo PES 2021 com o patch "PES 2009 Remake"** (a pasta do patch, com faces e camisas instaladas).
+3. **PES2021 Player Data Editor** — o editor usa o `decrypter21.exe` e o `encrypter21.exe` de `Data\Lib` para abrir e
+   gravar o save. É de terceiros: baixe à parte.
+4. **`caminhos.ini`** — copie de `caminhos.exemplo.ini` e ajuste as pastas.
+5. **`dados/site.json`** — `{"url": "https://cbfv-app.onrender.com", "token": "<token de admin>"}` (não vai para o
+   git).
+6. **Um save com os mesmos elencos do PC principal** — transferências, evoluções e camisas são gravadas só no save de
+   quem cuida disso. Copie o `EDIT00000000` atualizado; senão as escalações avisam "não está no elenco do jogo".
+
+Num PC extra, use só **Escalações do site** (ou o `aplicar_escalacoes.py`, que o Auto_PES21 chama antes de abrir o
+jogo): ele só LÊ do site. Transferências, atributos, evoluções e camisas ficam no PC principal, para dois PCs não
+mandarem coisas diferentes ao site.
+
+## Escalações do site
+
+`python aplicar_escalacoes.py` (ou **Escalações do site…**) põe no save a escalação ATIVA de cada time do site:
+formação (o papel de cada um vem da posição do site), titulares, banco, funções especiais (capitão, batedores e os 3
+que atacam; "Melhor na função" vem escolhido pelo site), instruções ofensivas, defensivas e avançadas e substituições
+automáticas. `--simular` só mostra o que mudaria. O PES precisa estar fechado.
 
 ## Importar elencos do Fc25_Draft
 
