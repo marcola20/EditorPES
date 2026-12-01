@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Escalação ATIVA do site no jogo: formação, quem joga em cada lugar e a ordem do banco.
+"""Escalação ATIVA do site no jogo: formação, quem joga em cada lugar, a ordem do banco, as funções especiais
+(capitão, batedores, os 3 que atacam), as instruções (ofensivas, defensivas e avançadas) e as substituições
+automáticas.
 
 Vem de GET /api/admin/pes/escalacoes (só a ativa de cada time): para cada lugar, a posição do catálogo do site
 (GOL, ZAG, MAT, SA…), o ID do PES do jogador e onde o lugar aparece no campo desenhado do site (x, y em %).
@@ -28,6 +30,27 @@ CONJUNTOS = (4, 37, 70)
 TODOS_CONJUNTOS = (4, 37, 70, 164, 197, 230, 324, 357, 390)
 TAM_CONJUNTO = 33
 INICIO, FIM = 4, 103      # os 3 conjuntos da formação em uso, juntos
+
+# Funções especiais (+524, 10 vagas do elenco, 255 = o jogo escolhe), na ordem do save (teste de 01/12/2026):
+REFS = 524
+ORDEM_FUNCOES = ("faltaLonga", "faltaCurta1", "faltaCurta2", "escanteioEsquerdo", "escanteioDireito", "penaltis",
+                 "ataque1", "ataque2", "ataque3", "capitao")
+AUTOMATICO = 255
+# Instruções do 1º grupo da tática (o da formação em uso). Opções de 2 valores do site (1/2) -> byte:
+# "menos" = valor - 1; "inverso" = 2 - valor.
+INSTRUCOES_SIM_NAO = {"estiloOfensivo": (103, "menos"), "provocador": (104, "menos"), "areaDeAtaque": (105, "inverso"),
+                      "posicionamento": (106, "menos"), "estiloDefensivo": (107, "inverso"),
+                      "areaDeContencao": (108, "inverso"), "pressao": (109, "inverso")}
+INSTRUCOES_NUMERO = {"alcanceDeApoio": 144, "linhaDefensiva": 146, "densidade": 147}   # 1 a 10, como no site
+# Instruções avançadas: 4 espaços de 8 bytes a partir de +112 (opção em +0, vaga do jogador em +4).
+AVANCADAS = (("ataque1", "jogadorAtaque1", 112), ("ataque2", "jogadorAtaque2", 120),
+             ("defesa1", "jogadorDefesa1", 128), ("defesa2", "jogadorDefesa2", 136))
+# valor do site -> código no jogo (conferidos nos testes de 01/12/2026). Valor novo no site, fora daqui: o espaço
+# fica como está, com aviso.
+CODIGO_ATAQUE = {1: 0, 2: 10, 3: 9, 4: 8, 5: 1, 6: 4, 7: 5, 8: 6, 9: 2, 10: 7, 11: 3}
+CODIGO_DEFESA = {1: 0, 2: 16, 3: 12, 4: 11, 5: 15, 6: 13}
+COM_JOGADOR_ATAQUE, COM_JOGADOR_DEFESA = {2, 4}, {5}   # Ancoragem, Defensivo; Pivô Contra-ataque
+SUBSTITUICOES = 534   # substituições automáticas: valor do site - 1 (Desativado 0 … Muito Cedo 3)
 
 # id da posição no site (1 = GOL … 13 = SA) -> papel no PES (índice de POSICOES)
 SITE_PARA_PES = {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 8, 8: 6, 9: 9, 10: 7, 11: 10, 12: 12, 13: 11}
@@ -138,6 +161,53 @@ def escolher_formacao(atual, papeis, lugares, por_papel):
     return c, distribuir(c, papeis, lugares), "ajustada só nos lugares que mudaram de papel"
 
 
+def tatica_do_site(x, e, tatica, vaga_de, avisos):
+    """Funções especiais, instruções e substituições automáticas do site sobre a tática atual do time.
+    `vaga_de(item)` = vaga do elenco do jogador do site (None se não está no elenco). -> (refs, {offset: byte})."""
+    time = x["teamName"]
+    refs = list(e.refs)
+    funcoes = x.get("funcoes")
+    if funcoes is not None:
+        for k, campo in enumerate(ORDEM_FUNCOES):
+            j = funcoes.get(campo)
+            v = vaga_de(j) if j else None
+            if j and v is None:
+                avisos.append(f"{time}: {campo} do site não está no elenco do jogo — ficou automático.")
+            refs[k] = AUTOMATICO if v is None else v
+    bytes_ = {}
+    ins = x.get("instrucoes") or {}
+    for campo, (off, jeito) in INSTRUCOES_SIM_NAO.items():
+        v = ins.get(campo)
+        if v in (1, 2):
+            bytes_[off] = v - 1 if jeito == "menos" else 2 - v
+    for campo, off in INSTRUCOES_NUMERO.items():
+        v = ins.get(campo)
+        if isinstance(v, int) and 1 <= v <= 10:
+            bytes_[off] = v
+    for campo, campo_jog, off in AVANCADAS:
+        v = ins.get(campo)
+        if v is None:
+            continue
+        ataque = campo.startswith("ataque")
+        codigo = (CODIGO_ATAQUE if ataque else CODIGO_DEFESA).get(v)
+        if codigo is None:
+            avisos.append(f"{time}: instrução avançada {v} ({campo}) não existe no editor — ficou como estava.")
+            continue
+        bytes_[off] = codigo
+        if v in (COM_JOGADOR_ATAQUE if ataque else COM_JOGADOR_DEFESA):
+            j = ins.get(campo_jog)
+            vj = vaga_de(j) if j else None
+            if vj is None:   # sem jogador no site (ou fora do elenco): fica o que o jogo tinha, se ainda vale
+                vj = tatica[off + 4] if tatica[off + 4] < len(e.vagas) else 0
+            bytes_[off + 4] = vj
+        else:
+            bytes_[off + 4] = 0
+    sub = x.get("substituicoesAutomaticas")
+    if sub in (1, 2, 3, 4):
+        bytes_[SUBSTITUICOES] = sub - 1
+    return refs, bytes_
+
+
 def avisos_duplicadas(escalacoes):
     n = Counter(x["teamName"] for x in escalacoes)
     return [f"{t}: {k} escalações ativas no site — não mexi (deixe só uma ativa)." for t, k in sorted(n.items()) if k > 1]
@@ -194,7 +264,11 @@ def planejar(data, offs, escalacoes, tid_do_time, pes_de, nome_do_pid=str):
         nova_escalacao = titulares + banco + resto
 
         novo = atual if conj == atual[:TAM_CONJUNTO] else conj * len(CONJUNTOS)
-        if nova_escalacao == e.escalacao and novo == atual:
+        tatica = bytes(data[e.off_tatica:e.off_tatica + 628])
+        refs, extras = tatica_do_site(x, e, tatica, lambda j: vaga_do_pid.get(pes_de(j)), avisos)
+        extras = {o: b for o, b in extras.items() if tatica[o] != b}
+        muda_funcoes = refs != e.refs
+        if nova_escalacao == e.escalacao and novo == atual and not muda_funcoes and not extras:
             iguais.append(time)
             continue
         antes = {e.vagas[v][0] for v in e.escalacao[:11]}
@@ -202,16 +276,22 @@ def planejar(data, offs, escalacoes, tid_do_time, pes_de, nome_do_pid=str):
         mudancas.append({"tid": tid, "time": time, "formacao": nome, "conjuntos": novo,
                          "escalacao": nova_escalacao, "troca_formacao": novo != atual, "origem": origem,
                          "papeis_antes": nomes_papeis(atual), "papeis_depois": nomes_papeis(novo),
+                         "refs": refs, "extras": extras, "troca_funcoes": muda_funcoes,
+                         "troca_instrucoes": bool(extras),
+                         "troca_lugares": nova_escalacao != e.escalacao,
                          "entram": [nome_do_pid(p) for p in depois - antes],
                          "saem": [nome_do_pid(p) for p in antes - depois]})
     return mudancas, avisos, iguais
 
 
 def aplicar(data, offs, mudancas):
-    """Escreve no `data` (bytearray) a formação e a ordem de cada mudança."""
+    """Escreve no `data` (bytearray) formação, ordem, funções especiais e instruções de cada mudança."""
     elencos = abrir_elencos(data, offs)
     for m in mudancas:
         e = elencos[m["tid"]]
         e.escalacao = list(m["escalacao"])
+        e.refs = list(m["refs"])
         e.gravar(data)
         data[e.off_tatica + INICIO:e.off_tatica + FIM] = m["conjuntos"]
+        for off, b in m["extras"].items():
+            data[e.off_tatica + off] = b

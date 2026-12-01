@@ -41,6 +41,9 @@ Tudo aqui foi descoberto e testado em 2026-09-28. Os scripts de referência est�
   (índices de vaga, 255 = vazio). **Ao mudar elenco, atualizar essa ordem** (senão aparece "---").
   +4, +37, +70 = formação EM USO (3 conjuntos de 33 bytes: 11 papéis + 11 pares profundidade/lado, lado maior =
   direita); +164… e +324… são outras formações guardadas, que a partida não usa. Ver `editor/escalacoes.py`.
+  Mesma tática: +103..109 instruções sim/não, +144/+146/+147 alcance/linha/densidade, +112+8k avançadas (opção,
+  vaga em +4), +524 funções especiais (falta longa, curta 1, curta 2, esc. esq, esc. dir, pênalti, 3 que atacam,
+  capitão; 255 = automático), +534 substituições automáticas. Mapa e códigos em `editor/escalacoes.py`.
 - Time com poucos jogadores (9) faz o jogo recusar o save inteiro. 12+ funciona.
 - Seleções: ids 1–99, 1000–1099, 1550/1551 + inscritas em torneios de seleções (`referencia/selecoes.json`).
   Transferência tira do clube antigo e mantém na seleção.

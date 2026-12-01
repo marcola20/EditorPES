@@ -39,8 +39,12 @@ def main(argv):
             linha += f" — formação trocada, {m['origem']} ({m['papeis_antes']} -> {m['papeis_depois']})"
         if m["entram"]:
             linha += " — entram " + ", ".join(m["entram"]) + "; saem " + ", ".join(m["saem"])
-        if not m["troca_formacao"] and not m["entram"]:
-            linha += " — só a ordem (lugares/banco)"
+        if m["troca_lugares"] and not m["troca_formacao"] and not m["entram"]:
+            linha += " — lugares/banco"
+        if m["troca_funcoes"]:
+            linha += " — funções especiais"
+        if m["troca_instrucoes"]:
+            linha += " — instruções"
         print(linha)
     for a in avisos:
         print("AVISO " + a)

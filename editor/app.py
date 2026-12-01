@@ -1281,8 +1281,12 @@ class App(tk.Tk):
                     txt += f" — troca a formação ({m['origem']})"
                 if m["entram"]:
                     txt += " — entram " + ", ".join(m["entram"]) + "; saem " + ", ".join(m["saem"])
-                if not m["troca_formacao"] and not m["entram"]:
-                    txt += " — só lugares/banco"
+                if m["troca_lugares"] and not m["troca_formacao"] and not m["entram"]:
+                    txt += " — lugares/banco"
+                if m["troca_funcoes"]:
+                    txt += " — funções especiais"
+                if m["troca_instrucoes"]:
+                    txt += " — instruções"
                 linhas.append(txt)
             if iguais:
                 linhas.append(f"Já iguais ao site: {len(iguais)} time(s).")

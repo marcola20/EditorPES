@@ -485,6 +485,41 @@ def teste_escalacoes(cfg):
     mud, avisos, _ = s2.conferir_escalacoes(dados)
     confere(not mud and any("não está no elenco" in a for a in avisos), "titular fora do elenco do jogo: só avisa")
 
+    # funções especiais, instruções e substituições automáticas (mapa dos testes no jogo de 01/12/2026)
+    esc_fla = escalacao("Flamengo", conj_cru, novos_tit, novo_banco)
+    ref = lambda p: {"playerId": p, "pesId": p}  # noqa: E731
+    esc_fla["funcoes"] = {"capitao": ref(novos_tit[1]), "faltaCurta1": ref(novos_tit[7]), "faltaCurta2": None,
+                          "faltaLonga": ref(novos_tit[8]), "penaltis": ref(novos_tit[10]),
+                          "escanteioEsquerdo": ref(novos_tit[9]), "escanteioDireito": None,
+                          "ataque1": ref(novos_tit[2]), "ataque2": None, "ataque3": None}
+    esc_fla["instrucoes"] = {"estiloOfensivo": 1, "provocador": 2, "areaDeAtaque": 1, "posicionamento": 2,
+                             "alcanceDeApoio": 3, "estiloDefensivo": 2, "areaDeContencao": 1, "pressao": 2,
+                             "linhaDefensiva": 9, "densidade": 2, "ataque1": 4, "jogadorAtaque1": ref(novos_tit[5]),
+                             "ataque2": 9, "jogadorAtaque2": None, "defesa1": 5, "jogadorDefesa1": ref(novos_tit[10]),
+                             "defesa2": 6, "jogadorDefesa2": None}
+    esc_fla["substituicoesAutomaticas"] = 4
+    dados["escalacoes"][0] = esc_fla
+    s2.pedir_escalacoes(dados)
+    info = s2.gravar()
+    confere([m["time"] for m in info["escalacoes"]] == ["Flamengo"] and info["escalacoes"][0]["troca_funcoes"]
+            and info["escalacoes"][0]["troca_instrucoes"], "grava funções e instruções")
+    s3 = Sessao(cfg)
+    s3.carregar()
+    e3 = abrir_elencos(s3.data, s3.offs_elencos)[fla.tid]
+    t3 = s3.data[e3.off_tatica:e3.off_tatica + 628]
+    vaga = {p: k for k, p in enumerate(e3.ids)}
+    A = esc.AUTOMATICO
+    confere(e3.refs == [vaga[novos_tit[8]], vaga[novos_tit[7]], A, vaga[novos_tit[9]], A, vaga[novos_tit[10]],
+                        vaga[novos_tit[2]], A, A, vaga[novos_tit[1]]],
+            "funções especiais nas vagas certas; \"Melhor na função\" = automático")
+    confere(list(t3[103:110]) == [0, 1, 1, 1, 0, 1, 0] and (t3[144], t3[146], t3[147]) == (3, 9, 2),
+            "instruções ofensivas e defensivas")
+    confere(list(t3[112:144:4]) == [8, vaga[novos_tit[5]], 2, 0, 15, vaga[novos_tit[10]], 13, 0],
+            "instruções avançadas com o jogador de cada uma")
+    confere(t3[534] == 3, "substituições automáticas (Muito Cedo)")
+    mud, _, _ = s3.conferir_escalacoes(dados)
+    confere(not mud, "rodar de novo não muda mais nada")
+
 
 if __name__ == "__main__":
     teste_formula()
