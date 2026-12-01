@@ -2,7 +2,7 @@
 #   git tag v1.0.0
 #   git push origin v1.0.0
 # O GitHub monta o pacote (empacotar.py, com o Python embutido e o tkinter) e cria a release com o zip.
-# O repositorio e privado: so quem tem acesso a ele consegue baixar.
+# O repositorio e publico: qualquer um baixa o zip pelo link da release, sem conta no GitHub.
 name: Publicar versao
 
 on:

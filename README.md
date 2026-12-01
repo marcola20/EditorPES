@@ -19,7 +19,7 @@ e ajuste. Sem ele, o editor procura o save sozinho em `Documentos\KONAMI` e usa 
 ## Usar em outro PC
 
 O jeito mais fácil é baixar o **`EditorPES-vX.Y.Z.zip`** na página de
-[releases](https://github.com/marcola20/EditorPES/releases) (o repositório é privado: precisa de acesso). Ele já traz
+[releases](https://github.com/marcola20/EditorPES/releases). Ele já traz
 um Python próprio, com o tkinter: não precisa instalar nada. Descompacte, siga o `LEIA-ME.txt` e abra pelo
 **`Abrir Editor PES.bat`**. Versão nova: descompacte o zip novo por cima (o `caminhos.ini`, o `dados/site.json` e os
 backups ficam).
