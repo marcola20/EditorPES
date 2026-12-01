@@ -232,7 +232,7 @@ def teste_gravacao(s_real):
 
         teste_evolucoes(cfg)
         teste_transferencias_site(cfg)
-        teste_escalacoes(dataclasses.replace(cfg, formacoes_jogo=os.path.join(tmp, "formacoes_jogo.json")))
+        teste_escalacoes(cfg)
         teste_liga_base(cfg)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -411,71 +411,78 @@ def teste_escalacoes(cfg):
     st = json.load(open(cfg.site_times, encoding="utf-8"))["times"]
     el = abrir_elencos(s.data, s.offs_elencos)
     fla, cru = el[st["Flamengo"]], el[st["Cruzeiro"]]
-
-    def escalacao(time, nome, e, titulares, banco):
-        # como no site: lugares do mesmo papel da esquerda para a direita (S{k} = lugar k da formação do jogo)
-        conj = esc.conjuntos(s.data, e)
-        ordem = sorted(range(11), key=lambda k: (conj[k], esc.lado(conj, k)))
-        return {"teamName": time, "formation": nome, "isActive": True,
-                "starters": [{"slotCode": f"S{k}", "displayName": f"S{k}", "order": n + 1,
-                              "player": {"playerId": titulares[k]}} for n, k in enumerate(ordem)],
-                "bench": [{"slotCode": f"SUB{k}", "player": {"playerId": p}} for k, p in enumerate(banco)]}
+    pes_para_site = {v: k for k, v in esc.SITE_PARA_PES.items()}
 
     def ids(e, vagas):
         return [e.vagas[v][0] for v in vagas]
 
-    # site = jogo (o ID do site é o próprio ID do PES): aprende as duas formações e não muda nada
-    t_fla, b_fla = ids(fla, fla.escalacao[:11]), ids(fla, fla.escalacao[11:])
-    t_cru = ids(cru, cru.escalacao[:11])
-    todos = {p for e in (fla, cru) for p in e.ids}
-    ligacoes = [{"playerId": p, "pesId": p} for p in todos]
-    dados = {"lineups": [escalacao("Flamengo", "F1", fla, t_fla, b_fla),
-                         escalacao("Cruzeiro", "F2", cru, t_cru, ids(cru, cru.escalacao[11:]))],
-             "ligacoes": ligacoes}
-    mud, avisos, iguais, aprendidas = s.conferir_escalacoes(dados)
-    confere({n for n, _ in aprendidas} == {"F1", "F2"} and not mud and len(iguais) == 2,
-            f"aprende as formações do jogo e não muda quem já está igual ({len(mud)} mudança(s), {avisos})")
+    def escalacao(time, molde, titulares, reservas, posicao_pes=None):
+        """Como o /api/admin/pes/escalacoes: o lugar k tem o papel e o ponto do lugar k do `molde` (conjunto do
+        jogo); o ID do site é o próprio ID do PES."""
+        lugares = []
+        for k, pid in enumerate(titulares):
+            prof, lado = esc.ponto(molde, k)
+            lugares.append({"codigo": f"S{k}", "posicaoPes": pes_para_site[molde[k]], "podemJogar": [],
+                            "x": (lado - 4) / 0.96, "y": 95 - (prof - 3) * 41 / 40,
+                            "playerId": pid, "pesId": pid, "jogador": str(pid)})
+        if posicao_pes:
+            lugares[posicao_pes[0]].update(posicaoPes=None, podemJogar=posicao_pes[1])
+        return {"teamName": time, "formacao": "F", "titulares": lugares,
+                "reservas": [{"playerId": p, "pesId": p, "nome": str(p)} for p in reservas]}
 
-    # só vale a ATIVA: outra escalação salva (não ativa), diferente, é ignorada
-    inativa = escalacao("Flamengo", "F2", cru, b_fla[:2] + t_fla[2:], t_fla[:2])
-    inativa["isActive"] = False
-    mud, _, _, _ = s.conferir_escalacoes(dict(dados, lineups=dados["lineups"] + [inativa]))
-    confere(not mud, "escalação salva mas não ativa é ignorada")
-    duas = dict(inativa, isActive=True)
-    mud, avisos, _, _ = s.conferir_escalacoes(dict(dados, lineups=dados["lineups"] + [duas]))
-    confere(not mud and any("2 escalações marcadas como ativas" in a for a in avisos),
+    conj_fla, conj_cru = esc.conjuntos(s.data, fla), esc.conjuntos(s.data, cru)
+    t_fla, b_fla = ids(fla, fla.escalacao[:11]), ids(fla, fla.escalacao[11:])
+    t_cru, b_cru = ids(cru, cru.escalacao[:11]), ids(cru, cru.escalacao[11:])
+    ligacoes = [{"playerId": p, "pesId": p} for e in (fla, cru) for p in e.ids]
+    dados = {"escalacoes": [escalacao("Flamengo", conj_fla, t_fla, b_fla), escalacao("Cruzeiro", conj_cru, t_cru, b_cru)],
+             "ligacoes": ligacoes}
+    mud, avisos, iguais = s.conferir_escalacoes(dados)
+    confere(not mud and len(iguais) == 2, f"site igual ao jogo: não muda nada ({len(mud)} mudança(s), {avisos})")
+
+    duas = dict(dados, escalacoes=dados["escalacoes"] + [escalacao("Flamengo", conj_cru, t_fla, b_fla)])
+    mud, avisos, _ = s.conferir_escalacoes(duas)
+    confere(not any(m["time"] == "Flamengo" for m in mud) and any("2 escalações ativas" in a for a in avisos),
             "duas ativas no mesmo time: não mexe e avisa")
 
-    # Flamengo passa a jogar na formação do Cruzeiro, com 2 reservas entrando e o banco invertido
+    # Flamengo passa a jogar com os papéis do Cruzeiro, 2 reservas entrando e o banco invertido
     novos_tit = b_fla[:2] + t_fla[2:]
     novo_banco = list(reversed(t_fla[:2] + b_fla[2:]))
-    dados["lineups"][0] = escalacao("Flamengo", "F2", cru, novos_tit, novo_banco)
-    conj_cru, conj_fla = esc.conjuntos(s.data, cru), esc.conjuntos(s.data, fla)
-    troca = esc.papeis(conj_cru) != esc.papeis(conj_fla)
+    dados["escalacoes"][0] = escalacao("Flamengo", conj_cru, novos_tit, novo_banco)
     refs_antes = list(fla.refs)
-    resto_antes = bytes(s.data[s.offs_elencos[cru.tid]:s.offs_elencos[cru.tid] + 284])
+    cru_antes = bytes(s.data[cru.off_tatica:cru.off_tatica + 628])
     s.pedir_escalacoes(dados)
     info = s.gravar()
     confere([m["time"] for m in info["escalacoes"]] == ["Flamengo"], "grava só o time que mudou")
     s2 = Sessao(cfg)
     s2.carregar()
     e2 = abrir_elencos(s2.data, s2.offs_elencos)[fla.tid]
-    lugares = esc.Biblioteca(cfg.formacoes_jogo).get("F2")[1]
-    no_lugar = [e2.vagas[e2.escalacao[lugares[f"S{k}"]]][0] for k in range(11)]
-    confere(no_lugar == novos_tit, "cada titular do site no lugar certo da formação")
+    c2 = esc.conjuntos(s2.data, e2)
+    papel_de = {e2.vagas[e2.escalacao[k]][0]: c2[k] for k in range(11)}
+    confere(all(papel_de.get(p) == conj_cru[k] for k, p in enumerate(novos_tit)),
+            "cada titular no papel da posição do site")
+    confere(sorted(c2[:11]) == sorted(conj_cru[:11]) and c2[:33] == c2[33:66] == c2[66:99],
+            f"formação com os papéis do site nos 3 conjuntos ({esc.nomes_papeis(c2)})")
+    lado_de = {e2.vagas[e2.escalacao[k]][0]: esc.ponto(c2, k)[1] for k in range(11)}
+    ordem_ok = all(lado_de[novos_tit[a]] <= lado_de[novos_tit[b]]
+                   for a in range(11) for b in range(11)
+                   if conj_cru[a] == conj_cru[b] and esc.ponto(conj_cru, a)[1] < esc.ponto(conj_cru, b)[1])
+    confere(ordem_ok, "no mesmo papel, quem está à esquerda no site fica à esquerda no jogo")
     confere(ids(e2, e2.escalacao[11:11 + len(novo_banco)]) == novo_banco, "banco na ordem do site")
-    confere(not troca or esc.conjuntos(s2.data, e2) == conj_cru, "formação nova copiada (os 3 conjuntos)")
     confere(e2.refs == refs_antes and sorted(e2.ids) == sorted(fla.ids), "elenco, capitão e batedores intactos")
-    confere(bytes(s2.data[s2.offs_elencos[cru.tid]:s2.offs_elencos[cru.tid] + 284]) == resto_antes,
-            "outro time intacto")
-    mud, _, _, _ = s2.conferir_escalacoes(dados)
+    confere(bytes(s2.data[cru.off_tatica:cru.off_tatica + 628]) == cru_antes, "outro time intacto")
+    mud, _, _ = s2.conferir_escalacoes(dados)
     confere(not mud, "rodar de novo não muda mais nada")
 
+    # posição criada no admin (sem sigla do PES): papel entre quem pode jogar nela, pelo ponto do campo
+    k_cf = next(k for k in range(11) if conj_cru[k] == 12)
+    dados["escalacoes"][0] = escalacao("Flamengo", conj_cru, novos_tit, novo_banco, posicao_pes=(k_cf, [1, 12]))
+    mud, _, _ = s2.conferir_escalacoes(dados)
+    confere(not mud, "posição sem sigla do PES vira o papel mais perto entre os permitidos (CA, não GOL)")
+
     # jogador do site que não está no elenco do jogo: o time fica como está, com aviso
-    fora = next(p for p in s2.jogadores if p not in todos)
-    dados["lineups"][0] = escalacao("Flamengo", "F2", cru, [fora] + novos_tit[1:], novo_banco)
-    dados["ligacoes"].append({"playerId": fora, "pesId": fora})
-    mud, avisos, _, _ = s2.conferir_escalacoes(dados)
+    fora = next(p for p in s2.jogadores if p not in set(fla.ids) | set(cru.ids))
+    dados["escalacoes"][0] = escalacao("Flamengo", conj_cru, [fora] + novos_tit[1:], novo_banco)
+    mud, avisos, _ = s2.conferir_escalacoes(dados)
     confere(not mud and any("não está no elenco" in a for a in avisos), "titular fora do elenco do jogo: só avisa")
 
 

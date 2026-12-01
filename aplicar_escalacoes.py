@@ -29,16 +29,14 @@ def main(argv):
     s = Sessao(cfg)
     s.carregar()
     dados = s.buscar_escalacoes()
-    mudancas, avisos, iguais, aprendidas = s.conferir_escalacoes(dados)
+    mudancas, avisos, iguais = s.conferir_escalacoes(dados)
 
-    for nome, time in aprendidas:
-        print(f"Formação aprendida do jogo: {nome} (do {time})")
     if iguais:
         print(f"Já iguais ao site: {len(iguais)} time(s)")
     for m in mudancas:
         linha = f"{m['time']}: {m['formacao']}"
         if m["troca_formacao"]:
-            linha += f" — formação trocada ({m['papeis_antes']} -> {m['papeis_depois']})"
+            linha += f" — formação trocada, {m['origem']} ({m['papeis_antes']} -> {m['papeis_depois']})"
         if m["entram"]:
             linha += " — entram " + ", ".join(m["entram"]) + "; saem " + ", ".join(m["saem"])
         if not m["troca_formacao"] and not m["entram"]:

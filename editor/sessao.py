@@ -469,40 +469,32 @@ class Sessao:
     # ------------------------------------------------------------ escalações do site (formação e titulares)
 
     def buscar_escalacoes(self):
-        """Escalações do site + jogadores com ID do PES (rede: rodar fora da tela). -> {lineups, ligacoes}"""
-        from .site_api import Site
-        site = Site.de_config(self.cfg)
-        return {"lineups": site.escalacoes(), "ligacoes": self.buscar_elencos_do_site()}
+        """A escalação ATIVA de cada time do site + jogadores com ID do PES (rede: rodar fora da tela).
+        -> {escalacoes, ligacoes}"""
+        from .site_api import ErroSite, Site
+        escalacoes = Site.de_config(self.cfg).escalacoes()
+        if escalacoes is None:
+            raise ErroSite("O site ainda não tem /api/admin/pes/escalacoes — publique o site.")
+        return {"escalacoes": escalacoes, "ligacoes": self.buscar_elencos_do_site()}
 
-    def _planejar_escalacoes(self, data, dados, aprender=False):
+    def _planejar_escalacoes(self, data, dados):
         correcoes = self._correcoes_id()
-        pes_site = {j["playerId"]: j.get("pesId") for j in dados["ligacoes"]}
 
-        def pes_de(site_id):
-            pid = pes_site.get(site_id)
+        def pes_de(item):   # lugar/reserva do site: o ID do PES que o site tem, senão a ligação do editor
+            pid = item.get("pesId")
             if pid is None:
-                pid = self.ligacoes.pes_de(site_id)
+                pid = self.ligacoes.pes_de(item.get("playerId"))
             return correcoes.get(pid, pid)
 
         clubes = self._clubes_dos_times_do_site(dados["ligacoes"])
-        biblioteca = esc.Biblioteca(self.cfg.formacoes_jogo)
-        aprendidas = []
-        if aprender:
-            aprendidas = esc.aprender(data, self.offs_elencos, dados["lineups"], clubes.get, pes_de, biblioteca)
-            if aprendidas:
-                biblioteca.gravar()
         nome = lambda pid: self.jogadores[pid].nome if pid in self.jogadores else f"PES {pid}"  # noqa: E731
-        mudancas, avisos, iguais = esc.planejar(data, self.offs_elencos, dados["lineups"], clubes.get, pes_de,
-                                                biblioteca, nome)
-        if aprender:
-            return mudancas, avisos, iguais, aprendidas
-        return mudancas, avisos, iguais
+        return esc.planejar(data, self.offs_elencos, dados["escalacoes"], clubes.get, pes_de, nome)
 
     def conferir_escalacoes(self, dados):
-        """Aprende as formações que já estão no jogo igual ao site e diz o que mudaria (sobre o save + o que já
-        está pendente). Não deixa nada pendente. -> (mudancas, avisos, iguais, aprendidas)"""
+        """Diz o que mudaria (sobre o save + o que já está pendente). Não deixa nada pendente.
+        -> (mudancas, avisos, iguais)"""
         data, _ = self.montar_novos() if self.total_pendentes() else (self.data, None)
-        return self._planejar_escalacoes(data, dados, aprender=True)
+        return self._planejar_escalacoes(data, dados)
 
     def pedir_escalacoes(self, dados):
         """Deixa as escalações do site pendentes (vão para o save em "Gravar alterações")."""

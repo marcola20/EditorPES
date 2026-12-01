@@ -1273,12 +1273,12 @@ class App(tk.Tk):
             return dados, self.sessao.conferir_escalacoes(dados)
 
         def depois(res):
-            dados, (mudancas, avisos, iguais, aprendidas) = res
-            linhas = [f"Formação aprendida do jogo: {n} (do {t})" for n, t in aprendidas]
+            dados, (mudancas, avisos, iguais) = res
+            linhas = []
             for m in mudancas:
                 txt = f"• {m['time']}: {m['formacao']}"
                 if m["troca_formacao"]:
-                    txt += " — troca a formação"
+                    txt += f" — troca a formação ({m['origem']})"
                 if m["entram"]:
                     txt += " — entram " + ", ".join(m["entram"]) + "; saem " + ", ".join(m["saem"])
                 if not m["troca_formacao"] and not m["entram"]:
