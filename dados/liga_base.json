@@ -1,0 +1,1461 @@
+{
+  "times": [
+    {
+      "tid": 1245,
+      "nome": "Atlético MG",
+      "formacao": "4-3-3",
+      "titulares": [
+        {
+          "site_id": 1853,
+          "nome": "Simon Mignolet",
+          "pos": "GK",
+          "idade": 23,
+          "overall": 81,
+          "pid": 42664,
+          "papel": "GK",
+          "improvisado": false
+        },
+        {
+          "site_id": 1757,
+          "nome": "Neven Subotić",
+          "pos": "CB",
+          "idade": 23,
+          "overall": 81,
+          "pid": 39729,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2050,
+          "nome": "Raphaël Varane",
+          "pos": "CB",
+          "idade": 18,
+          "overall": 82,
+          "pid": 43076,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1984,
+          "nome": "Bram Nuytinck",
+          "pos": "CB",
+          "idade": 21,
+          "overall": 80,
+          "pid": 40541,
+          "papel": "RB",
+          "improvisado": true
+        },
+        {
+          "site_id": 1848,
+          "nome": "Simon Kjær",
+          "pos": "CB",
+          "idade": 22,
+          "overall": 81,
+          "pid": 38054,
+          "papel": "LB",
+          "improvisado": true
+        },
+        {
+          "site_id": 1972,
+          "nome": "Yann M'Vila",
+          "pos": "DMF",
+          "idade": 21,
+          "overall": 81,
+          "pid": 37403,
+          "papel": "DMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1989,
+          "nome": "Jordan Henderson",
+          "pos": "CMF",
+          "idade": 21,
+          "overall": 81,
+          "pid": 40295,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 2046,
+          "nome": "Marco Verratti",
+          "pos": "CMF",
+          "idade": 19,
+          "overall": 81,
+          "pid": 46003,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1606,
+          "nome": "Sofiane Feghouli",
+          "pos": "RWF",
+          "idade": 22,
+          "overall": 81,
+          "pid": 38211,
+          "papel": "RWF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1617,
+          "nome": "A. Musa",
+          "pos": "LWF",
+          "idade": 19,
+          "overall": 81,
+          "pid": 42931,
+          "papel": "LWF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1974,
+          "nome": "Christian Benteke",
+          "pos": "CF",
+          "idade": 21,
+          "overall": 81,
+          "pid": 38845,
+          "papel": "CF",
+          "improvisado": false
+        }
+      ],
+      "reservas": [
+        {
+          "site_id": 2000,
+          "nome": "Jack Butland",
+          "pos": "GK",
+          "idade": 18,
+          "overall": 80,
+          "pid": 46598
+        },
+        {
+          "site_id": 1769,
+          "nome": "Theo Walcott",
+          "pos": "RWF",
+          "idade": 22,
+          "overall": 80,
+          "pid": 33700
+        },
+        {
+          "site_id": 2005,
+          "nome": "Nacho Fernández",
+          "pos": "CB",
+          "idade": 21,
+          "overall": 79,
+          "pid": 42874
+        },
+        {
+          "site_id": 1842,
+          "nome": "Thorgan Hazard",
+          "pos": "LWF",
+          "idade": 18,
+          "overall": 78,
+          "pid": 63916
+        }
+      ]
+    },
+    {
+      "tid": 1930,
+      "nome": "Atlético Paranaense",
+      "formacao": "4-1-2-1-2",
+      "titulares": [
+        {
+          "site_id": 2010,
+          "nome": "Tiago Volpi",
+          "pos": "GK",
+          "idade": 22,
+          "overall": 80,
+          "pid": 46628,
+          "papel": "GK",
+          "improvisado": false
+        },
+        {
+          "site_id": 1962,
+          "nome": "Pedro Mendes",
+          "pos": "CB",
+          "idade": 21,
+          "overall": 82,
+          "pid": 45435,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1865,
+          "nome": "Sidnei",
+          "pos": "CB",
+          "idade": 23,
+          "overall": 81,
+          "pid": 63592,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1883,
+          "nome": "Nicolas N'Koulou",
+          "pos": "CB",
+          "idade": 21,
+          "overall": 80,
+          "pid": 38181,
+          "papel": "RB",
+          "improvisado": true
+        },
+        {
+          "site_id": 1951,
+          "nome": "Domenico Criscito",
+          "pos": "LB",
+          "idade": 25,
+          "overall": 84,
+          "pid": 36666,
+          "papel": "LB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1851,
+          "nome": "Emre Can",
+          "pos": "DMF",
+          "idade": 18,
+          "overall": 79,
+          "pid": 46825,
+          "papel": "DMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1997,
+          "nome": "João Mário",
+          "pos": "CMF",
+          "idade": 18,
+          "overall": 79,
+          "pid": 47542,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1977,
+          "nome": "Sebastian Rudy",
+          "pos": "DMF",
+          "idade": 21,
+          "overall": 79,
+          "pid": 105083,
+          "papel": "CMF",
+          "improvisado": true
+        },
+        {
+          "site_id": 1321,
+          "nome": "Javier Pastore",
+          "pos": "AMF",
+          "idade": 22,
+          "overall": 86,
+          "pid": 40220,
+          "papel": "AMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1978,
+          "nome": "Teemu Pukki",
+          "pos": "CF",
+          "idade": 21,
+          "overall": 79,
+          "pid": 40173,
+          "papel": "CF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1998,
+          "nome": "Ciro Immobile",
+          "pos": "CF",
+          "idade": 21,
+          "overall": 82,
+          "pid": 41066,
+          "papel": "CF",
+          "improvisado": false
+        }
+      ],
+      "reservas": [
+        {
+          "site_id": 1988,
+          "nome": "Kevin De Bruyne",
+          "pos": "AMF",
+          "idade": 20,
+          "overall": 83,
+          "pid": 44379
+        },
+        {
+          "site_id": 2056,
+          "nome": "Juan Fernando Quintero",
+          "pos": "AMF",
+          "idade": 18,
+          "overall": 80,
+          "pid": 45685
+        },
+        {
+          "site_id": 1821,
+          "nome": "Christian Eriksen",
+          "pos": "AMF",
+          "idade": 19,
+          "overall": 79,
+          "pid": 40871
+        }
+      ]
+    },
+    {
+      "tid": 2453,
+      "nome": "Bahia",
+      "formacao": "4-4-2",
+      "titulares": [
+        {
+          "site_id": 2055,
+          "nome": "Jan Oblak",
+          "pos": "GK",
+          "idade": 18,
+          "overall": 81,
+          "pid": 44104,
+          "papel": "GK",
+          "improvisado": false
+        },
+        {
+          "site_id": 903,
+          "nome": "Rodrigo Moledo",
+          "pos": "CB",
+          "idade": 24,
+          "overall": 82,
+          "pid": 44619,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 932,
+          "nome": "Henrique Buss",
+          "pos": "CB",
+          "idade": 25,
+          "overall": 84,
+          "pid": 38512,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1985,
+          "nome": "Alessandro Florenzi",
+          "pos": "RB",
+          "idade": 20,
+          "overall": 81,
+          "pid": 47011,
+          "papel": "RB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2023,
+          "nome": "Reinaldo",
+          "pos": "LB",
+          "idade": 23,
+          "overall": 78,
+          "pid": 46338,
+          "papel": "LB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1770,
+          "nome": "Aaron Ramsey",
+          "pos": "CMF",
+          "idade": 21,
+          "overall": 84,
+          "pid": 38082,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1995,
+          "nome": "Luis Alberto",
+          "pos": "CMF",
+          "idade": 19,
+          "overall": 79,
+          "pid": 63457,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1822,
+          "nome": "Andriy Yarmolenko",
+          "pos": "RMF",
+          "idade": 22,
+          "overall": 80,
+          "pid": 38261,
+          "papel": "RMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1390,
+          "nome": "Alex Teixeira",
+          "pos": "LWF",
+          "idade": 21,
+          "overall": 80,
+          "pid": 40925,
+          "papel": "LMF",
+          "improvisado": true
+        },
+        {
+          "site_id": 1973,
+          "nome": "Ramsés Bustos",
+          "pos": "CF",
+          "idade": 21,
+          "overall": 80,
+          "pid": 22373,
+          "papel": "CF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1955,
+          "nome": "Steven Lennon",
+          "pos": "CF",
+          "idade": 23,
+          "overall": 82,
+          "pid": 33710,
+          "papel": "CF",
+          "improvisado": false
+        }
+      ],
+      "reservas": [
+        {
+          "site_id": 1990,
+          "nome": "Roman Bürki",
+          "pos": "GK",
+          "idade": 20,
+          "overall": 80,
+          "pid": 59490
+        },
+        {
+          "site_id": 1880,
+          "nome": "Holger Badstuber",
+          "pos": "CB",
+          "idade": 22,
+          "overall": 80,
+          "pid": 40715
+        },
+        {
+          "site_id": 1826,
+          "nome": "Raheem Sterling",
+          "pos": "RWF",
+          "idade": 18,
+          "overall": 79,
+          "pid": 45268
+        }
+      ]
+    },
+    {
+      "tid": 4042,
+      "nome": "Brasiliense FC",
+      "formacao": "4-1-2-1-2",
+      "titulares": [
+        {
+          "site_id": 1976,
+          "nome": "Luigi Sepe",
+          "pos": "GK",
+          "idade": 20,
+          "overall": 81,
+          "pid": 63582,
+          "papel": "GK",
+          "improvisado": false
+        },
+        {
+          "site_id": 2039,
+          "nome": "Gil",
+          "pos": "CB",
+          "idade": 25,
+          "overall": 84,
+          "pid": 41220,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2025,
+          "nome": "K. Glik",
+          "pos": "CB",
+          "idade": 23,
+          "overall": 81,
+          "pid": 42647,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1798,
+          "nome": "Seamus Coleman",
+          "pos": "RB",
+          "idade": 23,
+          "overall": 81,
+          "pid": 40283,
+          "papel": "RB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1868,
+          "nome": "Daley Blind",
+          "pos": "LB",
+          "idade": 21,
+          "overall": 79,
+          "pid": 38797,
+          "papel": "LB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2047,
+          "nome": "Jorginho",
+          "pos": "DMF",
+          "idade": 20,
+          "overall": 81,
+          "pid": 59458,
+          "papel": "DMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 2054,
+          "nome": "Fred",
+          "pos": "CMF",
+          "idade": 18,
+          "overall": 80,
+          "pid": 57433,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1980,
+          "nome": "Davy Klaassen",
+          "pos": "CMF",
+          "idade": 18,
+          "overall": 80,
+          "pid": 45393,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1319,
+          "nome": "Franco Vázquez",
+          "pos": "AMF",
+          "idade": 22,
+          "overall": 84,
+          "pid": 45334,
+          "papel": "AMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1841,
+          "nome": "Artem Dzyuba",
+          "pos": "CF",
+          "idade": 23,
+          "overall": 81,
+          "pid": 36256,
+          "papel": "CF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1864,
+          "nome": "Willian José",
+          "pos": "CF",
+          "idade": 21,
+          "overall": 79,
+          "pid": 45962,
+          "papel": "CF",
+          "improvisado": false
+        }
+      ],
+      "reservas": [
+        {
+          "site_id": 2045,
+          "nome": "Isco",
+          "pos": "AMF",
+          "idade": 19,
+          "overall": 82,
+          "pid": 42556
+        },
+        {
+          "site_id": 2014,
+          "nome": "B. Mee",
+          "pos": "CB",
+          "idade": 22,
+          "overall": 80,
+          "pid": 100297
+        },
+        {
+          "site_id": 1869,
+          "nome": "Joselu",
+          "pos": "CF",
+          "idade": 21,
+          "overall": 79,
+          "pid": 109076
+        }
+      ]
+    },
+    {
+      "tid": 2454,
+      "nome": "Ceará",
+      "formacao": "4-3-3",
+      "titulares": [
+        {
+          "site_id": 2043,
+          "nome": "Alisson",
+          "pos": "GK",
+          "idade": 19,
+          "overall": 82,
+          "pid": 63474,
+          "papel": "GK",
+          "improvisado": false
+        },
+        {
+          "site_id": 1964,
+          "nome": "Dejan Lovren",
+          "pos": "CB",
+          "idade": 22,
+          "overall": 83,
+          "pid": 38346,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1968,
+          "nome": "Toby Alderweireld",
+          "pos": "CB",
+          "idade": 22,
+          "overall": 82,
+          "pid": 38796,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1763,
+          "nome": "Henrik Dalsgaard",
+          "pos": "RB",
+          "idade": 22,
+          "overall": 81,
+          "pid": 101644,
+          "papel": "RB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2036,
+          "nome": "Nacho Monreal",
+          "pos": "LB",
+          "idade": 25,
+          "overall": 84,
+          "pid": 35110,
+          "papel": "LB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1199,
+          "nome": "Jucilei",
+          "pos": "DMF",
+          "idade": 23,
+          "overall": 80,
+          "pid": 63898,
+          "papel": "DMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1870,
+          "nome": "Ander Herrera",
+          "pos": "CMF",
+          "idade": 22,
+          "overall": 78,
+          "pid": 40456,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1861,
+          "nome": "Nuri Şahin",
+          "pos": "CMF",
+          "idade": 23,
+          "overall": 80,
+          "pid": 32339,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1616,
+          "nome": "Victor Moses",
+          "pos": "RWF",
+          "idade": 21,
+          "overall": 81,
+          "pid": 39216,
+          "papel": "RWF",
+          "improvisado": false
+        },
+        {
+          "site_id": 2020,
+          "nome": "Yannick Bolasie",
+          "pos": "LWF",
+          "idade": 22,
+          "overall": 81,
+          "pid": 59749,
+          "papel": "LWF",
+          "improvisado": false
+        },
+        {
+          "site_id": 2027,
+          "nome": "Bas Dost",
+          "pos": "CF",
+          "idade": 22,
+          "overall": 79,
+          "pid": 106788,
+          "papel": "CF",
+          "improvisado": false
+        }
+      ],
+      "reservas": [
+        {
+          "site_id": 2013,
+          "nome": "Rafael",
+          "pos": "GK",
+          "idade": 22,
+          "overall": 79,
+          "pid": 43976
+        },
+        {
+          "site_id": 1852,
+          "nome": "Max Kruse",
+          "pos": "SS",
+          "idade": 23,
+          "overall": 81,
+          "pid": 63761
+        },
+        {
+          "site_id": 1982,
+          "nome": "Lucas Vázquez",
+          "pos": "RWF",
+          "idade": 20,
+          "overall": 79,
+          "pid": 103408
+        }
+      ]
+    },
+    {
+      "tid": 2506,
+      "nome": "CRB",
+      "formacao": "4-4-2",
+      "titulares": [
+        {
+          "site_id": 1846,
+          "nome": "Jasper Cillessen",
+          "pos": "GK",
+          "idade": 22,
+          "overall": 81,
+          "pid": 38635,
+          "papel": "GK",
+          "improvisado": false
+        },
+        {
+          "site_id": 2001,
+          "nome": "Konstantinos Manolas",
+          "pos": "CB",
+          "idade": 20,
+          "overall": 81,
+          "pid": 40097,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1966,
+          "nome": "Fabian Schär",
+          "pos": "CB",
+          "idade": 20,
+          "overall": 81,
+          "pid": 59486,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1992,
+          "nome": "Ricardo Pereira",
+          "pos": "RB",
+          "idade": 18,
+          "overall": 79,
+          "pid": 46819,
+          "papel": "RB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2019,
+          "nome": "E. Más",
+          "pos": "LB",
+          "idade": 22,
+          "overall": 81,
+          "pid": 60698,
+          "papel": "LB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1265,
+          "nome": "Denílson",
+          "pos": "CMF",
+          "idade": 23,
+          "overall": 82,
+          "pid": 33639,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1993,
+          "nome": "Granit Xhaka",
+          "pos": "CMF",
+          "idade": 19,
+          "overall": 80,
+          "pid": 42424,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1986,
+          "nome": "Roberto Pereyra",
+          "pos": "RMF",
+          "idade": 21,
+          "overall": 81,
+          "pid": 40919,
+          "papel": "RMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1404,
+          "nome": "Lucca",
+          "pos": "LWF",
+          "idade": 21,
+          "overall": 79,
+          "pid": 58717,
+          "papel": "LMF",
+          "improvisado": true
+        },
+        {
+          "site_id": 1458,
+          "nome": "Keirrison",
+          "pos": "CF",
+          "idade": 23,
+          "overall": 86,
+          "pid": 13014,
+          "papel": "CF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1999,
+          "nome": "Rodrigo",
+          "pos": "CF",
+          "idade": 20,
+          "overall": 80,
+          "pid": 42538,
+          "papel": "CF",
+          "improvisado": false
+        }
+      ],
+      "reservas": [
+        {
+          "site_id": 1875,
+          "nome": "Brice Samba",
+          "pos": "GK",
+          "idade": 18,
+          "overall": 78,
+          "pid": 47529
+        },
+        {
+          "site_id": 2022,
+          "nome": "E. Valencia",
+          "pos": "SS",
+          "idade": 23,
+          "overall": 81,
+          "pid": 42173
+        },
+        {
+          "site_id": 1866,
+          "nome": "Rafinha",
+          "pos": "AMF",
+          "idade": 19,
+          "overall": 79,
+          "pid": 47244
+        },
+        {
+          "site_id": 1871,
+          "nome": "Gerard Deulofeu",
+          "pos": "CF",
+          "idade": 18,
+          "overall": 78,
+          "pid": 46834
+        }
+      ]
+    },
+    {
+      "tid": 2460,
+      "nome": "Criciúma",
+      "formacao": "4-4-2",
+      "titulares": [
+        {
+          "site_id": 2044,
+          "nome": "Ederson",
+          "pos": "GK",
+          "idade": 18,
+          "overall": 81,
+          "pid": 46815,
+          "papel": "GK",
+          "improvisado": false
+        },
+        {
+          "site_id": 1849,
+          "nome": "Breno",
+          "pos": "CB",
+          "idade": 23,
+          "overall": 85,
+          "pid": 108838,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2009,
+          "nome": "V. van Dijk",
+          "pos": "CB",
+          "idade": 20,
+          "overall": 83,
+          "pid": 44840,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1862,
+          "nome": "Gregory van der Wiel",
+          "pos": "RB",
+          "idade": 23,
+          "overall": 79,
+          "pid": 36286,
+          "papel": "RB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1994,
+          "nome": "Ricardo Rodriguez",
+          "pos": "LB",
+          "idade": 19,
+          "overall": 80,
+          "pid": 43467,
+          "papel": "LB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2018,
+          "nome": "Dani Parejo",
+          "pos": "CMF",
+          "idade": 22,
+          "overall": 82,
+          "pid": 38779,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1857,
+          "nome": "Giacomo Bonaventura",
+          "pos": "CMF",
+          "idade": 22,
+          "overall": 80,
+          "pid": 38366,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1858,
+          "nome": "Daniel Wass",
+          "pos": "RMF",
+          "idade": 22,
+          "overall": 79,
+          "pid": 38338,
+          "papel": "RMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 2053,
+          "nome": "Bernard",
+          "pos": "LWF",
+          "idade": 20,
+          "overall": 79,
+          "pid": 46037,
+          "papel": "LMF",
+          "improvisado": true
+        },
+        {
+          "site_id": 1971,
+          "nome": "Harry Kane",
+          "pos": "CF",
+          "idade": 18,
+          "overall": 83,
+          "pid": 47287,
+          "papel": "CF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1987,
+          "nome": "Álvaro Morata",
+          "pos": "CF",
+          "idade": 19,
+          "overall": 80,
+          "pid": 43094,
+          "papel": "CF",
+          "improvisado": false
+        }
+      ],
+      "reservas": [
+        {
+          "site_id": 1867,
+          "nome": "Bojan",
+          "pos": "SS",
+          "idade": 21,
+          "overall": 84,
+          "pid": 36765
+        },
+        {
+          "site_id": 2012,
+          "nome": "Thiago Galhardo",
+          "pos": "AMF",
+          "idade": 22,
+          "overall": 79,
+          "pid": 106605
+        },
+        {
+          "site_id": 2017,
+          "nome": "Petros",
+          "pos": "DMF",
+          "idade": 22,
+          "overall": 79,
+          "pid": 101081
+        }
+      ]
+    },
+    {
+      "tid": 5143,
+      "nome": "Fortaleza EC",
+      "formacao": "4-4-2",
+      "titulares": [
+        {
+          "site_id": 1975,
+          "nome": "Jeroen Zoet",
+          "pos": "GK",
+          "idade": 20,
+          "overall": 81,
+          "pid": 39161,
+          "papel": "GK",
+          "improvisado": false
+        },
+        {
+          "site_id": 1967,
+          "nome": "Jan Vertonghen",
+          "pos": "CB",
+          "idade": 24,
+          "overall": 84,
+          "pid": 34905,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1960,
+          "nome": "Georgiy Dzhioev",
+          "pos": "CB",
+          "idade": 25,
+          "overall": 84,
+          "pid": 74202,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1659,
+          "nome": "Miguel Lopes",
+          "pos": "RB",
+          "idade": 25,
+          "overall": 81,
+          "pid": 38941,
+          "papel": "RB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2052,
+          "nome": "Julien Laporte",
+          "pos": "CB",
+          "idade": 18,
+          "overall": 80,
+          "pid": 107400,
+          "papel": "LB",
+          "improvisado": true
+        },
+        {
+          "site_id": 2024,
+          "nome": "Edenílson",
+          "pos": "CMF",
+          "idade": 23,
+          "overall": 81,
+          "pid": 45626,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 2051,
+          "nome": "Koke",
+          "pos": "CMF",
+          "idade": 19,
+          "overall": 80,
+          "pid": 41082,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1845,
+          "nome": "Michele Forani",
+          "pos": "RMF",
+          "idade": 23,
+          "overall": 78,
+          "pid": 67786,
+          "papel": "RMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1991,
+          "nome": "Cristian Tello",
+          "pos": "LWF",
+          "idade": 20,
+          "overall": 80,
+          "pid": 45880,
+          "papel": "LMF",
+          "improvisado": true
+        },
+        {
+          "site_id": 2002,
+          "nome": "Danny Welbeck",
+          "pos": "CF",
+          "idade": 21,
+          "overall": 82,
+          "pid": 38352,
+          "papel": "CF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1843,
+          "nome": "Daniel Sturridge",
+          "pos": "CF",
+          "idade": 22,
+          "overall": 80,
+          "pid": 37094,
+          "papel": "CF",
+          "improvisado": false
+        }
+      ],
+      "reservas": [
+        {
+          "site_id": 1856,
+          "nome": "Aitor Fernández",
+          "pos": "GK",
+          "idade": 20,
+          "overall": 79,
+          "pid": 63371
+        },
+        {
+          "site_id": 1847,
+          "nome": "Adel Taarabt",
+          "pos": "AMF",
+          "idade": 22,
+          "overall": 81,
+          "pid": 35189
+        },
+        {
+          "site_id": 1854,
+          "nome": "Yacine Brahimi",
+          "pos": "LWF",
+          "idade": 22,
+          "overall": 79,
+          "pid": 36990
+        }
+      ]
+    },
+    {
+      "tid": 1933,
+      "nome": "Goiás",
+      "formacao": "4-1-2-1-2",
+      "titulares": [
+        {
+          "site_id": 1850,
+          "nome": "Sergio Asenjo",
+          "pos": "GK",
+          "idade": 22,
+          "overall": 80,
+          "pid": 37388,
+          "papel": "GK",
+          "improvisado": false
+        },
+        {
+          "site_id": 1963,
+          "nome": "Guillermo Maripán",
+          "pos": "CB",
+          "idade": 19,
+          "overall": 81,
+          "pid": 61012,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2006,
+          "nome": "Kalidou Koulibaly",
+          "pos": "CB",
+          "idade": 20,
+          "overall": 81,
+          "pid": 102757,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1948,
+          "nome": "Ignazio Abate",
+          "pos": "RB",
+          "idade": 24,
+          "overall": 85,
+          "pid": 6566,
+          "papel": "RB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2004,
+          "nome": "Nicolás Tagliafico",
+          "pos": "LB",
+          "idade": 19,
+          "overall": 79,
+          "pid": 41596,
+          "papel": "LB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2003,
+          "nome": "William Carvalho",
+          "pos": "DMF",
+          "idade": 19,
+          "overall": 80,
+          "pid": 60627,
+          "papel": "DMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1874,
+          "nome": "Adam Maher",
+          "pos": "CMF",
+          "idade": 18,
+          "overall": 78,
+          "pid": 42542,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 2026,
+          "nome": "Fabian Delph",
+          "pos": "CMF",
+          "idade": 22,
+          "overall": 80,
+          "pid": 40557,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 2057,
+          "nome": "Josué",
+          "pos": "AMF",
+          "idade": 21,
+          "overall": 81,
+          "pid": 42402,
+          "papel": "AMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1979,
+          "nome": "Luuk de Jong",
+          "pos": "CF",
+          "idade": 21,
+          "overall": 79,
+          "pid": 38491,
+          "papel": "CF",
+          "improvisado": false
+        },
+        {
+          "site_id": 2011,
+          "nome": "Roberto Firmino",
+          "pos": "CF",
+          "idade": 22,
+          "overall": 82,
+          "pid": 105029,
+          "papel": "CF",
+          "improvisado": false
+        }
+      ],
+      "reservas": [
+        {
+          "site_id": 1996,
+          "nome": "Loris Karius",
+          "pos": "GK",
+          "idade": 18,
+          "overall": 79,
+          "pid": 113403
+        },
+        {
+          "site_id": 1636,
+          "nome": "Remy Cabella",
+          "pos": "AMF",
+          "idade": 21,
+          "overall": 86,
+          "pid": 41000
+        },
+        {
+          "site_id": 2007,
+          "nome": "Hakan Çalhanoğlu",
+          "pos": "AMF",
+          "idade": 18,
+          "overall": 79,
+          "pid": 101097
+        },
+        {
+          "site_id": 1873,
+          "nome": "Xherdan Shaqiri",
+          "pos": "RWF",
+          "idade": 20,
+          "overall": 78,
+          "pid": 40422
+        }
+      ]
+    },
+    {
+      "tid": 2468,
+      "nome": "Vila Nova",
+      "formacao": "4-3-3",
+      "titulares": [
+        {
+          "site_id": 1840,
+          "nome": "Lukáš Hradecký",
+          "pos": "GK",
+          "idade": 22,
+          "overall": 80,
+          "pid": 43415,
+          "papel": "GK",
+          "improvisado": false
+        },
+        {
+          "site_id": 953,
+          "nome": "C. Izquierdoz",
+          "pos": "CB",
+          "idade": 23,
+          "overall": 83,
+          "pid": 42706,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1969,
+          "nome": "Chris Smalling",
+          "pos": "CB",
+          "idade": 22,
+          "overall": 82,
+          "pid": 40257,
+          "papel": "CB",
+          "improvisado": false
+        },
+        {
+          "site_id": 2021,
+          "nome": "Micah Richards",
+          "pos": "RB",
+          "idade": 23,
+          "overall": 81,
+          "pid": 32388,
+          "papel": "RB",
+          "improvisado": false
+        },
+        {
+          "site_id": 1886,
+          "nome": "Sokratis Papastathopoulos",
+          "pos": "CB",
+          "idade": 23,
+          "overall": 80,
+          "pid": 36358,
+          "papel": "LB",
+          "improvisado": true
+        },
+        {
+          "site_id": 2015,
+          "nome": "Morgan Schneiderlin",
+          "pos": "DMF",
+          "idade": 22,
+          "overall": 80,
+          "pid": 37065,
+          "papel": "DMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1899,
+          "nome": "Vicente Iborra",
+          "pos": "CMF",
+          "idade": 23,
+          "overall": 80,
+          "pid": 37383,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 2016,
+          "nome": "Axel Witsel",
+          "pos": "CMF",
+          "idade": 22,
+          "overall": 81,
+          "pid": 37827,
+          "papel": "CMF",
+          "improvisado": false
+        },
+        {
+          "site_id": 2008,
+          "nome": "M. Salah",
+          "pos": "RWF",
+          "idade": 19,
+          "overall": 83,
+          "pid": 57123,
+          "papel": "RWF",
+          "improvisado": false
+        },
+        {
+          "site_id": 2049,
+          "nome": "S. Mané",
+          "pos": "LWF",
+          "idade": 19,
+          "overall": 81,
+          "pid": 57304,
+          "papel": "LWF",
+          "improvisado": false
+        },
+        {
+          "site_id": 1983,
+          "nome": "Chris Wood",
+          "pos": "CF",
+          "idade": 20,
+          "overall": 80,
+          "pid": 40786,
+          "papel": "CF",
+          "improvisado": false
+        }
+      ],
+      "reservas": [
+        {
+          "site_id": 1981,
+          "nome": "James Rodríguez",
+          "pos": "AMF",
+          "idade": 21,
+          "overall": 82,
+          "pid": 41581
+        },
+        {
+          "site_id": 1944,
+          "nome": "Alan Dzagoev",
+          "pos": "AMF",
+          "idade": 21,
+          "overall": 80,
+          "pid": 38947
+        },
+        {
+          "site_id": 2048,
+          "nome": "Julian Draxler",
+          "pos": "AMF",
+          "idade": 18,
+          "overall": 79,
+          "pid": 45946
+        }
+      ]
+    }
+  ],
+  "fora": [],
+  "semente": 402927,
+  "gravado_em": "2026-11-30T22:16:14"
+}

@@ -117,6 +117,14 @@ class Site:
             raise ErroSite("Sem token do site (dados/site.json).")
         return self._pedir("POST", "/api/admin/pes/sincronizar", {"aplicadas": aplicadas, "atributos": atributos})
 
+    def enviar_liga_base(self, times, temporada=None):
+        """times = [{"nome", "formacao", "jogadores": [{"playerId", "papel", "titular", "ordem"}]}].
+        O site cria os times da base, a liga de base da temporada e o elenco de cada time.
+        -> {ligaId, liga, temporada, timesCriados, times, jogadores, avisos}"""
+        if not self.token:
+            raise ErroSite("Sem token do site (dados/site.json).")
+        return self._pedir("PUT", "/api/admin/pes/liga-base", {"times": times, "temporada": temporada})
+
     def enviar_camisas(self, itens):
         """itens = [{"playerId", "numero"}] com as camisas do jogo. O site só preenche quem ainda não tem número
         (nunca troca o que o técnico escolheu). -> {gravados, jaTinham, iguais, conflitos}"""

@@ -14,6 +14,7 @@ from .overall import ESTILO_ATRIB, arredondar, historico
 from .sessao import Sessao, normalizar
 from .tela_ligacoes import TelaLigacoes
 from .tela_transferencias import TelaTransferencias
+from .tela_liga_base import TelaLigaBase
 
 VERDE, VERMELHO, AZUL, CINZA, AMARELO = "#1a7f37", "#c62828", "#1f6feb", "#6b7280", "#fff4cc"
 LIMITE_LISTA = 300
@@ -360,6 +361,7 @@ class App(tk.Tk):
         ttk.Button(topo, text="Ligações com o site…", command=self.abrir_ligacoes).pack(side="right")
         ttk.Button(topo, text="Conferir transferências…", command=self.conferir_transferencias).pack(
             side="right", padx=(0, 8))
+        ttk.Button(topo, text="Liga de base…", command=self.liga_base).pack(side="right", padx=(0, 8))
         ttk.Button(topo, text="Enviar atributos ao site…", command=self.enviar_atributos_ao_site).pack(
             side="right", padx=(0, 8))
         ttk.Button(topo, text="Enviar camisas ao site…", command=self.enviar_camisas_ao_site).pack(
@@ -1260,6 +1262,17 @@ class App(tk.Tk):
 
         self._em_segundo_plano("Baixando os times do site…", self.sessao.buscar_elencos_do_site, depois)
 
+    def liga_base(self):
+        """Sorteia os 10 times da liga de base (Série B do jogo) com os sem clube do site e mostra para conferir."""
+        if not self.carregado:
+            return
+        if self.sessao.base_plano and not messagebox.askyesno(
+                "Liga de base", "Já há uma liga de base esperando “Gravar alterações”. Sortear de novo? "
+                                "(a anterior é trocada pela nova)", parent=self):
+            return
+        self._em_segundo_plano("Baixando os jogadores do site…", self.sessao.buscar_dados_base,
+                               lambda r: TelaLigaBase(self, *r))
+
     def abrir_ligacoes(self):
         if self.carregado:
             TelaLigacoes(self)
@@ -1390,6 +1403,9 @@ class App(tk.Tk):
             linhas.append(f"• Idade do site em {len(idades)} jogador(es): {exemplos}" + ("…" if len(idades) > 5 else ""))
         if s.camisas:
             linhas.append(f"• Camisas do site: {len(s.pids_camisas())} jogador(es) em {len(s.camisas)} time(s)")
+        if s.base_plano:
+            linhas.append(f"• Liga de base: {len(s.base_plano['times'])} times da Série B do jogo com escalação "
+                          f"e formação novas")
         aberto = ", ".join(self._jogo_aberto)
         pergunta = (f"Gravar {s.total_pendentes()} jogador(es)?\n\n" + "\n".join(linhas) +
                     f"\n\nAntes de gravar faço backup do EDIT e do Player.bin em\n{s.cfg.backups}")
@@ -1414,10 +1430,16 @@ class App(tk.Tk):
                 sinc = s.sincronizar_site()
             except Exception as e:  # noqa: BLE001 - fica anotado e vai na próxima vez que abrir
                 erro_sinc = e
-            return info, conflitos, sinc, erro_sinc
+            base = None
+            if info and info.get("liga_base"):   # liga de base gravada: o site recebe times e elencos
+                try:
+                    base = s.enviar_liga_base_ao_site()
+                except Exception as e:  # noqa: BLE001 - dá para mandar de novo pelo botão
+                    base = e
+            return info, conflitos, sinc, erro_sinc, base
 
         def depois(res):
-            info, conflitos, sinc, erro_sinc = res
+            info, conflitos, sinc, erro_sinc, base = res
             self._carregou()
             partes = []
             if info:
@@ -1434,6 +1456,13 @@ class App(tk.Tk):
                 partes.append(f"Idade do site gravada em {info['idades']} jogador(es).")
             if info and info.get("camisas"):
                 partes.append(f"{info['camisas']} camisa(s) trocadas nos elencos.")
+            if isinstance(base, Exception):
+                partes.append(f"Liga de base gravada no jogo, mas não consegui mandar ao site ({base}). Use "
+                              f"“Liga de base…” › “Enviar ao site” depois.")
+            elif base:
+                partes.append(f"Site: {base.get('liga')} com {base.get('times')} times e {base.get('jogadores')} "
+                              f"jogadores ({base.get('timesCriados')} time(s) criado(s))." +
+                              ("\nAvisos: " + "; ".join(base.get("avisos")[:8]) if base.get("avisos") else ""))
             if erro_sinc is not None:
                 partes.append(f"Não consegui avisar o site agora ({erro_sinc}). Fica anotado: aviso na próxima vez "
                               f"que o editor abrir.")

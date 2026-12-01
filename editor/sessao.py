@@ -8,6 +8,7 @@ import struct
 import unicodedata
 
 from . import gravacao
+from . import liga_base as lb
 from .formato import (atributos_originais, descomprimir_pesdb, escrever_atributos, indice_banco, indice_save,
                       ler_elencos, ler_times, montar_jogadores)
 from .overall import Formula, ajustar, calibrado, diferenca_jogo, historico
@@ -52,6 +53,9 @@ class Sessao:
         self.elencos, self.offs_elencos = ler_elencos(self.data)
         self.transferencias = []   # [(pid, tid destino)] pendentes
         self.camisas = {}          # tid -> {pid: camisa} pedidas pelo site (aba Camisas), pendentes
+        self.base_plano = None     # sorteio da liga de base pendente (escalação/formação ao gravar)
+        self._pids_base = set()    # quem tem transferência pendente por causa dele
+        self._modelos_base = None
         self.selecoes = set(range(1, 100)) | set(range(1000, 1100)) | {1550, 1551}
         if os.path.exists(cfg.selecoes):
             with open(cfg.selecoes, encoding="utf-8") as f:
@@ -422,7 +426,10 @@ class Sessao:
     def total_pendentes(self):
         """Jogadores com alguma coisa esperando gravar (atributos, campos como a idade ou saída de clube)."""
         transferidos = {pid for pid, _ in getattr(self, "transferencias", [])}
-        return len(set(self.pendentes) | set(self.campos_pendentes) | transferidos | set(self.pids_camisas()))
+        base = {j["pid"] for t in (getattr(self, "base_plano", None) or {}).get("times", [])
+                for j in t["titulares"] + t["reservas"]}
+        return len(set(self.pendentes) | set(self.campos_pendentes) | transferidos | set(self.pids_camisas())
+                   | base)
 
     def pids_camisas(self):
         """Quem muda de camisa pelo site (só quem já está no clube no jogo com outro número ou chega nele)."""
@@ -659,23 +666,119 @@ class Sessao:
         if destino is not None and destino not in self.times_do.get(pid, []):
             tamanho[destino] = tamanho.get(destino, 0) + 1
 
-    # Competição do patch com a Série B do jogo (CompetitionEntry.bin: registros de 12 bytes, time u32 em +0 e
-    # competição u8 em +8; 90 = BRAZIL_D2_LEAGUE no Competition.bin).
-    COMPETICAO_SERIE_B = 90
-
     def times_serie_b(self):
-        """Times da Série B do jogo que têm elenco no save, tirando os da Série A do site (subiram no site)."""
+        """Times da Série B do jogo que recebem os dispensados (sem clube do site): os da lista da liga NO SAVE
+        depois dos 10 da liga de base. (O CompetitionEntry.bin do patch não serve: a Série B que o jogo mostra
+        é a do save, com Atlético MG/PR e Goiás no lugar de Corinthians/Juventude/Paraná.)"""
         if getattr(self, "_serie_b", None) is None:
-            try:
-                with open(os.path.join(self.cfg.pasta_banco, "CompetitionEntry.bin"), "rb") as f:
-                    ce = descomprimir_pesdb(f.read())
-            except OSError:
-                ce = b""
-            tids = [struct.unpack_from("<I", ce, i)[0] for i in range(0, len(ce) - 11, 12)
-                    if ce[i + 8] == self.COMPETICAO_SERIE_B]
             fora = self.times_intocaveis()
-            self._serie_b = [t for t in dict.fromkeys(tids) if t in self.elencos and t not in fora]
+            self._serie_b = [t for t in self.times_veteranos() if t in self.elencos and t not in fora]
         return self._serie_b
+
+    # ------------------------------------------------------------ liga de base (Série B do jogo)
+
+    def ligas_do_save(self):
+        """{"serie_b", "chile", "colombia"} -> tids na ordem da tela de seleção (lista de ligas do save)."""
+        return {k: lb.times_da_liga(self.data, off) for k, off in lb.OFF_LIGAS.items()}
+
+    def times_base(self):
+        return self.ligas_do_save()["serie_b"][:lb.TIMES_NA_BASE]
+
+    def times_veteranos(self):
+        return self.ligas_do_save()["serie_b"][lb.TIMES_NA_BASE:]
+
+    def buscar_dados_base(self):
+        """(lista do site com ID do PES, aposentados) — rede: rodar fora da tela."""
+        from .site_api import ErroSite, Site
+        site = Site.de_config(self.cfg)
+        lista = site.ligacoes()
+        if lista is None:
+            raise ErroSite("O site não tem a lista de jogadores com ID do PES (/api/admin/pes/ligacoes).")
+        return lista, site.aposentados() or []
+
+    def _correcoes_id(self):
+        try:
+            with open(self.cfg.site_times, encoding="utf-8") as f:
+                return {int(k): int(v) for k, v in json.load(f).get("correcoes_id", {}).items()}
+        except (OSError, ValueError):
+            return {}
+
+    def modelos_formacao(self):
+        """formação -> time do jogo que já joga nela (de onde a formação é copiada)."""
+        if self._modelos_base is None:
+            ligas = self.ligas_do_save()
+            excluir = set(self.selecoes) | self.times_intocaveis() | set(ligas["serie_b"])
+            self._modelos_base = lb.achar_modelos(self.data, self.offs_elencos, excluir)
+        faltam = [f for f in lb.FORMACOES if f not in self._modelos_base]
+        if faltam:
+            raise ErroElenco("Não achei no jogo um time que use " + ", ".join(faltam) + " para copiar a formação.")
+        return self._modelos_base
+
+    def sortear_liga_base(self, lista, aposentados, semente=None):
+        """Sorteia os 10 times e planeja as transferências. Não deixa nada pendente.
+        Devolve (plano, movimentos, avisos)."""
+        self.modelos_formacao()   # falha cedo se faltar formação
+        correcoes = self._correcoes_id()
+        pool, avisos = lb.candidatos(lista, aposentados, self.jogadores, correcoes)
+        times = [(tid, self.times.get(tid, f"Time {tid}")) for tid in self.times_base()]
+        if len(times) < lb.TIMES_NA_BASE:
+            raise ErroElenco(f"A Série B do jogo tem só {len(times)} times na lista do save.")
+        plano, av = lb.sortear(pool, times, semente)
+        avisos += av
+        aposentados_ids = {a.get("playerId") for a in aposentados}
+        sem_clube = set()
+        for j in lista:
+            pid = correcoes.get(j.get("pesId"), j.get("pesId"))
+            if not j.get("teamName") and j.get("playerId") not in aposentados_ids and pid is not None:
+                sem_clube.add(pid)
+        ligas = self.ligas_do_save()
+        pids_site = {correcoes.get(j.get("pesId"), j.get("pesId")) for j in lista if j.get("pesId") is not None}
+        movimentos, av = lb.planejar_movimentos(plano, self.elencos, self.times_do, self.selecoes,
+                                                self.times_veteranos(), ligas["colombia"], ligas["chile"], sem_clube,
+                                                pids_site)
+        return plano, movimentos, avisos + av
+
+    def aplicar_liga_base(self, plano, movimentos):
+        """Deixa pendente (vai para o save em "Gravar alterações"). Antes monta numa cópia em memória e confere
+        elencos, escalações e formações; se algo não fechar, desfaz e levanta ErroElenco."""
+        antes, plano_antes = list(self.transferencias), self.base_plano
+        anteriores = getattr(self, "_pids_base", set())   # sorteio anterior ainda pendente: sai por inteiro
+        self.transferencias = [t for t in self.transferencias if t[0] not in anteriores]
+        self._pids_base = {m["pid"] for m in movimentos}
+        for m in movimentos:
+            self.transferir(m["pid"], m["destino"])
+        self.base_plano = plano
+        try:
+            data, _ = self.montar_novos()
+            abrir_elencos(data, self.offs_elencos)
+        except ErroElenco as e:
+            self.transferencias, self.base_plano, self._pids_base = antes, plano_antes, anteriores
+            raise ErroElenco(re.sub(r"time (\d+)", lambda m: self.times.get(int(m[1]), m[0]), str(e))) from e
+
+    def plano_base_gravado(self):
+        """O último sorteio gravado no save (dados/liga_base.json) ou None."""
+        return self._ler_json(self.cfg.liga_base) or None
+
+    def enviar_liga_base_ao_site(self, plano=None):
+        """Manda ao site o sorteio gravado: times (nome do jogo), formação e elenco (ids do SITE). Rede: rodar
+        fora da tela. Devolve a resposta do site."""
+        from .site_api import ErroSite, Site
+        plano = plano or self.plano_base_gravado()
+        if not plano:
+            raise ErroSite("Nenhuma liga de base gravada ainda (dados/liga_base.json).")
+        times = []
+        for t in plano["times"]:
+            jogadores = [{"playerId": j["site_id"], "papel": j["papel"], "titular": True, "ordem": k}
+                         for k, j in enumerate(t["titulares"])]
+            jogadores += [{"playerId": j["site_id"], "papel": "RES", "titular": False, "ordem": 11 + k}
+                          for k, j in enumerate(t["reservas"])]
+            times.append({"nome": t["nome"], "formacao": t["formacao"], "jogadores": jogadores})
+        return Site.de_config(self.cfg).enviar_liga_base(times)
+
+    def _gravar_plano_base(self):
+        plano = dict(self.base_plano, gravado_em=datetime.datetime.now().isoformat(timespec="seconds"))
+        plano["times"] = [{k: v for k, v in t.items() if k != "soma"} for t in plano["times"]]
+        self._gravar_json(self.cfg.liga_base, plano)
 
     def aplicar_transferencias_do_site(self, movimentos):
         """Deixa os movimentos pendentes (vão para o save ao gravar). Antes confere numa cópia em memória que todos
@@ -743,16 +846,21 @@ class Sessao:
                 if tid in elencos:
                     self.mudancas_camisas += elencos[tid].definir_camisas(pedido)
                     elencos[tid].gravar(data)
+        if self.base_plano:   # liga de base: titulares na ordem da formação, camisas e formação do modelo
+            lb.aplicar_escalacoes(data, self.offs_elencos, self.base_plano, self.modelos_formacao())
         return data, banco
 
     def gravar(self):
         data, banco = self.montar_novos()
         extra = []
-        if self.transferencias or self.camisas:
+        if self.transferencias or self.camisas or self.base_plano:
             extra = [(INICIO_ELENCOS, fim_elencos(self.offs_elencos)),
                      (INICIO_TATICAS, fim_taticas(self.offs_elencos))]
         info = gravacao.gravar(self.cfg, self.save_raw, self.data, data, self.banco_raw, self.banco, banco,
                                regioes_extra=extra)
+        if self.base_plano:
+            self._gravar_plano_base()
+            info["liga_base"] = len(self.base_plano["times"])
         info["elencos"] = self.mudancas_elencos
         info["idades"] = sum("idade" in c for c in self.campos_pendentes.values())
         info["camisas"] = len(self.mudancas_camisas)
@@ -788,8 +896,10 @@ class Sessao:
         transferencias = list(self.transferencias)   # elencos: refeitos sobre o que o jogo gravou
         tinha_idades = any("idade" in c for c in self.campos_pendentes.values())
         camisas = dict(self.camisas)   # espelho do site: vale de novo sobre o que o jogo gravou
+        base_plano = self.base_plano   # a escalação confere o elenco de novo ao montar
         antes = {pid: list(self.jogadores[pid].atributos) for pid in pendentes}
         self.carregar()
+        self.base_plano = base_plano
         conflitos = []
         for pid, valores in pendentes.items():
             if pid in self.jogadores and self.jogadores[pid].atributos == antes[pid]:

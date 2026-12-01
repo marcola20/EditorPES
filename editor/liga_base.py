@@ -1,0 +1,321 @@
+# -*- coding: utf-8 -*-
+"""Liga de base: 10 times da Série B do jogo com os jovens sem clube do site (vitrine do draft).
+
+Regras combinadas com o Marcos (30/11/2026):
+  - Jogam os SEM CLUBE do site: todos até IDADE_MAX (a do draft) + zagueiros e laterais até IDADE_MAX_DEFESA.
+  - Os 10 PRIMEIROS times da Série B do jogo viram a base; os outros 10 ficam para os veteranos sem clube.
+  - Formações de 4 atrás (4-4-2, 4-3-3, 4-1-2-1-2), 14 ou 15 por time; titular = maior overall.
+  - Quem estava nos times da base sai: sem clube do site → times dos veteranos; jogadores só do jogo → veteranos
+    até QUASE_CHEIO, depois Colômbia e Chile (time com menos gente).
+
+Onde fica no save (descoberto em 30/11/2026):
+  - Lista de times de cada liga: blocos de 32 u32 (128 bytes), 262143 = vaga vazia. É ESSA lista que o jogo
+    usa (o CompetitionEntry.bin do patch diz outra coisa para a Série B).
+  - Tática (628 bytes): 9 conjuntos de formação de 33 bytes em +4, +37, +70, +164, +197, +230, +324, +357, +390
+    (11 papéis na ordem das vagas + coordenadas). Trocar formação = copiar +4..+483 de um time do jogo que já
+    usa aquela formação nos 9 conjuntos. A ordem da escalação (+484) e capitão/batedores (+524) são do time.
+"""
+import random
+import struct
+
+from .elencos import MAXIMO, ErroElenco, abrir_elencos
+from .formato import POSICOES
+
+OFF_LIGAS = {"serie_b": 0xA08ED0, "chile": 0xA08FD0, "colombia": 0xA09050}
+VAGA_VAZIA = 262143
+TIMES_NA_BASE = 10
+
+IDADE_MAX = 23            # a idade máxima do draft
+IDADE_MAX_DEFESA = 25     # zagueiros e laterais podem ser um pouco mais velhos (fecham a defesa)
+POR_TIME_MAX = 15         # 11 titulares + até 4 reservas
+QUASE_CHEIO = MAXIMO - 4  # jogador só do jogo para de entrar num time com isso (sobra vaga para dispensas)
+
+# Papéis na ORDEM DAS VAGAS dos times modelo do jogo (o papel k é o do titular na vaga k).
+FORMACOES = {
+    "4-4-2": ["GK", "CB", "CB", "RB", "LB", "CMF", "CMF", "RMF", "LMF", "CF", "CF"],
+    "4-3-3": ["GK", "CB", "CB", "RB", "LB", "DMF", "CMF", "CMF", "RWF", "LWF", "CF"],
+    "4-1-2-1-2": ["GK", "CB", "CB", "RB", "LB", "DMF", "CMF", "CMF", "AMF", "CF", "CF"],
+}
+CAMISAS = {
+    "4-4-2": [1, 4, 3, 2, 6, 5, 8, 7, 11, 9, 10],
+    "4-3-3": [1, 4, 3, 2, 6, 5, 8, 10, 7, 11, 9],
+    "4-1-2-1-2": [1, 4, 3, 2, 6, 5, 8, 7, 10, 9, 11],
+}
+CONJUNTOS_FORMACAO = (4, 37, 70, 164, 197, 230, 324, 357, 390)
+TATICA_COPIA = (4, 484)   # trecho da tática copiado do time modelo
+
+# Posição do site (positionId) -> posição do PES.
+SITE_POS = {1: "GK", 2: "CB", 3: "LB", 4: "RB", 5: "DMF", 6: "CMF", 7: "AMF", 8: "LMF", 9: "LWF", 10: "RMF",
+            11: "RWF", 12: "CF", 13: "SS"}
+DEFESA_SITE = {2, 3, 4}
+SIGLA_PT = dict(zip(POSICOES, ["GOL", "ZAG", "LE", "LD", "VOL", "MC", "ME", "MD", "MEI", "PE", "PD", "SA", "CA"]))
+
+# Quem joga em cada papel: primeiro os da posição, depois os improvisos, na ordem.
+NATURAL = {"GK": ["GK"], "CB": ["CB"], "LB": ["LB"], "RB": ["RB"], "DMF": ["DMF"], "CMF": ["CMF"],
+           "AMF": ["AMF"], "LMF": ["LMF"], "RMF": ["RMF"], "LWF": ["LWF"], "RWF": ["RWF"], "CF": ["CF"]}
+IMPROVISO = {"GK": [], "CB": ["DMF", "LB", "RB"], "LB": ["CB", "LMF", "LWF", "DMF", "RB"],
+             "RB": ["CB", "RMF", "RWF", "DMF", "LB"], "DMF": ["CMF", "CB"], "CMF": ["DMF", "AMF"],
+             "AMF": ["CMF", "SS", "LWF", "RWF"], "LMF": ["LWF", "RWF", "AMF", "CMF", "RMF"],
+             "RMF": ["RWF", "LWF", "AMF", "CMF", "LMF"], "LWF": ["LMF", "SS", "RWF", "AMF", "RMF"],
+             "RWF": ["RMF", "SS", "LWF", "AMF", "LMF"], "CF": ["SS", "AMF", "LWF", "RWF"]}
+# Mais escassos primeiro: um ponta não vira meia-central antes de a ponta ser preenchida.
+ORDEM_PAPEIS = ["GK", "LB", "RB", "LMF", "RMF", "LWF", "RWF", "DMF", "AMF", "CB", "CF", "CMF"]
+
+
+# ------------------------------------------------------------------ ligas do save
+
+def times_da_liga(data, off):
+    """Os times de uma liga no save, na ordem da tela de seleção."""
+    return [t for t in struct.unpack_from("<32I", data, off) if t != VAGA_VAZIA]
+
+
+def achar_modelos(data, offs, excluir):
+    """formação -> tid de um time do jogo que usa EXATAMENTE essa formação nos 9 conjuntos (não está em
+    `excluir`). Falta formação = KeyError na hora de usar."""
+    elencos = abrir_elencos(data, offs)
+    out = {}
+    for tid, e in elencos.items():
+        if tid in excluir:
+            continue
+        t = data[e.off_tatica:e.off_tatica + 628]
+        papeis = [[POSICOES[x] if x < len(POSICOES) else "?" for x in t[o:o + 11]] for o in CONJUNTOS_FORMACAO]
+        for nome, f in FORMACOES.items():
+            if nome not in out and all(p == f for p in papeis):
+                out[nome] = tid
+        if len(out) == len(FORMACOES):
+            break
+    return out
+
+
+# ------------------------------------------------------------------ sorteio
+
+def candidatos(lista_site, aposentados, jogadores, correcoes=None):
+    """Quem pode jogar a base. lista_site = /api/admin/pes/ligacoes. Devolve (jogadores, avisos);
+    jogador = {site_id, nome, pos (PES), idade, overall, pid}."""
+    correcoes = correcoes or {}
+    fora = {a.get("playerId") for a in aposentados or []}
+    out, avisos = [], []
+    for j in lista_site:
+        if j.get("teamName") or j.get("playerId") in fora:
+            continue
+        idade, pos_site = j.get("age"), j.get("positionId")
+        if idade is None or pos_site not in SITE_POS:
+            continue
+        limite = IDADE_MAX_DEFESA if pos_site in DEFESA_SITE else IDADE_MAX
+        if idade > limite:
+            continue
+        pid = j.get("pesId")
+        pid = correcoes.get(pid, pid)
+        if pid is None or pid not in jogadores:
+            avisos.append(f"{j.get('name')} ({idade}, {j.get('overall')}): "
+                          + ("sem ID do PES no site" if pid is None else f"o ID do PES {pid} não existe no jogo")
+                          + " — ficou fora da base.")
+            continue
+        out.append({"site_id": j.get("playerId"), "nome": j.get("name"), "pos": SITE_POS[pos_site],
+                    "idade": idade, "overall": j.get("overall") or 0, "pid": pid})
+    return out, avisos
+
+
+def escolher_formacoes(pool, n_times, rng):
+    """Quantos times de cada formação, conforme o que o elenco tem (pontas, atacantes), embaralhado."""
+    conta = lambda *ps: sum(j["pos"] in ps for j in pool)
+    esquerda, direita, ataque = conta("LMF", "LWF"), conta("RMF", "RWF"), conta("CF", "SS")
+    ideal = (round(n_times * 0.4), round(n_times * 0.3))
+    melhor = None
+    for x in range(n_times + 1):            # 4-4-2
+        for y in range(n_times + 1 - x):    # 4-3-3
+            z = n_times - x - y             # 4-1-2-1-2
+            falta = (max(0, x + y - esquerda) + max(0, x + y - direita) + max(0, 2 * x + y + 2 * z - ataque))
+            desvio = abs(x - ideal[0]) + abs(y - ideal[1]) + abs(z - (n_times - sum(ideal)))
+            nota = (falta, desvio)
+            if melhor is None or nota < melhor[0]:
+                melhor = (nota, x, y, z)
+    _, x, y, z = melhor
+    lista = ["4-4-2"] * x + ["4-3-3"] * y + ["4-1-2-1-2"] * z
+    rng.shuffle(lista)
+    return lista
+
+
+def equilibrar_titulares(plano, voltas=50):
+    """Troca titulares do MESMO papel entre dois times sempre que isso aproxima as somas dos titulares (cada
+    um continua na vaga que já ocupava no papel). Para quando nenhuma troca melhora."""
+    def soma(t):
+        return sum(j["overall"] for j in t["titulares"])
+
+    for _ in range(voltas):
+        melhorou = False
+        for a in plano:
+            for b in plano:
+                if a is b:
+                    continue
+                for ka, ja in enumerate(a["titulares"]):
+                    for kb, jb in enumerate(b["titulares"]):
+                        if ja["papel"] != jb["papel"] or ja["overall"] == jb["overall"]:
+                            continue
+                        sa, sb = soma(a), soma(b)
+                        d = jb["overall"] - ja["overall"]
+                        if abs((sa + d) - (sb - d)) < abs(sa - sb):
+                            a["titulares"][ka], b["titulares"][kb] = jb, ja
+                            melhorou = True
+                            break
+        if not melhorou:
+            break
+    for t in plano:
+        t["soma"] = soma(t)
+
+
+def sortear(pool, times, semente=None):
+    """Monta os times. times = [(tid, nome)]. Devolve (plano, avisos).
+
+    plano = {"times": [{tid, nome, formacao, titulares: [jog + papel], reservas: [jog]}], "fora": [jog]}.
+    Titulares por papel, do mais escasso ao mais comum: primeiro só quem é da posição, depois improvisos. Cada
+    jogador (do melhor para o pior) vai para o time com MENOR soma de overall que ainda tem aquela vaga — é
+    isso que equilibra. Reservas: um goleiro por time (enquanto houver), depois o resto, sempre para o time
+    com menos gente (e menor soma); no máximo POR_TIME_MAX por time."""
+    rng = random.Random(semente)
+    avisos = []
+    n = len(times)
+    restantes = sorted(pool, key=lambda j: (-j["overall"], rng.random()))
+    formacoes = escolher_formacoes(restantes, n, rng)
+    plano = [{"tid": tid, "nome": nome, "formacao": f, "titulares": [None] * 11, "reservas": [], "soma": 0}
+             for (tid, nome), f in zip(times, formacoes)]
+
+    def vagas_do_papel(papel):
+        return [(t, k) for t in plano for k, p in enumerate(FORMACOES[t["formacao"]])
+                if p == papel and t["titulares"][k] is None]
+
+    for fase in (NATURAL, IMPROVISO):
+        for papel in ORDEM_PAPEIS:
+            vagas = vagas_do_papel(papel)
+            if not vagas:
+                continue
+            for pos in fase[papel]:          # nível por nível: posição natural antes do improviso
+                if not vagas:
+                    break
+                da_pos = [j for j in restantes if j["pos"] == pos][:len(vagas)]
+                for j in da_pos:             # já do melhor para o pior
+                    t, k = min(vagas, key=lambda v: (v[0]["soma"], rng.random()))
+                    t["titulares"][k] = dict(j, papel=papel, improvisado=pos != papel)
+                    t["soma"] += j["overall"]
+                    restantes.remove(j)
+                    vagas.remove((t, k))
+    faltando = [(t["nome"], FORMACOES[t["formacao"]][k]) for t in plano for k, j in enumerate(t["titulares"])
+                if j is None]
+    if faltando:
+        raise ErroElenco("Não há jogadores para fechar os titulares: "
+                         + ", ".join(f"{n} ({p})" for n, p in faltando[:8]))
+    equilibrar_titulares(plano)
+
+    tamanho = lambda t: 11 + len(t["reservas"])
+    for g in [j for j in restantes if j["pos"] == "GK"]:     # um goleiro reserva por time, aos mais fracos
+        livres = [t for t in plano if not any(r["pos"] == "GK" for r in t["reservas"])]
+        if not livres:
+            break
+        t = min(livres, key=lambda t: (t["soma"], rng.random()))
+        t["reservas"].append(g)
+        t["soma"] += g["overall"]
+        restantes.remove(g)
+    fora = []
+    for j in list(restantes):
+        livres = [t for t in plano if tamanho(t) < POR_TIME_MAX]
+        if not livres:
+            fora.append(j)
+            continue
+        t = min(livres, key=lambda t: (tamanho(t), t["soma"], rng.random()))
+        t["reservas"].append(j)
+        t["soma"] += j["overall"]
+    for t in plano:   # goleiro reserva antes, depois do melhor para o pior
+        t["reservas"].sort(key=lambda j: (j["pos"] != "GK", -j["overall"]))
+    if fora:
+        avisos.append(f"{len(fora)} jogador(es) ficaram de fora: os {n} times já estão com {POR_TIME_MAX}.")
+    return {"times": plano, "fora": fora, "semente": semente}, avisos
+
+
+# ------------------------------------------------------------------ movimentos
+
+def planejar_movimentos(plano, elencos, times_do, selecoes, veteranos, colombia, chile, sem_clube_site,
+                        pids_site=None):
+    """Transferências para deixar cada time da base só com os sorteados.
+
+    elencos = tid -> [(pid, camisa)]; times_do = pid -> [tids]; sem_clube_site = pids do PES dos sem clube do
+    site; pids_site = pids do PES de TODOS os jogadores do site (quem não está aqui é "só do jogo").
+    Devolve (movimentos, avisos); movimento = {pid, destino, tipo} com tipo "entra" (para a base), "veterano"
+    (sem clube do site saindo da base) ou "jogo" (só do jogo, para Colômbia/Chile).
+
+    Os times dos veteranos são para os sem clube do site: eles entram até lotar, e quem é só do jogo SAI de lá
+    (para Colômbia/Chile) até o time voltar a QUASE_CHEIO — sobra vaga para os próximos dispensados."""
+    pids_site = set(pids_site or ()) | set(sem_clube_site)
+    base = {t["tid"]: [j["pid"] for j in t["titulares"] + t["reservas"]] for t in plano["times"]}
+    tamanho = {tid: len(v) for tid, v in elencos.items()}
+    movimentos, avisos = [], []
+
+    def ida(pid, destino):
+        for t in times_do.get(pid, []):
+            if t != destino and t not in selecoes and t in tamanho:
+                tamanho[t] -= 1
+        if destino is not None and destino not in times_do.get(pid, []):
+            tamanho[destino] = tamanho.get(destino, 0) + 1
+
+    vai_para_base = {pid: tid for tid, pids in base.items() for pid in pids}
+    for pid, tid in vai_para_base.items():          # quem entra na base sai de onde estiver
+        clubes = [t for t in times_do.get(pid, []) if t not in selecoes]
+        if clubes != [tid]:
+            movimentos.append({"pid": pid, "destino": tid, "tipo": "entra"})
+            ida(pid, tid)
+
+    def destino_para(lista, limite):
+        livres = [t for t in lista if t in tamanho and tamanho[t] < limite]
+        return min(livres, key=lambda t: (tamanho[t], lista.index(t)), default=None)
+
+    sai_veterano, sai_jogo = [], []
+    for tid, pids in base.items():
+        for pid, _ in elencos.get(tid, []):
+            if pid in vai_para_base:
+                continue
+            (sai_veterano if pid in sem_clube_site else sai_jogo).append(pid)
+    for pid in sai_veterano:                        # sem clube do site: times dos veteranos (até lotar)
+        destino = destino_para(veteranos, MAXIMO)
+        if destino is None:
+            avisos.append(f"PES {pid}: times dos veteranos lotados — ficou sem clube no jogo.")
+        movimentos.append({"pid": pid, "destino": destino, "tipo": "veterano"})
+        ida(pid, destino)
+    # Times dos veteranos acima de QUASE_CHEIO: os só do jogo saem (os de trás da lista primeiro). A saída já
+    # é descontada aqui; ida() desconta pelos clubes de times_do, então tiro o time de lá (cópia local).
+    times_do = dict(times_do)
+    for tid in veteranos:
+        so_do_jogo = [p for p, _ in reversed(elencos.get(tid, [])) if p not in pids_site]
+        while tamanho.get(tid, 0) > QUASE_CHEIO and so_do_jogo:
+            pid = so_do_jogo.pop(0)
+            sai_jogo.append(pid)
+            tamanho[tid] -= 1
+            times_do[pid] = [t for t in times_do.get(pid, []) if t != tid]
+    for pid in sai_jogo:                            # só do jogo: Colômbia, depois Chile
+        destino = destino_para(colombia, QUASE_CHEIO) or destino_para(chile, QUASE_CHEIO)
+        if destino is None:
+            avisos.append(f"PES {pid}: sem vaga na Colômbia nem no Chile — ficou sem clube no jogo.")
+        movimentos.append({"pid": pid, "destino": destino, "tipo": "jogo"})
+        ida(pid, destino)
+    return movimentos, avisos
+
+
+# ------------------------------------------------------------------ escalação e formação
+
+def aplicar_escalacoes(data, offs, plano, modelos):
+    """Depois das transferências: cada time da base com os titulares na ordem da formação, reservas depois,
+    camisas novas e a formação copiada do time modelo. Os capitães/batedores voltam ao automático."""
+    elencos = abrir_elencos(data, offs)
+    for t in plano["times"]:
+        e = elencos[t["tid"]]
+        ordem = [j["pid"] for j in t["titulares"]] + [j["pid"] for j in t["reservas"]]
+        if sorted(e.ids) != sorted(ordem):
+            raise ErroElenco(f"{t['nome']}: o elenco no jogo não bate com o sorteio depois das transferências")
+        camisas = list(CAMISAS[t["formacao"]])
+        livres = iter(n for n in [12] + list(range(13, 100)) if n not in camisas)
+        camisas += [next(livres) for _ in t["reservas"]]
+        e.vagas = [[pid, num, 1] for pid, num in zip(ordem, camisas)]
+        e.escalacao = list(range(len(ordem)))
+        e.refs = [255] * 10
+        e.gravar(data)
+        modelo = elencos[modelos[t["formacao"]]]
+        a, b = TATICA_COPIA
+        data[e.off_tatica + a:e.off_tatica + b] = data[modelo.off_tatica + a:modelo.off_tatica + b]

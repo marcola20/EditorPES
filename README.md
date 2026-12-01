@@ -22,9 +22,23 @@ O editor lê os times do site (`https://cbfv-app.onrender.com`) e deixa os elenc
 1. **Ligações com o site…** — confira qual jogador do PES corresponde a cada jogador do site
    ("Baixar do site de novo" atualiza a lista). Só jogadores com ligação confirmada entram nas transferências.
 2. **Conferir transferências…** — o editor baixa os times do site e mostra o que muda: trocas entre times do site,
-   chegadas de fora e dispensas (vão para um time da Série B do jogo; clique em "Vai para" para escolher outro).
-   Desmarque o que não quiser aplicar.
+   chegadas de fora e dispensas (vão para um dos 10 times dos veteranos na Série B do jogo; clique em "Vai para"
+   para escolher outro). Desmarque o que não quiser aplicar.
 3. **Gravar alterações** — grava as transferências no save, atualizando camisa e escalação.
+
+## Liga de base (Série B do jogo)
+
+**Liga de base…** sorteia os 10 PRIMEIROS times da Série B do jogo (a ordem da tela de seleção) com os sem clube do
+site: todos até 23 anos (a idade do draft) e zagueiros/laterais até 25. Cada time ganha uma formação de 4 atrás
+(4-4-2, 4-3-3 ou 4-1-2-1-2, conforme os pontas e atacantes que houver), 14 ou 15 jogadores, titular = maior overall
+(com troca entre times para deixar as médias dos titulares iguais). Quem estava nesses times sai: sem clube do site
+vai para os outros 10 times da Série B (os "veteranos", que também recebem os dispensados) e jogador só do jogo vai
+para a Colômbia ou o Chile. Os veteranos ficam com até 36 (sobra vaga para dispensas).
+
+Confira na janela (Sortear de novo troca o sorteio), clique em **Preparar para gravar** e depois **Gravar
+alterações** com o PES fechado. A formação é copiada de um time do jogo que já joga nela; o sorteio gravado fica
+em `dados/liga_base.json`. A lista de times de cada liga é a do SAVE (blocos de 32 times; Série B em `0xA08ED0`,
+Chile `0xA08FD0`, Colômbia `0xA09050`) — o `CompetitionEntry.bin` do patch não é o que o jogo mostra.
 
 Para o overall: escolha o time, clique em **Conferir time no jogo…**, digite o overall que aparece no jogo e use
 **Calcular ajustes**; o alvo é o overall do site. **Ajustar todos pelo site…** faz o mesmo para todos os ligados.

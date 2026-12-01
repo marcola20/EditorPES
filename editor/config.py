@@ -28,6 +28,8 @@ class Config:
     site_cache: str = os.path.join(PASTA, "dados", "site_cache.json")
     # Evoluções do site já gravadas no save e jogadores cujos atributos ainda não foram mandados ao site.
     evolucoes: str = os.path.join(PASTA, "dados", "evolucoes_site.json")
+    # Último sorteio da liga de base gravado no save (times, formações, titulares e reservas).
+    liga_base: str = os.path.join(PASTA, "dados", "liga_base.json")
     # Nomes de processo (minúsculos, sem .exe) que impedem a gravação.
     processos_proibidos: tuple = field(default=("pes2021", "player data editor"))
 

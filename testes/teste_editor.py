@@ -165,6 +165,7 @@ def teste_gravacao(s_real):
                                   ligacoes=os.path.join(tmp, "ligacoes.json"), site_cache=os.path.join(tmp, "sc.json"),
                                   a_conferir=os.path.join(tmp, "a_conferir.json"),
                                   evolucoes=os.path.join(tmp, "evolucoes.json"),
+                                  liga_base=os.path.join(tmp, "liga_base.json"),
                                   processos_proibidos=())  # só cópias: pode rodar com o jogo aberto
         s = Sessao(cfg)
         s.carregar()
@@ -231,6 +232,7 @@ def teste_gravacao(s_real):
 
         teste_evolucoes(cfg)
         teste_transferencias_site(cfg)
+        teste_liga_base(cfg)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -311,7 +313,9 @@ def teste_transferencias_site(cfg):
             f"acha troca, chegada e dispensa ({len(movs)} movimentos)")
     confere(len(avisos) == 2, "avisa quem não tem ID do PES e time do site sem ligação")
     serie_b = s.times_serie_b()
-    confere(len(serie_b) == 17 and not set(serie_b) & serie_a, f"{len(serie_b)} times da Série B, nenhum do site")
+    # Desde 30/11/2026: os 10 times dos veteranos (Série B do save, depois dos 10 da liga de base).
+    confere(len(serie_b) == 10 and not set(serie_b) & serie_a and not set(serie_b) & set(s.times_base()),
+            f"{len(serie_b)} times da Série B para os dispensados, nenhum do site nem da base")
     dispensa = next(m for m in movs if m["tipo"] == "dispensa")
     pos_c = s.jogadores[pc].pos
     def na_pos(t):
@@ -339,6 +343,61 @@ def teste_transferencias_site(cfg):
     except ErroElenco as e:
         confere(not s2.transferencias and s2.times[a] in str(e),
                 f"recusa deixar time com menos de 12 e não deixa nada pendente ({e})")
+
+
+def teste_liga_base(cfg):
+    """Liga de base: sorteio com jovens do jogo fingindo ser os sem clube do site; grava e confere no save."""
+    print("liga de base (Série B do jogo)")
+    from editor import liga_base as lb
+    from editor.formato import POSICOES
+    s = Sessao(cfg)
+    s.carregar()
+    base, vet = s.times_base(), s.times_veteranos()
+    confere(len(base) == 10 and len(vet) == 10 and not set(base) & set(vet), "10 times da base e 10 dos veteranos")
+    site_pos = {v: k for k, v in lb.SITE_POS.items()}
+    cota = {"GK": 14, "CB": 26, "LB": 8, "RB": 8, "DMF": 9, "CMF": 20, "AMF": 12, "LMF": 3, "RMF": 3, "LWF": 8,
+            "RWF": 8, "CF": 20, "SS": 4}
+    intocaveis = s.times_intocaveis()
+    rnd = random.Random(7)
+    jovens = [p for p, j in s.jogadores.items() if j.idade <= 23 and j.pos < len(POSICOES)
+              and p in s.times_do and not any(t in intocaveis for t in s.times_do[p])]
+    rnd.shuffle(jovens)
+    lista = []
+    for p in jovens:
+        pos = POSICOES[s.jogadores[p].pos]
+        if cota.get(pos, 0) > 0:
+            cota[pos] -= 1
+            lista.append({"playerId": 900000 + len(lista), "name": s.jogadores[p].nome, "positionId": site_pos[pos],
+                          "age": s.jogadores[p].idade, "overall": arredondar(s.overall(p)), "teamName": None,
+                          "pesId": p})
+    velho = next(p for p, _ in s.elencos[base[0]] if s.jogadores[p].idade > 30)   # veterano do site na base
+    lista.append({"playerId": 999999, "name": "veterano", "positionId": 2, "age": 33, "overall": 80,
+                  "teamName": None, "pesId": velho})
+    plano, movs, avisos = s.sortear_liga_base(lista, [], semente=3)
+    tamanhos = [len(t["titulares"]) + len(t["reservas"]) for t in plano["times"]]
+    confere(sum(tamanhos) == len(lista) - 1 and not plano["fora"] and all(14 <= n <= 15 for n in tamanhos),
+            f"143 jovens nos 10 times ({min(tamanhos)}–{max(tamanhos)} por time), o veterano de fora")
+    medias = [sum(j["overall"] for j in t["titulares"]) / 11 for t in plano["times"]]
+    confere(max(medias) - min(medias) <= 1.0, f"titulares equilibrados ({min(medias):.1f}–{max(medias):.1f})")
+    confere(any(m["pid"] == velho and m["destino"] in vet for m in movs), "veterano do site sai da base para os veteranos")
+    s.aplicar_liga_base(plano, movs)
+    s.gravar()
+    s2 = Sessao(cfg)
+    s2.carregar()
+    from editor.elencos import abrir_elencos
+    el = abrir_elencos(s2.data, s2.offs_elencos)
+    certos = 0
+    for t in plano["times"]:
+        e = el[t["tid"]]
+        esperado = [j["pid"] for j in t["titulares"] + t["reservas"]]
+        papeis = [POSICOES[x] for x in s2.data[e.off_tatica + 4:e.off_tatica + 15]]
+        certos += (e.ids == esperado and e.escalacao == list(range(len(esperado)))
+                   and papeis == lb.FORMACOES[t["formacao"]])
+    confere(certos == 10, "no save: cada time da base com os sorteados, titulares na ordem e a formação certa")
+    confere(max(len(s2.elencos[t]) for t in vet) <= 40, "veteranos dentro do limite")
+    confere(s2.ligas_do_save() == s.ligas_do_save(), "lista de times das ligas intacta")
+    confere(os.path.exists(cfg.liga_base) and len(json.load(open(cfg.liga_base, encoding="utf-8"))["times"]) == 10,
+            "sorteio guardado em liga_base.json")
 
 
 if __name__ == "__main__":
