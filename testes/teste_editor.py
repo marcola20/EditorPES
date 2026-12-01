@@ -436,6 +436,16 @@ def teste_escalacoes(cfg):
     confere({n for n, _ in aprendidas} == {"F1", "F2"} and not mud and len(iguais) == 2,
             f"aprende as formações do jogo e não muda quem já está igual ({len(mud)} mudança(s), {avisos})")
 
+    # só vale a ATIVA: outra escalação salva (não ativa), diferente, é ignorada
+    inativa = escalacao("Flamengo", "F2", cru, b_fla[:2] + t_fla[2:], t_fla[:2])
+    inativa["isActive"] = False
+    mud, _, _, _ = s.conferir_escalacoes(dict(dados, lineups=dados["lineups"] + [inativa]))
+    confere(not mud, "escalação salva mas não ativa é ignorada")
+    duas = dict(inativa, isActive=True)
+    mud, avisos, _, _ = s.conferir_escalacoes(dict(dados, lineups=dados["lineups"] + [duas]))
+    confere(not mud and any("2 escalações marcadas como ativas" in a for a in avisos),
+            "duas ativas no mesmo time: não mexe e avisa")
+
     # Flamengo passa a jogar na formação do Cruzeiro, com 2 reservas entrando e o banco invertido
     novos_tit = b_fla[:2] + t_fla[2:]
     novo_banco = list(reversed(t_fla[:2] + b_fla[2:]))

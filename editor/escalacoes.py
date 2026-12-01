@@ -71,8 +71,24 @@ class Biblioteca:
 
 
 def ativas(escalacoes):
-    """A escalação ativa de cada time (lista de /api/admin/lineups)."""
-    return [x for x in escalacoes if x.get("isActive")]
+    """SÓ a escalação ATIVA de cada time (/api/admin/lineups traz todas as salvas). Time com mais de uma ativa
+    (não deveria acontecer) não entra; quem chama avisa (ver avisos_ativas)."""
+    por_time = {}
+    for x in escalacoes:
+        if x.get("isActive"):
+            por_time.setdefault(x["teamName"], []).append(x)
+    return [v[0] for v in por_time.values() if len(v) == 1]
+
+
+def avisos_ativas(escalacoes):
+    ativos, todos = {}, set()
+    for x in escalacoes:
+        todos.add(x["teamName"])
+        if x.get("isActive"):
+            ativos[x["teamName"]] = ativos.get(x["teamName"], 0) + 1
+    return ([f"{t}: nenhuma escalação ATIVA no site — fica a do jogo." for t in sorted(todos - set(ativos))] +
+            [f"{t}: {n} escalações marcadas como ativas no site — não mexi (deixe só uma ativa)."
+             for t, n in sorted(ativos.items()) if n > 1])
 
 
 def _pid(slot, pes_de):
@@ -171,7 +187,7 @@ def planejar(data, offs, escalacoes, tid_do_time, pes_de, biblioteca, nome_do_pi
     Devolve (mudancas, avisos, iguais); mudanca = {tid, time, formacao, conjuntos, escalacao, troca_formacao,
     entram, saem}."""
     elencos = abrir_elencos(data, offs)
-    mudancas, avisos, iguais = [], [], []
+    mudancas, avisos, iguais = [], avisos_ativas(escalacoes), []
     for x in ativas(escalacoes):
         time, nome = x["teamName"], x["formation"]
         tid = tid_do_time(time)
