@@ -28,9 +28,12 @@ e ajuste. Sem ele, o editor procura o save sozinho em `Documentos\KONAMI` e usa 
 6. **Um save com os mesmos elencos do PC principal** — transferências, evoluções e camisas são gravadas só no save de
    quem cuida disso. Copie o `EDIT00000000` atualizado; senão as escalações avisam "não está no elenco do jogo".
 
-Num PC extra, use só **Escalações do site** (ou o `aplicar_escalacoes.py`, que o Auto_PES21 chama antes de abrir o
-jogo): ele só LÊ do site. Transferências, atributos, evoluções e camisas ficam no PC principal, para dois PCs não
-mandarem coisas diferentes ao site.
+**Modo restrito (padrão em outro PC):** sem `modo = completo` na seção `[editor]` do `caminhos.ini`, o editor mostra
+só **Escalações do site**, **Conferir transferências**, **Recarregar** e **Gravar alterações**, sem o painel de editar
+jogador, e não manda nada ao site (nem ao abrir, nem ao gravar): só lê do site e grava no save deste PC. O
+`aplicar_escalacoes.py`, que o Auto_PES21 chama antes de abrir o jogo, também só lê do site. Atributos, evoluções,
+camisas, ligações e liga de base ficam no PC principal (`modo = completo`), para dois PCs não mandarem coisas
+diferentes ao site.
 
 ## Escalações do site
 

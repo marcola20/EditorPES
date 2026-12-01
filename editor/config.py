@@ -30,6 +30,15 @@ def ler_caminhos(arquivo=ARQUIVO_CAMINHOS):
             for k, v in ini["caminhos"].items() if v.strip()}
 
 
+def ler_modo(arquivo=ARQUIVO_CAMINHOS):
+    """[editor] modo do caminhos.ini. "completo" = tudo (o PC de quem cuida do save e do site); qualquer outra
+    coisa, ou nada, = restrito: só Escalações do site, Conferir transferências, Recarregar e Gravar, e o editor
+    não manda nada ao site."""
+    ini = configparser.ConfigParser(interpolation=None)
+    ini.read(arquivo, encoding="utf-8")
+    return ini.get("editor", "modo", fallback="restrito").strip().lower()
+
+
 def achar_save():
     """O EDIT00000000 em Documentos\\KONAMI (a pasta do meio é o número da conta). Mais de um: o mais recente."""
     achados = glob.glob(os.path.expandvars(SAVES))
@@ -46,6 +55,7 @@ class Config:
     # decrypter21.exe / encrypter21.exe, do PES2021 Player Data Editor
     lib: str = os.path.join(_C.get("pasta_player_data_editor", PADRAO_PLAYER_DATA_EDITOR), "Data", "Lib")
     backups: str = _C.get("backups") or os.path.join(PASTA, "backups")
+    completo: bool = ler_modo() == "completo"   # False = modo restrito (outro PC)
     formula: str = os.path.join(REFERENCIA, "formula_pes21.json")
     selecoes: str = os.path.join(REFERENCIA, "selecoes.json")
     save_original: str = os.path.join(REFERENCIA, "save_original_data.dat")      # data.dat já descriptografado

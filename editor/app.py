@@ -352,22 +352,29 @@ class App(tk.Tk):
     def _montar(self):
         topo = ttk.Frame(self, padding=(14, 10))
         topo.pack(fill="x")
+        # Modo restrito (outro PC, ver config.ler_modo): só escalações, transferências, recarregar e gravar.
+        self.completo = self.sessao.cfg.completo
         ttk.Label(topo, text="Editor PES 2021", style="Titulo.TLabel").pack(side="left")
+        if not self.completo:
+            ttk.Label(topo, text="modo restrito", style="Sub.TLabel").pack(side="left", padx=(8, 0))
         self.lbl_resumo = ttk.Label(topo, text="carregando…", style="Sub.TLabel")
         self.lbl_resumo.pack(side="left", padx=14)
         self.btn_gravar = ttk.Button(topo, text="Gravar alterações", command=self.gravar, state="disabled")
         self.btn_gravar.pack(side="right")
         ttk.Button(topo, text="Recarregar", command=self.recarregar).pack(side="right", padx=8)
-        ttk.Button(topo, text="Ligações com o site…", command=self.abrir_ligacoes).pack(side="right")
+        if self.completo:
+            ttk.Button(topo, text="Ligações com o site…", command=self.abrir_ligacoes).pack(side="right")
         ttk.Button(topo, text="Conferir transferências…", command=self.conferir_transferencias).pack(
             side="right", padx=(0, 8))
-        ttk.Button(topo, text="Liga de base…", command=self.liga_base).pack(side="right", padx=(0, 8))
+        if self.completo:
+            ttk.Button(topo, text="Liga de base…", command=self.liga_base).pack(side="right", padx=(0, 8))
         ttk.Button(topo, text="Escalações do site…", command=self.escalacoes_do_site).pack(side="right", padx=(0, 8))
-        ttk.Button(topo, text="Enviar atributos ao site…", command=self.enviar_atributos_ao_site).pack(
-            side="right", padx=(0, 8))
-        ttk.Button(topo, text="Enviar camisas ao site…", command=self.enviar_camisas_ao_site).pack(
-            side="right", padx=(0, 8))
-        ttk.Button(topo, text="Ajustar todos pelo site…", command=self.ajustar_todos).pack(side="right", padx=8)
+        if self.completo:
+            ttk.Button(topo, text="Enviar atributos ao site…", command=self.enviar_atributos_ao_site).pack(
+                side="right", padx=(0, 8))
+            ttk.Button(topo, text="Enviar camisas ao site…", command=self.enviar_camisas_ao_site).pack(
+                side="right", padx=(0, 8))
+            ttk.Button(topo, text="Ajustar todos pelo site…", command=self.ajustar_todos).pack(side="right", padx=8)
         self.lbl_jogo = tk.Label(topo, text="", padx=10, pady=3, font=("Segoe UI Semibold", 9))
         self.lbl_jogo.pack(side="right", padx=8)
         ttk.Separator(self).pack(fill="x")
@@ -377,9 +384,13 @@ class App(tk.Tk):
         esq = ttk.Frame(corpo, padding=(14, 10, 8, 10))
         self.dir = ttk.Frame(corpo)
         corpo.add(esq, weight=4)
-        corpo.add(self.dir, weight=6)
+        if self.completo:   # restrito: sem o painel de editar jogador (atributos, ajuste, adicionar ao site)
+            corpo.add(self.dir, weight=6)
         self._montar_lista(esq)
         self._montar_detalhe(self.dir)
+        if not self.completo:
+            self.btn_time_site.grid_remove()
+            self.btn_conferir.grid_remove()
         self.after(300, lambda: corpo.sashpos(0, max(600, int(self.winfo_width() * 0.44))))
 
     def _montar_lista(self, esq):
@@ -658,6 +669,8 @@ class App(tk.Tk):
                     res["ok"] = s.baixar_site()
                 except Exception as e:  # noqa: BLE001 - sem internet/site fora: fica com a cópia anterior
                     res["erro"] = e
+            if not self.completo:   # restrito: não manda nada ao site e não traz evoluções/idades/camisas
+                return
             try:
                 s.sincronizar_site()
             except Exception as e:  # noqa: BLE001 - fica anotado em dados/evolucoes_site.json para a próxima
@@ -691,6 +704,9 @@ class App(tk.Tk):
                 self.lbl_resumo.config(text=self.lbl_resumo.cget("text") + " (não consegui atualizar o site)")
             if "erro_evo" in res:
                 self.lbl_resumo.config(text=self.lbl_resumo.cget("text") + " (não consegui ver as evoluções do site)")
+            if not self.completo:
+                self._refazer_lista()
+                return
             aplicadas, avisos = self.sessao.aplicar_evolucoes(res.get("evolucoes", []))
             if aplicadas:
                 self.modo = ("evolucoes", None)
@@ -1468,6 +1484,8 @@ class App(tk.Tk):
         def trabalho():
             info, conflitos = s.gravar_reaplicando()
             sinc, erro_sinc = None, None
+            if not self.completo:   # restrito: grava só no save deste PC, nada vai ao site
+                return info, conflitos, None, None, None
             try:
                 sinc = s.sincronizar_site()
             except Exception as e:  # noqa: BLE001 - fica anotado e vai na próxima vez que abrir
