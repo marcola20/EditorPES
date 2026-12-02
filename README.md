@@ -13,8 +13,9 @@ Precisa de Python 3.10 ou mais novo (só biblioteca padrão, nada para instalar)
 - pelo terminal, na pasta do projeto: `python EditorPES.pyw` (mostra erros no console).
 
 Os caminhos deste PC (pasta do PES, pasta do PES2021 Player Data Editor, save e backups) ficam em
-**`caminhos.ini`**, que não vai para o git. Copie [`caminhos.exemplo.ini`](caminhos.exemplo.ini) para `caminhos.ini`
-e ajuste. Sem ele, o editor procura o save sozinho em `Documentos\KONAMI` e usa os caminhos padrão.
+**`caminhos.ini`**, que não vai para o git. Na primeira vez o editor cria ele a partir de
+[`caminhos.exemplo.ini`](caminhos.exemplo.ini), acha o save sozinho em `Documentos\KONAMI` (o Documentos de verdade,
+mesmo no OneDrive ou em outro disco) e pergunta numa janela o que não achar, gravando no `caminhos.ini`.
 
 ## Usar em outro PC
 
