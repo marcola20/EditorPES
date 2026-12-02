@@ -35,8 +35,8 @@ def ler_caminhos(arquivo=ARQUIVO_CAMINHOS):
 
 def ler_modo(arquivo=ARQUIVO_CAMINHOS):
     """[editor] modo do caminhos.ini. "completo" = tudo (o PC de quem cuida do save e do site); qualquer outra
-    coisa, ou nada, = restrito: só Escalações do site, Conferir transferências, Recarregar e Gravar, e o editor
-    não manda nada ao site."""
+    coisa, ou nada, = restrito: só Escalações do site, Conferir transferências, Recarregar e Gravar, e do site o
+    editor só marca as escalações aplicadas no jogo como vistas."""
     ini = configparser.ConfigParser(interpolation=None)
     ini.read(arquivo, encoding="utf-8")
     return ini.get("editor", "modo", fallback="restrito").strip().lower()

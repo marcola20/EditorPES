@@ -791,7 +791,7 @@ class App(tk.Tk):
                     res["ok"] = s.baixar_site()
                 except Exception as e:  # noqa: BLE001 - sem internet/site fora: fica com a cópia anterior
                     res["erro"] = e
-            if not self.completo:   # restrito: não manda nada ao site e não traz evoluções/idades/camisas
+            if not self.completo:   # restrito: não sincroniza nada com o site nem traz evoluções/idades/camisas
                 return
             try:
                 s.sincronizar_site()
@@ -1616,14 +1616,13 @@ class App(tk.Tk):
         def trabalho():
             info, conflitos = s.gravar_reaplicando()
             sinc, erro_sinc = None, None
-            if not self.completo:   # restrito: grava só no save deste PC, nada vai ao site
-                return info, conflitos, None, None, None
-            try:
-                sinc = s.sincronizar_site()
-            except Exception as e:  # noqa: BLE001 - fica anotado e vai na próxima vez que abrir
-                erro_sinc = e
+            if self.completo:   # restrito: do site, só marca as escalações como vistas (abaixo)
+                try:
+                    sinc = s.sincronizar_site()
+                except Exception as e:  # noqa: BLE001 - fica anotado e vai na próxima vez que abrir
+                    erro_sinc = e
             base = None
-            if info and info.get("liga_base"):   # liga de base gravada: o site recebe times e elencos
+            if self.completo and info and info.get("liga_base"):   # liga de base: o site recebe times e elencos
                 try:
                     base = s.enviar_liga_base_ao_site()
                 except Exception as e:  # noqa: BLE001 - dá para mandar de novo pelo botão

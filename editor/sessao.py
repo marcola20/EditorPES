@@ -507,8 +507,9 @@ class Sessao:
 
     def marcar_escalacoes_vistas(self, itens):
         """Avisa o site que essas escalações estão no jogo ("Marcar como visto" em /admin/escalacoes). Rede: rodar
-        fora da tela. Só no editor completo (o restrito não manda nada ao site). -> resposta do site ou None."""
-        if not itens or not getattr(self.cfg, "completo", True):
+        fora da tela. Vale também no modo restrito: é a única coisa que outro PC manda ao site (quem aplicou a
+        escalação no jogo foi ele). -> resposta do site ou None."""
+        if not itens:
             return None
         from .site_api import Site
         return Site.de_config(self.cfg).marcar_escalacoes_vistas(itens)

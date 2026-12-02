@@ -39,8 +39,9 @@ Pelo código (sem o zip):
 
 **Modo restrito (padrão em outro PC):** sem `modo = completo` na seção `[editor]` do `caminhos.ini`, o editor mostra
 só **Escalações do site**, **Conferir transferências**, **Recarregar** e **Gravar alterações**, sem o painel de editar
-jogador, e não manda nada ao site (nem ao abrir, nem ao gravar): só lê do site e grava no save deste PC. O
-`aplicar_escalacoes.py`, que o Auto_PES21 chama antes de abrir o jogo, também só lê do site. Atributos, evoluções,
+jogador. Do site ele só lê, e a única coisa que manda é marcar como **vistas** as escalações que estão no jogo (some
+o aviso em /admin/escalacoes); grava no save deste PC. O `aplicar_escalacoes.py`, que o Auto_PES21 chama antes de
+abrir o jogo, faz o mesmo. Atributos, evoluções,
 camisas, ligações e liga de base ficam no PC principal (`modo = completo`), para dois PCs não mandarem coisas
 diferentes ao site.
 
