@@ -5,8 +5,9 @@ import threading
 import traceback
 import tkinter as tk
 import tkinter.font as tkfont
-from tkinter import messagebox, ttk
+from tkinter import filedialog, messagebox, ttk
 
+from . import config as configuracao
 from .config import PASTA, Config
 from .formato import ATRIBUTOS, GRUPOS_TELA, MAX_ATRIB, MIN_ATRIB, POSICOES, POSICOES_PT
 from .gravacao import ErroGravacao, processos_abertos
@@ -311,7 +312,9 @@ class App(tk.Tk):
             self.state("zoomed")
         except tk.TclError:
             pass
-        self.sessao = Sessao(cfg or Config())
+        cfg = cfg or Config()
+        self._conferir_caminhos(cfg)
+        self.sessao = Sessao(cfg)
         self.carregado = False
         self.pid = None
         self.modo = None            # ("busca", texto) ou ("time", tid)
@@ -327,6 +330,53 @@ class App(tk.Tk):
         self.report_callback_exception = self._erro_inesperado
         self.after(100, self.recarregar)
         self.after(500, self._vigiar_jogo)
+
+    # ================================================================ caminhos deste PC
+
+    def _conferir_caminhos(self, cfg):
+        """Save, pasta do PES e PES2021 Player Data Editor: o que não existir neste PC, pergunta e grava no
+        caminhos.ini (vale das próximas vezes, e também para o aplicar_escalacoes.py do Auto_PES21)."""
+        if not os.path.isfile(cfg.save):
+            messagebox.showinfo(
+                "Onde está o save do PES?",
+                "Não achei o save do PES 2021 (o arquivo EDIT00000000).\n\nEle fica em Documentos\\KONAMI\\"
+                "eFootball PES 2021 SEASON UPDATE\\<um número>\\save. Escolha esse arquivo na próxima janela.",
+                parent=self)
+            caminho = filedialog.askopenfilename(
+                parent=self, title="Escolha o save do PES 2021 (EDIT00000000)",
+                initialdir=configuracao.pasta_documentos(),
+                filetypes=[("Save do PES 2021", "EDIT00000000"), ("Todos os arquivos", "*.*")])
+            if caminho:
+                cfg.save = os.path.normpath(caminho)
+                configuracao.salvar_caminho("save", cfg.save)
+        if not os.path.isfile(cfg.banco):
+            messagebox.showinfo(
+                "Onde está o PES?",
+                "Não achei a pasta do PES 2021 com o patch \"PES 2009 Remake\".\n\n"
+                "Escolha a pasta onde está o PES2021.exe na próxima janela.", parent=self)
+            pasta = filedialog.askdirectory(parent=self, title="Escolha a pasta do PES 2021 (a do PES2021.exe)")
+            if pasta:
+                banco = os.path.join(os.path.normpath(pasta), configuracao.BANCO_NO_PATCH)
+                if os.path.isfile(banco):
+                    cfg.banco = banco
+                    configuracao.salvar_caminho("pasta_pes", os.path.normpath(pasta))
+                else:
+                    messagebox.showwarning("Pasta do PES", f"Nessa pasta não está o patch:\n{banco}", parent=self)
+        if not os.path.isfile(os.path.join(cfg.lib, "decrypter21.exe")):
+            messagebox.showinfo(
+                "Onde está o PES2021 Player Data Editor?",
+                "Não achei o PES2021 Player Data Editor (o editor usa o decrypter21.exe e o encrypter21.exe dele "
+                "para abrir e gravar o save).\n\nEscolha a pasta dele (a que tem o \"PES2021 Player Data "
+                "Editor.exe\") na próxima janela.", parent=self)
+            pasta = filedialog.askdirectory(parent=self, title="Escolha a pasta do PES2021 Player Data Editor")
+            if pasta:
+                lib = os.path.join(os.path.normpath(pasta), "Data", "Lib")
+                if os.path.isfile(os.path.join(lib, "decrypter21.exe")):
+                    cfg.lib = lib
+                    configuracao.salvar_caminho("pasta_player_data_editor", os.path.normpath(pasta))
+                else:
+                    messagebox.showwarning("Player Data Editor", f"Nessa pasta não está o decrypter21.exe:\n{lib}",
+                                           parent=self)
 
     # ================================================================ aparência
 

@@ -44,10 +44,11 @@ EDITOR PES 2021  -  versao {versao}
 
 1. Descompacte esta pasta onde quiser (ex.: D:\\PES\\EditorPES). Evite "Arquivos de Programas": o editor grava
    dados e backups aqui dentro.
-2. Copie caminhos.exemplo.ini para caminhos.ini e ajuste as pastas (PES, PES2021 Player Data Editor).
-3. Crie dados\\site.json com o endereco e o token do site (quem cuida do site passa para voce):
+2. Ponha em dados\\site.json o endereco e o token do site (quem cuida do site passa o arquivo para voce):
    {{"url": "https://cbfv-app.onrender.com", "token": "..."}}
-4. Dois cliques em "Abrir Editor PES.bat".
+3. Dois cliques em "Abrir Editor PES.bat". Na primeira vez o editor cria o caminhos.ini sozinho, acha o save
+   (mesmo com o Documentos no OneDrive ou em outro disco) e, o que nao achar, pergunta numa janela: o save
+   (EDIT00000000), a pasta do PES 2021 e a do PES2021 Player Data Editor. Fica gravado no caminhos.ini.
 
 O PES2021 Player Data Editor (decrypter21.exe / encrypter21.exe) e de terceiros: baixe a parte.
 Com o Auto_PES21, ponha a pasta deste editor em [editor] pasta = ... no caminhos.ini dele.
@@ -134,10 +135,18 @@ def conferir(pasta_pacote: Path) -> None:
     print(f"Python do pacote ok: {resultado.stdout.strip()}")
 
 
+# Nunca no zip: são de cada PC, e "descompactar por cima" apagaria os de quem atualiza. (O conferir() abre o
+# editor, que cria o caminhos.ini na pasta do pacote.)
+NUNCA_NO_ZIP = {Path("caminhos.ini"), Path("dados") / "site.json"}
+
+
 def zipar(pasta: Path, destino: Path, raiz: str) -> None:
     destino.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for arquivo in sorted(pasta.rglob("*")):
+            relativo = arquivo.relative_to(pasta)
+            if relativo in NUNCA_NO_ZIP or (relativo.parts and relativo.parts[0] == "backups"):
+                continue
             if arquivo.is_file() and "__pycache__" not in arquivo.parts:
                 z.write(arquivo, str(Path(raiz) / arquivo.relative_to(pasta)))
     print(f"  {destino.relative_to(PASTA_PROJETO)}  ({destino.stat().st_size / 1024**2:.1f} MB)")

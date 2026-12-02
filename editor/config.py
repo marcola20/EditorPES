@@ -2,22 +2,25 @@
 """Caminhos usados pelo editor. Os testes criam um Config apontando para cópias temporárias.
 
 Os caminhos que mudam de um PC para outro (save, pasta do PES, Player Data Editor, backups) ficam em caminhos.ini,
-que NÃO vai para o git: cada PC tem o seu (modelo: caminhos.exemplo.ini). Sem ele valem os padrões abaixo, e o
-save é procurado sozinho em Documentos\\KONAMI.
+que NÃO vai para o git: cada PC tem o seu. Na primeira vez ele é criado a partir de caminhos.exemplo.ini; o save
+é procurado sozinho em Documentos\\KONAMI (o Documentos de verdade, mesmo no OneDrive ou em outro disco), e o que
+não for achado a janela do editor pergunta e grava aqui (app.conferir_caminhos).
 """
 import configparser
 import glob
 import os
+import shutil
 from dataclasses import dataclass, field
 
 PASTA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REFERENCIA = os.path.join(PASTA, "referencia")
 ARQUIVO_CAMINHOS = os.path.join(PASTA, "caminhos.ini")
+ARQUIVO_EXEMPLO = os.path.join(PASTA, "caminhos.exemplo.ini")
 
 PADRAO_PASTA_PES = r"C:\Program Files (x86)\eFootball PES 2021"
 PADRAO_PLAYER_DATA_EDITOR = r"C:\PES2021 Player Data Editor"
 BANCO_NO_PATCH = r"PES 2009 Remake\livecpk\PES 2008\Database\common\etc\pesdb\Player.bin"
-SAVES = r"%USERPROFILE%\Documents\KONAMI\eFootball PES 2021 SEASON UPDATE\*\save\EDIT00000000"
+SAVE_EM_DOCUMENTOS = r"KONAMI\eFootball PES 2021 SEASON UPDATE\*\save\EDIT00000000"
 
 
 def ler_caminhos(arquivo=ARQUIVO_CAMINHOS):
@@ -39,12 +42,85 @@ def ler_modo(arquivo=ARQUIVO_CAMINHOS):
     return ini.get("editor", "modo", fallback="restrito").strip().lower()
 
 
+def pasta_documentos():
+    """A pasta Documentos de verdade, pelo Windows: vale também quando ela está no OneDrive ou em outro disco."""
+    try:
+        import ctypes
+        import uuid
+        from ctypes import wintypes
+
+        class GUID(ctypes.Structure):
+            _fields_ = [("Data1", wintypes.DWORD), ("Data2", wintypes.WORD), ("Data3", wintypes.WORD),
+                        ("Data4", ctypes.c_ubyte * 8)]
+
+        u = uuid.UUID("FDD39AD0-238F-46AF-ADB4-6C85480369C7")   # FOLDERID_Documents
+        guid = GUID(u.fields[0], u.fields[1], u.fields[2], (ctypes.c_ubyte * 8)(*u.bytes[8:]))
+        caminho = ctypes.c_wchar_p()
+        if ctypes.windll.shell32.SHGetKnownFolderPath(ctypes.byref(guid), 0, None, ctypes.byref(caminho)) == 0:
+            pasta = caminho.value
+            ctypes.windll.ole32.CoTaskMemFree(caminho)
+            return pasta
+    except (AttributeError, OSError, ValueError):
+        pass
+    return os.path.expandvars(r"%USERPROFILE%\Documents")
+
+
+def pastas_documentos():
+    """Onde o Documentos pode estar: a do Windows primeiro, depois os lugares comuns (OneDrive em pt/en)."""
+    candidatas = [pasta_documentos(), os.path.expandvars(r"%USERPROFILE%\Documents")]
+    for base in (os.environ.get("OneDrive"), os.environ.get("OneDriveConsumer"),
+                 os.path.expandvars(r"%USERPROFILE%\OneDrive")):
+        if base:
+            candidatas += [os.path.join(base, "Documents"), os.path.join(base, "Documentos")]
+    vistas = []
+    for c in candidatas:
+        if c and os.path.normcase(c) not in map(os.path.normcase, vistas):
+            vistas.append(c)
+    return vistas
+
+
 def achar_save():
-    """O EDIT00000000 em Documentos\\KONAMI (a pasta do meio é o número da conta). Mais de um: o mais recente."""
-    achados = glob.glob(os.path.expandvars(SAVES))
-    return max(achados, key=os.path.getmtime) if achados else os.path.expandvars(SAVES)
+    """O EDIT00000000 em Documentos\\KONAMI (a pasta do meio é o número da conta). Mais de um: o mais recente.
+    Não achou: devolve onde ele estaria no Documentos do Windows (o editor pergunta onde está)."""
+    achados = []
+    for docs in pastas_documentos():
+        achados += glob.glob(os.path.join(docs, SAVE_EM_DOCUMENTOS))
+    if achados:
+        return max(achados, key=os.path.getmtime)
+    return os.path.join(pasta_documentos(), SAVE_EM_DOCUMENTOS.replace("*", "<conta>"))
 
 
+def garantir_caminhos_ini():
+    """Primeira vez neste PC: cria o caminhos.ini a partir do modelo (é só ajustar o que faltar)."""
+    if not os.path.exists(ARQUIVO_CAMINHOS) and os.path.exists(ARQUIVO_EXEMPLO):
+        shutil.copyfile(ARQUIVO_EXEMPLO, ARQUIVO_CAMINHOS)
+
+
+def salvar_caminho(chave, valor, arquivo=ARQUIVO_CAMINHOS):
+    """Grava `chave = valor` na seção [caminhos] do caminhos.ini, mantendo os comentários do arquivo."""
+    linhas = open(arquivo, encoding="utf-8").read().splitlines() if os.path.exists(arquivo) else []
+    secao, feito, inicio = None, False, None
+    for i, linha in enumerate(linhas):
+        t = linha.strip()
+        if t.startswith("[") and t.endswith("]"):
+            secao = t[1:-1].strip().lower()
+            if secao == "caminhos":
+                inicio = i
+            continue
+        if secao == "caminhos" and not t.startswith("#") and t.split("=", 1)[0].strip().lower() == chave:
+            linhas[i] = f"{chave} = {valor}"
+            feito = True
+            break
+    if not feito:
+        if inicio is None:
+            linhas = ["[caminhos]", f"{chave} = {valor}", ""] + linhas
+        else:
+            linhas.insert(inicio + 1, f"{chave} = {valor}")
+    with open(arquivo, "w", encoding="utf-8") as f:
+        f.write("\n".join(linhas) + "\n")
+
+
+garantir_caminhos_ini()
 _C = ler_caminhos()
 
 
