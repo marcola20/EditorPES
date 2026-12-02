@@ -5,7 +5,8 @@ Monta o pacote para baixar pela release do GitHub: o código do editor E um Pyth
 + o tkinter, que ele não traz), para quem baixa não precisar instalar nada.
 
 Gera, em dist/:
-  EditorPES-v<versao>.zip   -> o pacote completo
+  EditorPES-v<versao>.zip   -> o pacote completo (primeiro download)
+  codigo.zip                -> só o código; é o que o botão "Atualizar" do editor baixa
 
 Normalmente quem roda é o GitHub (.github/workflows/release.yml), quando você publica uma tag:
   git tag v1.0.0  e  git push origin v1.0.0
@@ -53,8 +54,9 @@ EDITOR PES 2021  -  versao {versao}
 O PES2021 Player Data Editor (decrypter21.exe / encrypter21.exe) e de terceiros: baixe a parte.
 Com o Auto_PES21, ponha a pasta deste editor em [editor] pasta = ... no caminhos.ini dele.
 
-Versao nova: baixe o zip novo na pagina de releases e descompacte POR CIMA desta pasta. caminhos.ini,
-dados\\site.json e os backups continuam como estao.
+Versao nova: o editor avisa no topo da janela; clique em "Atualizar" e ele se atualiza sozinho e abre de novo.
+(Ou baixe o zip novo na pagina de releases e descompacte POR CIMA desta pasta.) caminhos.ini, dados\\site.json e
+os backups continuam como estao. Os caminhos podem ser trocados no botao "Configurar...".
 
 Se o Windows disser "O Windows protegeu o computador": "Mais informacoes" e "Executar assim mesmo".
 """
@@ -173,13 +175,26 @@ def main() -> int:
         destino.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(PASTA_PROJETO / nome, destino)
     (pacote / "VERSAO").write_text(versao + "\n", encoding="utf-8")
+    (pacote / "VERSAO_PYTHON").write_text(args.python + "\n", encoding="utf-8")
+    # A lista dos arquivos de código: o "Atualizar" do editor troca só estes (editor/atualizar.py).
+    (pacote / "MANIFESTO.txt").write_text("\n".join(arquivos) + "\n", encoding="utf-8")
     (pacote / "LEIA-ME.txt").write_text(LEIA_ME.format(versao=versao), encoding="utf-8")
     print(f"Versão {versao}: {len(arquivos)} arquivos")
+
+    # codigo.zip: só o código, para o "Atualizar" de dentro do editor.
+    codigo = PASTA_BUILD / "codigo"
+    limpar(codigo)
+    for nome in arquivos + ["VERSAO", "VERSAO_PYTHON", "MANIFESTO.txt"]:
+        destino = codigo / nome
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(pacote / nome, destino)
+
     montar_python(pacote / "python", args.python)
     conferir(pacote)
 
     limpar(PASTA_DIST)
     zipar(pacote, PASTA_DIST / f"{NOME}-v{versao}.zip", raiz=NOME)
+    zipar(codigo, PASTA_DIST / "codigo.zip", raiz="")
     return 0
 
 

@@ -16,6 +16,8 @@ from .sessao import Sessao, normalizar
 from .tela_ligacoes import TelaLigacoes
 from .tela_transferencias import TelaTransferencias
 from .tela_liga_base import TelaLigaBase
+from .tela_configuracao import TelaConfiguracao
+from . import atualizar
 
 VERDE, VERMELHO, AZUL, CINZA, AMARELO = "#1a7f37", "#c62828", "#1f6feb", "#6b7280", "#fff4cc"
 LIMITE_LISTA = 300
@@ -305,7 +307,7 @@ class AdicionarSite(tk.Toplevel):
 class App(tk.Tk):
     def __init__(self, cfg=None):
         super().__init__()
-        self.title("Editor PES 2021")
+        self.title(f"Editor PES 2021 — versão {atualizar.versao_local()}")
         self.geometry("1360x860")
         self.minsize(1100, 700)
         try:
@@ -330,6 +332,7 @@ class App(tk.Tk):
         self.report_callback_exception = self._erro_inesperado
         self.after(100, self.recarregar)
         self.after(500, self._vigiar_jogo)
+        self.after(1500, self._procurar_atualizacao)
 
     # ================================================================ caminhos deste PC
 
@@ -412,6 +415,9 @@ class App(tk.Tk):
         self.btn_gravar = ttk.Button(topo, text="Gravar alterações", command=self.gravar, state="disabled")
         self.btn_gravar.pack(side="right")
         ttk.Button(topo, text="Recarregar", command=self.recarregar).pack(side="right", padx=8)
+        ttk.Button(topo, text="Configurar…", command=lambda: TelaConfiguracao(self)).pack(side="right", padx=(0, 8))
+        # aparece quando há versão nova publicada (ver _procurar_atualizacao)
+        self.btn_atualizar = ttk.Button(topo, text="Atualizar", command=self._atualizar)
         if self.completo:
             ttk.Button(topo, text="Ligações com o site…", command=self.abrir_ligacoes).pack(side="right")
         ttk.Button(topo, text="Conferir transferências…", command=self.conferir_transferencias).pack(
@@ -668,6 +674,54 @@ class App(tk.Tk):
                 depois(res["ok"])
 
         esperar()
+
+    # ================================================================ atualização (release do GitHub)
+
+    def _procurar_atualizacao(self):
+        res = {}
+        th = threading.Thread(target=lambda: res.update(info=atualizar.procurar()), daemon=True)
+        th.start()
+
+        def esperar():
+            if th.is_alive():
+                self.after(500, esperar)
+                return
+            info = res.get("info") or {}
+            if info.get("nova"):
+                self._info_atualizacao = info
+                self.btn_atualizar.config(text=f"⬆ Atualizar para a versão {info['nova']}")
+                self.btn_atualizar.pack(side="right", padx=(0, 8))
+
+        esperar()
+
+    def _atualizar(self):
+        info = getattr(self, "_info_atualizacao", None) or {}
+        if not info.get("pode_aplicar"):
+            messagebox.showinfo("Atualizar", info.get("motivo") or "Não há versão nova.", parent=self)
+            return
+        texto = f"Versão {info['local']} → {info['nova']}."
+        if info.get("notas"):
+            texto += "\n\nO que mudou:\n" + info["notas"][:1500]
+        if self.sessao.total_pendentes():
+            texto += "\n\nAtenção: há alterações NÃO gravadas, e elas se perdem ao atualizar."
+        if not messagebox.askyesno("Atualizar o editor", texto + "\n\nAtualizar agora? O editor fecha e abre de "
+                                   "novo sozinho.", parent=self):
+            return
+
+        def depois(versao):
+            messagebox.showinfo("Atualizado", f"Versão {versao} instalada. O editor vai abrir de novo.", parent=self)
+            self._reabrir()
+
+        self._em_segundo_plano("Baixando e instalando a versão nova…", lambda: atualizar.aplicar(info), depois)
+
+    def _reabrir(self):
+        import subprocess
+        import sys
+        exe = sys.executable
+        if os.path.basename(exe).lower() == "python.exe" and os.path.isfile(exe[:-10] + "pythonw.exe"):
+            exe = exe[:-10] + "pythonw.exe"
+        subprocess.Popen([exe, os.path.join(PASTA, "EditorPES.pyw")], cwd=PASTA)
+        self.destroy()
 
     def recarregar(self):
         if self.sessao.total_pendentes() and not messagebox.askyesno(
