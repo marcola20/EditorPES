@@ -411,14 +411,12 @@ class App(tk.Tk):
         ttk.Label(topo, text="Editor PES 2021", style="Titulo.TLabel").pack(side="left")
         if not self.completo:
             ttk.Label(topo, text="modo restrito", style="Sub.TLabel").pack(side="left", padx=(8, 0))
+        # empacotado DEPOIS dos botões: em tela estreita quem encolhe é o resumo, não os botões
         self.lbl_resumo = ttk.Label(topo, text="carregando…", style="Sub.TLabel")
-        self.lbl_resumo.pack(side="left", padx=14)
         self.btn_gravar = ttk.Button(topo, text="Gravar alterações", command=self.gravar, state="disabled")
         self.btn_gravar.pack(side="right")
         ttk.Button(topo, text="Recarregar", command=self.recarregar).pack(side="right", padx=8)
         ttk.Button(topo, text="Configurar…", command=lambda: TelaConfiguracao(self)).pack(side="right", padx=(0, 8))
-        # aparece quando há versão nova publicada (ver _procurar_atualizacao)
-        self.btn_atualizar = ttk.Button(topo, text="Atualizar", command=self._atualizar)
         if self.completo:
             ttk.Button(topo, text="Ligações com o site…", command=self.abrir_ligacoes).pack(side="right")
         ttk.Button(topo, text="Conferir transferências…", command=self.conferir_transferencias).pack(
@@ -434,6 +432,15 @@ class App(tk.Tk):
             ttk.Button(topo, text="Ajustar todos pelo site…", command=self.ajustar_todos).pack(side="right", padx=8)
         self.lbl_jogo = tk.Label(topo, text="", padx=10, pady=3, font=("Segoe UI Semibold", 9))
         self.lbl_jogo.pack(side="right", padx=8)
+        self.lbl_resumo.pack(side="left", padx=14)
+        # Faixa verde de largura inteira quando há versão nova (ver _procurar_atualizacao): fora da linha dos
+        # botões para aparecer em qualquer tela (num notebook de 1366 px o botão no topo ficava sem espaço).
+        self.faixa = tk.Frame(self, bg="#dcfce7", padx=14, pady=6)
+        self.lbl_faixa = tk.Label(self.faixa, bg="#dcfce7", fg="#14532d", font=("Segoe UI Semibold", 10))
+        self.lbl_faixa.pack(side="left")
+        self.btn_atualizar = ttk.Button(self.faixa, text="Atualizar agora", command=self._atualizar)
+        self.btn_atualizar.pack(side="left", padx=12)
+        self._topo = topo
         ttk.Separator(self).pack(fill="x")
 
         corpo = ttk.PanedWindow(self, orient="horizontal")
@@ -700,8 +707,8 @@ class App(tk.Tk):
             info = res.get("info") or {}
             if info.get("nova"):
                 self._info_atualizacao = info
-                self.btn_atualizar.config(text=f"⬆ Atualizar para a versão {info['nova']}")
-                self.btn_atualizar.pack(side="right", padx=(0, 8))
+                self.lbl_faixa.config(text=f"Versão nova do editor: {info['nova']} (você está na {info['local']}).")
+                self.faixa.pack(fill="x", after=self._topo)
 
         esperar()
 
