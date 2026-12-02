@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Janela "Configurar…": os caminhos deste PC (caminhos.ini), com "Procurar…" e um ✓/✗ de cada um."""
+"""Janela "Configurar…": os caminhos deste PC (caminhos.ini) e o token do site (dados/site.json), com "Procurar…"
+e um ✓/✗ de cada um."""
 import os
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from . import config as configuracao
+from .site_api import gravar_site_json, ler_site_json
 
 VERDE, VERMELHO = "#15803d", "#b91c1c"
 
@@ -71,8 +73,26 @@ class TelaConfiguracao(tk.Toplevel):
             ttk.Label(corpo, text=dica, foreground="#6b7280").grid(row=linha + 1, column=1, sticky="w", pady=(0, 8))
             var.trace_add("write", lambda *_, c=chave: self._marcar(c))
             self._marcar(chave)
+        # token do site (dados/site.json): quem cuida do site passa para você
+        linha = 1 + 2 * len(CAMPOS)
+        self.pasta_dados = os.path.dirname(cfg.ligacoes)
+        self.token_antes = (ler_site_json(self.pasta_dados).get("token") or "").strip()
+        ttk.Label(corpo, text="Token do site").grid(row=linha, column=0, sticky="w", padx=(0, 10))
+        self.var_token = tk.StringVar(value=self.token_antes)
+        self.ent_token = ttk.Entry(corpo, textvariable=self.var_token, width=90, show="•")
+        self.ent_token.grid(row=linha, column=1, sticky="ew")
+        self.var_ver = tk.BooleanVar(value=False)
+        ttk.Checkbutton(corpo, text="mostrar", variable=self.var_ver,
+                        command=lambda: self.ent_token.config(show="" if self.var_ver.get() else "•")).grid(
+            row=linha, column=2, padx=(6, 6), sticky="w")
+        self.marca_token = tk.Label(corpo, width=2, font=("Segoe UI Semibold", 12))
+        self.marca_token.grid(row=linha, column=3)
+        ttk.Label(corpo, text="quem cuida do site passa para você (cole aqui; fica em dados\\site.json)",
+                  foreground="#6b7280").grid(row=linha + 1, column=1, sticky="w", pady=(0, 8))
+        self.var_token.trace_add("write", lambda *_: self._marcar_token())
+        self._marcar_token()
         botoes = ttk.Frame(corpo)
-        botoes.grid(row=1 + 2 * len(CAMPOS), column=0, columnspan=4, sticky="e", pady=(8, 0))
+        botoes.grid(row=linha + 2, column=0, columnspan=4, sticky="e", pady=(8, 0))
         ttk.Button(botoes, text="Cancelar", command=self.destroy).pack(side="right")
         ttk.Button(botoes, text="Salvar e recarregar", command=self._salvar).pack(side="right", padx=8)
         self.grab_set()
@@ -81,6 +101,10 @@ class TelaConfiguracao(tk.Toplevel):
         marca, ok = self.marcas[chave]
         valido = ok(self.vars[chave].get().strip().strip('"'))
         marca.config(text="✓" if valido else "✗", fg=VERDE if valido else VERMELHO)
+
+    def _marcar_token(self):
+        tem = bool(self.var_token.get().strip())
+        self.marca_token.config(text="✓" if tem else "✗", fg=VERDE if tem else VERMELHO)
 
     def _procurar(self, chave, arquivo):
         atual = self.vars[chave].get().strip().strip('"')
@@ -105,6 +129,9 @@ class TelaConfiguracao(tk.Toplevel):
             return
         for chave, valor in valores.items():
             configuracao.salvar_caminho(chave, valor)
+        token = self.var_token.get().strip().strip('"')
+        if token and token != self.token_antes:
+            gravar_site_json(self.pasta_dados, token)
         cfg = self.app.sessao.cfg
         cfg.save = valores["save"]
         cfg.banco = os.path.join(valores["pasta_pes"], configuracao.BANCO_NO_PATCH)

@@ -11,6 +11,26 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 URL_PADRAO = "https://cbfv-app.onrender.com"
+SEM_TOKEN = "Sem token do site: coloque o token em Configurar… (fica gravado em dados/site.json)."
+
+
+def ler_site_json(pasta_dados):
+    """{"url", "token"} de dados/site.json (vazio se não existe)."""
+    try:
+        with open(os.path.join(pasta_dados, "site.json"), encoding="utf-8") as f:
+            return json.load(f) or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def gravar_site_json(pasta_dados, token, url=None):
+    """Grava dados/site.json com o token (e o endereço, se veio). O arquivo não vai para o git."""
+    atual = ler_site_json(pasta_dados)
+    atual["url"] = url or atual.get("url") or URL_PADRAO
+    atual["token"] = token
+    os.makedirs(pasta_dados, exist_ok=True)
+    with open(os.path.join(pasta_dados, "site.json"), "w", encoding="utf-8") as f:
+        json.dump(atual, f, ensure_ascii=False, indent=1)
 
 
 class ErroSite(Exception):
@@ -67,26 +87,26 @@ class Site:
     def ligacoes(self):
         """[{playerId, name, positionId, age, overall, teamName, pesId}] — None se o site ainda não tem o endpoint."""
         if not self.token:
-            raise ErroSite("Sem token do site (dados/site.json).")
+            raise ErroSite(SEM_TOKEN)
         return self._get("/api/admin/pes/ligacoes")
 
     def aposentados(self):
         """[{playerId, nome, pesId, temporada}] dos aposentados no site. None se o site ainda não tem o endpoint."""
         if not self.token:
-            raise ErroSite("Sem token do site (dados/site.json).")
+            raise ErroSite(SEM_TOKEN)
         return self._get("/api/admin/pes/aposentados")
 
     def idade_da_liga(self):
         """{temporadaDasIdades, anosASomar}: quantos anos somar à idade do jogo (2008) para chegar à do site.
         None se o site ainda não tem o endpoint."""
         if not self.token:
-            raise ErroSite("Sem token do site (dados/site.json).")
+            raise ErroSite(SEM_TOKEN)
         return self._get("/api/admin/pes/idade-da-liga")
 
     def criar_jogador(self, nome, idade, overall, posicao_site):
         """POST /api/admin/players -> id do jogador novo no site."""
         if not self.token:
-            raise ErroSite("Sem token do site (dados/site.json).")
+            raise ErroSite(SEM_TOKEN)
         r = self._pedir("POST", "/api/admin/players",
                         {"name": nome, "age": idade, "overall": overall, "positionId": posicao_site})
         if not r or "id" not in r:
@@ -97,7 +117,7 @@ class Site:
         """itens = [{"playerId": .., "pesId": .. ou None}] → {ligados, desligados, iguais, atualizados}.
         atualizar_atributos: quem já está ligado também recebe os atributos da base do PES do site."""
         if not self.token:
-            raise ErroSite("Sem token do site (dados/site.json).")
+            raise ErroSite(SEM_TOKEN)
         extra = "?atualizarAtributos=true" if atualizar_atributos else ""
         return self._pedir("PUT", "/api/admin/pes/ligacoes" + extra, itens)
 
@@ -106,7 +126,7 @@ class Site:
         [{id, playerId, pesId, nome, motivo, criadaEmUtc, overallAntes, overallDepois, mudancas[25]}].
         None se o site ainda não tem o endpoint."""
         if not self.token:
-            raise ErroSite("Sem token do site (dados/site.json).")
+            raise ErroSite(SEM_TOKEN)
         return self._get("/api/admin/pes/evolucoes")
 
     def sincronizar(self, aplicadas, atributos):
@@ -114,7 +134,7 @@ class Site:
         [{playerId, atributos[25], posicaoPes, peFracoUso, peFracoPrecisao}] como ficaram no jogo.
         -> {aplicadas, atualizados, overalls: [{playerId, nome, antes, depois, formula}]}"""
         if not self.token:
-            raise ErroSite("Sem token do site (dados/site.json).")
+            raise ErroSite(SEM_TOKEN)
         return self._pedir("POST", "/api/admin/pes/sincronizar", {"aplicadas": aplicadas, "atributos": atributos})
 
     def enviar_liga_base(self, times, temporada=None):
@@ -122,7 +142,7 @@ class Site:
         O site cria os times da base, a liga de base da temporada e o elenco de cada time.
         -> {ligaId, liga, temporada, timesCriados, times, jogadores, avisos}"""
         if not self.token:
-            raise ErroSite("Sem token do site (dados/site.json).")
+            raise ErroSite(SEM_TOKEN)
         return self._pedir("PUT", "/api/admin/pes/liga-base", {"times": times, "temporada": temporada})
 
     def marcar_escalacoes_vistas(self, itens):
@@ -130,7 +150,7 @@ class Site:
         "Mudanças desde a última vez que você viu" dessas versões. -> {marcadas, mudaramDepois, naoAchadas};
         None se o site ainda não tem o endpoint."""
         if not self.token:
-            raise ErroSite("Sem token do site (dados/site.json).")
+            raise ErroSite(SEM_TOKEN)
         return self._pedir("POST", "/api/admin/pes/escalacoes/vistas", itens)
 
     def escalacoes(self):
@@ -138,14 +158,14 @@ class Site:
         posicao, posicaoPes, podemJogar, x, y, playerId, jogador, pesId}], reservas: [{playerId, nome, pesId}]}].
         None se o site ainda não tem o endpoint."""
         if not self.token:
-            raise ErroSite("Sem token do site (dados/site.json).")
+            raise ErroSite(SEM_TOKEN)
         return self._get("/api/admin/pes/escalacoes")
 
     def enviar_camisas(self, itens):
         """itens = [{"playerId", "numero"}] com as camisas do jogo. O site só preenche quem ainda não tem número
         (nunca troca o que o técnico escolheu). -> {gravados, jaTinham, iguais, conflitos}"""
         if not self.token:
-            raise ErroSite("Sem token do site (dados/site.json).")
+            raise ErroSite(SEM_TOKEN)
         return self._pedir("PUT", "/api/admin/pes/camisas", itens)
 
     def jogadores(self):

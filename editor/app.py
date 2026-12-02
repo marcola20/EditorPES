@@ -333,6 +333,7 @@ class App(tk.Tk):
         self.after(100, self.recarregar)
         self.after(500, self._vigiar_jogo)
         self.after(1500, self._procurar_atualizacao)
+        self.after(1200, self._pedir_token_se_faltar)
 
     # ================================================================ caminhos deste PC
 
@@ -676,6 +677,16 @@ class App(tk.Tk):
         esperar()
 
     # ================================================================ atualização (release do GitHub)
+
+    def _pedir_token_se_faltar(self):
+        """Sem dados/site.json (o token): avisa e abre o Configurar…, onde é só colar."""
+        from .site_api import ler_site_json
+        if (ler_site_json(os.path.dirname(self.sessao.cfg.ligacoes)).get("token") or "").strip():
+            return
+        messagebox.showinfo("Token do site", "Falta o token do site (quem cuida do site passa para você).\n\n"
+                            "Cole no campo \"Token do site\" da janela que vai abrir e clique em "
+                            "\"Salvar e recarregar\".", parent=self)
+        TelaConfiguracao(self)
 
     def _procurar_atualizacao(self):
         res = {}
