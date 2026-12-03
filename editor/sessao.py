@@ -844,9 +844,15 @@ class Sessao:
         plano = self.plano_base_gravado()
         if not plano:
             raise ErroElenco("Nenhuma liga de base gravada ainda (dados/liga_base.json).")
-        da_rodada, trocas = lb.rodizio(plano, self.historico_rodizio(), rodada)
+        dados = self._ler_json(self.cfg.rodizio_base)
+        escolhidas = dados.get("escolhidas", {}).get(str(rodada))   # trocas escolhidas à mão para a rodada
+        da_rodada, trocas = lb.rodizio(plano, dados.get("rodadas", {}), rodada, escolhidas=escolhidas)
+        modelos = self.modelos_formacao()
+        da_rodada = lb.ajustar_formacoes(da_rodada, self.data, self.offs_elencos, modelos)
         no_save = abrir_elencos(self.data, self.offs_elencos)
         igual = all(t["tid"] in no_save and no_save[t["tid"]].ids == ordem
+                    and esc.conjuntos(self.data, no_save[t["tid"]]) == lb.formacao_esperada(self.data, no_save,
+                                                                                           modelos, t)
                     for t in da_rodada["times"] for ordem in [lb.ordem_no_jogo({"times": [t]})[t["tid"]]])
         return da_rodada, trocas, igual
 

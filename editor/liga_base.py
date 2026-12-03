@@ -18,6 +18,7 @@ Onde fica no save (descoberto em 30/11/2026):
 import random
 import struct
 
+from . import escalacoes as esc
 from .elencos import MAXIMO, ErroElenco, abrir_elencos
 from .formato import POSICOES
 
@@ -326,8 +327,9 @@ def ordem_no_jogo(plano):
 
 def aplicar_escalacoes(data, offs, plano, modelos, camisas=None):
     """Depois das transferências: cada time da base com os titulares na ordem da formação, reservas depois,
-    camisas novas (ou as de `camisas`, pid -> número) e a formação copiada do time modelo. Os
-    capitães/batedores voltam ao automático."""
+    camisas novas (ou as de `camisas`, pid -> número) e a formação copiada do time modelo (ou a do próprio time
+    na rodada, `conjuntos`, quando alguém foi escolhido para outro papel). Os capitães/batedores voltam ao
+    automático."""
     elencos = abrir_elencos(data, offs)
     for t in plano["times"]:
         e = elencos[t["tid"]]
@@ -342,6 +344,48 @@ def aplicar_escalacoes(data, offs, plano, modelos, camisas=None):
         modelo = elencos[modelos[t["formacao"]]]
         a, b = TATICA_COPIA
         data[e.off_tatica + a:e.off_tatica + b] = data[modelo.off_tatica + a:modelo.off_tatica + b]
+        if t.get("conjuntos"):
+            data[e.off_tatica + esc.INICIO:e.off_tatica + esc.FIM] = bytes.fromhex(t["conjuntos"])
+
+
+def formacao_esperada(data, elencos, modelos, t):
+    """Os 3 conjuntos da formação em uso que o time da base deve ter no save."""
+    if t.get("conjuntos"):
+        return bytes.fromhex(t["conjuntos"])
+    return esc.conjuntos(data, elencos[modelos[t["formacao"]]])
+
+
+def ajustar_formacao(t, conj_modelo, por_papel):
+    """Titular escolhido para outro papel (ex.: MAT no lugar de um MC): a formação do modelo muda só no que
+    precisa (escalacoes.montar: papel que mudou de quantidade vai aos pontos que o jogo usa para ele, os outros
+    ficam onde estavam) e os titulares vão na ordem dos lugares novos. -> time (com `conjuntos` em hex)."""
+    papeis = [POSICOES.index(j["papel"]) for j in t["titulares"]]
+    atual = conj_modelo[:esc.TAM_CONJUNTO]
+    if list(atual[:11]) == papeis:
+        return t
+    lugares = []
+    for k in range(11):   # o lugar de cada titular, no campo do site, a partir do ponto do modelo
+        prof, lado = esc.ponto(atual, k)
+        lugares.append({"x": (lado - 4) / 0.96, "y": 95 - (prof - 3) * 41 / 40})
+    conj = esc.montar(papeis, lugares, por_papel, atual)
+    mapa = esc.distribuir(conj, papeis, lugares)
+    titulares = [None] * 11
+    for i, k in enumerate(mapa):
+        titulares[k] = t["titulares"][i]
+    return dict(t, titulares=titulares, conjuntos=(conj * len(esc.CONJUNTOS)).hex())
+
+
+def ajustar_formacoes(plano, data, offs, modelos):
+    """ajustar_formacao em todos os times do plano da rodada (formação do modelo lida do save)."""
+    elencos = abrir_elencos(data, offs)
+    por_papel = None
+    times = []
+    for t in plano["times"]:
+        conj = esc.conjuntos(data, elencos[modelos[t["formacao"]]])
+        if [POSICOES[x] for x in conj[:11]] != [j["papel"] for j in t["titulares"]] and por_papel is None:
+            por_papel = esc.pontos_por_papel(esc.formacoes_do_save(data, elencos))
+        times.append(ajustar_formacao(t, conj, por_papel))
+    return dict(plano, times=times)
 
 
 # ------------------------------------------------------------------ rodízio por rodada
@@ -368,11 +412,15 @@ def _nivel(pos, papel):
     return lista.index(pos) + 1 if pos in lista else None
 
 
-def rodizio(plano, historico, rodada, trocas=TROCAS_POR_RODADA, goleiro_a_cada=GOLEIRO_A_CADA):
+def rodizio(plano, historico, rodada, trocas=TROCAS_POR_RODADA, goleiro_a_cada=GOLEIRO_A_CADA, escolhidas=None):
     """Escalação da rodada: parte dos titulares do sorteio e, em cada time, põe para começar os `trocas`
     reservas de linha que MENOS começaram, cada um no lugar (da posição dele ou de um improviso aceitável) do
     titular que MAIS começou. O goleiro reserva começa nas rodadas múltiplas de `goleiro_a_cada`. Mesmo
     histórico + mesma rodada = mesma escalação (desempate sorteado com semente fixa).
+
+    `escolhidas` = {"tid": [{"entra": pid, "sai": pid, "papel": "AMF" (opcional)}]}: trocas escolhidas à mão
+    para ESTA rodada. Time com trocas escolhidas fica só com elas (sem o rodízio automático); sem `papel`, quem
+    entra joga no papel de quem sai.
 
     Devolve (plano da rodada, trocas [(time, entra, sai, papel)])."""
     inicios = inicios_antes(plano, historico, rodada)
@@ -384,13 +432,30 @@ def rodizio(plano, historico, rodada, trocas=TROCAS_POR_RODADA, goleiro_a_cada=G
         res = [dict(j) for j in t["reservas"]]
         mexidos = set()
 
-        def trocar(k, r):
+        def trocar(k, r, papel=None):
             sai = tit[k]
-            tit[k] = dict(r, papel=sai["papel"], improvisado=r["pos"] != sai["papel"])
+            papel = papel or sai["papel"]
+            tit[k] = dict(r, papel=papel, improvisado=r["pos"] != papel)
             res.remove(r)
             res.append({c: v for c, v in sai.items() if c not in ("papel", "improvisado")})
             mexidos.add(k)
-            feitas.append((t["nome"], r["nome"], sai["nome"], sai["papel"]))
+            feitas.append((t["nome"], r["nome"], sai["nome"], papel))
+
+        pedidas = (escolhidas or {}).get(str(t["tid"]))
+        if pedidas:
+            for p in pedidas:
+                k = next((k for k, j in enumerate(tit) if j["pid"] == p["sai"]), None)
+                r = next((r for r in res if r["pid"] == p["entra"]), None)
+                if k is None or r is None:
+                    raise ErroElenco(f"{t['nome']}: troca escolhida da rodada {rodada} não fecha "
+                                     f"(entra {p['entra']}, sai {p['sai']}: um não está no banco ou o outro "
+                                     f"não é titular)")
+                if p.get("papel") and p["papel"] not in POSICOES:
+                    raise ErroElenco(f"{t['nome']}: papel {p['papel']} não existe")
+                trocar(k, r, p.get("papel"))
+            res.sort(key=lambda j: (j["pos"] != "GK", -j["overall"]))
+            novo["times"].append(dict(t, titulares=tit, reservas=res))
+            continue
 
         goleiros = [r for r in res if r["pos"] == "GK"]
         if goleiro_a_cada and rodada % goleiro_a_cada == 0 and goleiros:
