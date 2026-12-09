@@ -41,12 +41,41 @@ def processos_abertos(cfg):
     return sorted(achados)
 
 
+FERRAMENTAS = ("decrypter21.exe", "encrypter21.exe")
+ERRO_VIRUS = 225  # ERROR_VIRUS_INFECTED: o antivírus barrou o programa ao rodar
+
+
+def texto_antivirus(caminho, sumiu, ao_abrir=False):
+    """Explica o que fazer quando o Windows Defender tira de cena o encrypter/decrypter do Player Data Editor."""
+    exe = os.path.basename(caminho)
+    como = "tirou de lá (quarentena)" if sumiu else "bloqueou ao rodar"
+    situacao = "Dá para editar, mas só vai gravar depois de liberar." if ao_abrir else "Nada foi gravado."
+    depois = "" if ao_abrir else " Depois grave de novo."
+    return (f"O antivírus {como} o {exe}, que o editor usa para abrir e gravar o save. {situacao}\n\n"
+            "Para liberar, na Segurança do Windows:\n"
+            f"1. Histórico de proteção → item \"Ameaça em quarentena\" do {exe} → Ações → Restaurar.\n"
+            "2. Para não ser pego de novo: Proteção contra vírus e ameaças → Gerenciar configurações → "
+            f"Exclusões → Adicionar exclusão → Arquivo → escolha o {exe}.{depois}\n\nArquivo: {caminho}")
+
+
+def ferramentas_faltando(cfg):
+    """Caminhos do decrypter/encrypter que sumiram da pasta Lib do Player Data Editor."""
+    return [p for p in (os.path.join(cfg.lib, n) for n in FERRAMENTAS) if not os.path.isfile(p)]
+
+
 def _rodar(cfg, exe, *args, cwd):
     caminho = os.path.join(cfg.lib, exe)
     if not os.path.exists(caminho):
+        if any(os.path.isfile(os.path.join(cfg.lib, n)) for n in FERRAMENTAS if n != exe):
+            raise ErroGravacao(texto_antivirus(caminho, sumiu=True))
         raise ErroGravacao(f"Não achei {caminho}")
-    r = subprocess.run([caminho, *args], cwd=cwd, capture_output=True, text=True, creationflags=SEM_JANELA,
-                       errors="replace")
+    try:
+        r = subprocess.run([caminho, *args], cwd=cwd, capture_output=True, text=True, creationflags=SEM_JANELA,
+                           errors="replace")
+    except OSError as e:
+        if getattr(e, "winerror", None) == ERRO_VIRUS:
+            raise ErroGravacao(texto_antivirus(caminho, sumiu=False)) from e
+        raise
     if r.returncode != 0:
         raise ErroGravacao(f"Erro rodando {exe}: {r.stdout}{r.stderr}")
 

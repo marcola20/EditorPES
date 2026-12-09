@@ -10,7 +10,7 @@ from tkinter import filedialog, messagebox, ttk
 from . import config as configuracao
 from .config import PASTA, Config
 from .formato import ATRIBUTOS, GRUPOS_TELA, MAX_ATRIB, MIN_ATRIB, POSICOES, POSICOES_PT
-from .gravacao import ErroGravacao, processos_abertos
+from .gravacao import ErroGravacao, ferramentas_faltando, processos_abertos, texto_antivirus
 from .overall import ESTILO_ATRIB, arredondar, historico
 from .sessao import Sessao, normalizar
 from .tela_ligacoes import TelaLigacoes
@@ -381,6 +381,10 @@ class App(tk.Tk):
                 else:
                     messagebox.showwarning("Player Data Editor", f"Nessa pasta não está o decrypter21.exe:\n{lib}",
                                            parent=self)
+        # pasta certa, mas o antivírus levou um dos dois (o encrypter21.exe costuma cair na quarentena)
+        faltam = ferramentas_faltando(cfg)
+        if len(faltam) == 1:
+            messagebox.showwarning("Antivírus", texto_antivirus(faltam[0], sumiu=True, ao_abrir=True), parent=self)
 
     # ================================================================ aparência
 
