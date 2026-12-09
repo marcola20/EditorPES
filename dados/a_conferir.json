@@ -1,8 +1,8 @@
 {
  "45061": {
   "nome": "Danilo",
-  "quando": "2026-09-29 02:41",
-  "motivo": "atributos alterados (29/09)"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "37901": {
   "nome": "Tomás Rincón",
@@ -81,8 +81,8 @@
  },
  "63592": {
   "nome": "Sidnei",
-  "quando": "2026-10-08 17:09",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "106628": {
   "nome": "Andrei Girotto",
@@ -101,8 +101,8 @@
  },
  "47244": {
   "nome": "Rafinha",
-  "quando": "2026-09-29 02:41",
-  "motivo": "atributos alterados (29/09)"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "9385": {
   "nome": "Sebastián Viera",
@@ -151,13 +151,13 @@
  },
  "46338": {
   "nome": "Reinaldo",
-  "quando": "2026-09-29 02:41",
-  "motivo": "atributos alterados (29/09)"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "41220": {
   "nome": "Gil",
-  "quando": "2026-09-29 02:41",
-  "motivo": "atributos alterados (29/09)"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "58629": {
   "nome": "Alan",
@@ -291,8 +291,8 @@
  },
  "45626": {
   "nome": "Edenílson",
-  "quando": "2026-09-29 02:41",
-  "motivo": "atributos alterados (29/09)"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "1601": {
   "nome": "Mario Yépes",
@@ -486,8 +486,8 @@
  },
  "40861": {
   "nome": "Éder Luís",
-  "quando": "2026-09-29 02:41",
-  "motivo": "atributos alterados (29/09)"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "60325": {
   "nome": "Damián Musto",
@@ -501,8 +501,8 @@
  },
  "43976": {
   "nome": "Rafael",
-  "quando": "2026-09-29 02:41",
-  "motivo": "atributos alterados (29/09)"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "43977": {
   "nome": "Pará",
@@ -511,8 +511,8 @@
  },
  "40920": {
   "nome": "Nei",
-  "quando": "2026-09-29 02:41",
-  "motivo": "atributos alterados (29/09)"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "37875": {
   "nome": "Jairo Campos",
@@ -531,13 +531,13 @@
  },
  "42316": {
   "nome": "Antoine Griezmann",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "296": {
   "nome": "Gabriel Batistuta",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "9": {
   "nome": "Koji Yamase",
@@ -546,52 +546,52 @@
  },
  "59817": {
   "nome": "A. Samaris",
-  "quando": "2026-11-20 03:52",
-  "motivo": "transferido"
+  "quando": "2026-12-07 00:17",
+  "motivo": "atributos alterados"
  },
  "45023": {
   "nome": "Paul Pogba",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "7507": {
   "nome": "Juanfran",
-  "quando": "2026-11-02 14:31",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "40871": {
   "nome": "Christian Eriksen",
-  "quando": "2026-10-08 16:31",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "38261": {
   "nome": "Andriy Yarmolenko",
-  "quando": "2026-10-08 16:32",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "40716": {
   "nome": "Erik Lamela",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "15320": {
   "nome": "Shinji Kagawa",
-  "quando": "2026-10-08 16:35",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "43040": {
   "nome": "M. Götze",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "45268": {
   "nome": "Raheem Sterling",
-  "quando": "2026-10-08 16:38",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "47179": {
   "nome": "Paulo Dybala",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "32836": {
@@ -606,28 +606,28 @@
  },
  "100299": {
   "nome": "Kieran Trippier",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "43415": {
   "nome": "Lukáš Hradecký",
-  "quando": "2026-10-08 16:54",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "36256": {
   "nome": "Artem Dzyuba",
-  "quando": "2026-10-08 16:55",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "36766": {
   "nome": "Juan Mata",
-  "quando": "2026-11-20 03:52",
-  "motivo": "transferido"
+  "quando": "2026-12-07 00:17",
+  "motivo": "atributos alterados"
  },
  "33701": {
   "nome": "Carlos Vela",
-  "quando": "2026-11-20 03:52",
-  "motivo": "transferido"
+  "quando": "2026-12-07 00:17",
+  "motivo": "atributos alterados"
  },
  "40714": {
   "nome": "Thomas Müller",
@@ -636,17 +636,17 @@
  },
  "39216": {
   "nome": "Victor Moses",
-  "quando": "2026-10-08 16:57",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "36625": {
   "nome": "Ivan Rakitić",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "35108": {
   "nome": "Javi Martínez",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-11-30 00:52",
   "motivo": "atributos alterados"
  },
  "38082": {
@@ -656,13 +656,13 @@
  },
  "140682": {
   "nome": "Eden Hazard",
-  "quando": "2026-11-20 03:52",
-  "motivo": "transferido"
+  "quando": "2026-12-07 00:17",
+  "motivo": "atributos alterados"
  },
  "63916": {
   "nome": "Thorgan Hazard",
-  "quando": "2026-10-08 17:00",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "45944": {
   "nome": "Marco Reus",
@@ -671,48 +671,48 @@
  },
  "37114": {
   "nome": "Mateo Musacchio",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "39729": {
   "nome": "Nevan Subotić",
-  "quando": "2026-10-08 17:00",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "101644": {
   "nome": "Henrik Dalsgaard",
-  "quando": "2026-10-08 17:00",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "40283": {
   "nome": "Seamus Coleman",
-  "quando": "2026-10-08 17:00",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "33700": {
   "nome": "Theo Walcott",
-  "quando": "2026-10-08 17:00",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "40925": {
   "nome": "Alex Teixeira",
-  "quando": "2026-10-08 17:00",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "58717": {
   "nome": "Lucca",
-  "quando": "2026-10-08 17:00",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "63898": {
   "nome": "Jucilei",
-  "quando": "2026-10-08 17:00",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "37094": {
   "nome": "Daniel Sturridge",
-  "quando": "2026-10-08 17:01",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "100334": {
   "nome": "Raffaele Bianco",
@@ -721,8 +721,8 @@
  },
  "67786": {
   "nome": "Michele Forani",
-  "quando": "2026-10-08 17:05",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "5778": {
   "nome": "Igor Akinfeev",
@@ -731,38 +731,38 @@
  },
  "38635": {
   "nome": "Jasper Cillessen",
-  "quando": "2026-10-08 17:05",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "35189": {
   "nome": "Adel Taarabt",
-  "quando": "2026-10-08 17:05",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "38054": {
   "nome": "Simon Kjær",
-  "quando": "2026-10-08 17:05",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "108838": {
   "nome": "Breno",
-  "quando": "2026-11-20 03:52",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "37388": {
   "nome": "Sergio Asenjo",
-  "quando": "2026-10-08 17:05",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "46825": {
   "nome": "Emre Can",
-  "quando": "2026-10-08 17:05",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "36990": {
   "nome": "Yacine Brahimi",
-  "quando": "2026-10-08 17:05",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "46235": {
   "nome": "Lorenzo Insigne",
@@ -771,13 +771,13 @@
  },
  "63371": {
   "nome": "Aitor Fernández",
-  "quando": "2026-10-08 17:05",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "38338": {
   "nome": "Daniel Wass",
-  "quando": "2026-10-08 17:05",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "136069": {
   "nome": "Ángel Dí María",
@@ -786,33 +786,33 @@
  },
  "40002": {
   "nome": "Robert Lewandowski",
-  "quando": "2026-11-20 03:52",
-  "motivo": "transferido"
+  "quando": "2026-11-30 00:52",
+  "motivo": "atributos alterados"
  },
  "32339": {
   "nome": "Nuri Şahin",
-  "quando": "2026-10-08 17:09",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "35876": {
   "nome": "César Azpilicueta",
-  "quando": "2026-11-20 03:52",
-  "motivo": "transferido"
+  "quando": "2026-11-30 00:52",
+  "motivo": "atributos alterados"
  },
  "38797": {
   "nome": "Daley Blind",
-  "quando": "2026-10-08 17:09",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "109076": {
   "nome": "Joselu",
-  "quando": "2026-10-08 17:09",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "47529": {
   "nome": "Brice Samba",
-  "quando": "2026-10-08 17:09",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "1599": {
   "nome": "Óscar Córdoba",
@@ -821,8 +821,8 @@
  },
  "30376": {
   "nome": "Cicinho",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-25 00:19",
+  "motivo": "transferido"
  },
  "9418": {
   "nome": "Yoann Gourcuff",
@@ -831,22 +831,22 @@
  },
  "40990": {
   "nome": "Anthony Lopes",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "6329": {
   "nome": "Tinga",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "4013": {
   "nome": "Patrice Evra",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "7318": {
   "nome": "Júlio Baptista",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 16:25",
   "motivo": "atributos alterados"
  },
  "32586": {
@@ -871,12 +871,12 @@
  },
  "7474": {
   "nome": "Nenê",
-  "quando": "2026-11-23 12:22",
-  "motivo": "transferido"
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
  },
  "5786": {
   "nome": "Andrey Arshavin",
-  "quando": "2026-10-19 12:04",
+  "quando": "2026-11-25 19:10",
   "motivo": "transferido"
  },
  "141595": {
@@ -886,12 +886,12 @@
  },
  "134567": {
   "nome": "Van Persie",
-  "quando": "2026-11-20 23:00",
-  "motivo": "transferido"
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
  },
  "1718": {
   "nome": "Álvaro Recoba",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "47834": {
@@ -901,7 +901,7 @@
  },
  "2315": {
   "nome": "Nicolás Burdisso",
-  "quando": "2026-11-20 03:52",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "40075": {
@@ -916,8 +916,8 @@
  },
  "32220": {
   "nome": "Leighton Baines",
-  "quando": "2026-10-19 12:04",
-  "motivo": "transferido"
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
  },
  "39777": {
   "nome": "Keylor Navas",
@@ -1231,8 +1231,8 @@
  },
  "6566": {
   "nome": "Ignazio Abate",
-  "quando": "2026-10-19 12:39",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "37336": {
   "nome": "Antonio Candreva",
@@ -1246,8 +1246,8 @@
  },
  "36666": {
   "nome": "Domenico Criscito",
-  "quando": "2026-10-19 12:39",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "37026": {
   "nome": "Steve Mandanda",
@@ -1256,7 +1256,7 @@
  },
  "33710": {
   "nome": "Steven Lennon",
-  "quando": "2026-10-19 12:39",
+  "quando": "2026-12-04 03:00",
   "motivo": "atributos alterados"
  },
  "32389": {
@@ -1266,7 +1266,7 @@
  },
  "33699": {
   "nome": "Giovani Dos Santos",
-  "quando": "2026-10-19 12:39",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "4636": {
@@ -1281,8 +1281,8 @@
  },
  "63444": {
   "nome": "Vítor",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "43297": {
   "nome": "Jefferson",
@@ -1291,8 +1291,8 @@
  },
  "3655": {
   "nome": "Léo Moura",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "36714": {
   "nome": "Arturo Vidal",
@@ -1301,7 +1301,7 @@
  },
  "35535": {
   "nome": "Jakub Błaszczykowski",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "32395": {
@@ -1316,7 +1316,7 @@
  },
  "36945": {
   "nome": "Fágner",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 00:52",
   "motivo": "atributos alterados"
  },
  "34030": {
@@ -1326,7 +1326,7 @@
  },
  "9193": {
   "nome": "Filipe Luís",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "141584": {
@@ -1341,7 +1341,7 @@
  },
  "36774": {
   "nome": "Fernando",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "33184": {
@@ -1351,17 +1351,12 @@
  },
  "8940": {
   "nome": "Hatem Ben Arfa",
-  "quando": "2026-11-18 18:08",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
- },
- "46152": {
-  "nome": "Pablo",
-  "quando": "2026-11-20 03:52",
-  "motivo": "transferido"
  },
  "8574": {
   "nome": "Hugo Lloris",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 00:52",
   "motivo": "atributos alterados"
  },
  "33944": {
@@ -1371,7 +1366,7 @@
  },
  "39699": {
   "nome": "Gary Medel",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "38240": {
@@ -1386,7 +1381,7 @@
  },
  "32313": {
   "nome": "Mousa Dembélé",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "36949": {
@@ -1401,7 +1396,7 @@
  },
  "31052": {
   "nome": "Fernandinho",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "39215": {
@@ -1411,7 +1406,7 @@
  },
  "15329": {
   "nome": "Thiago Neves",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "36769": {
@@ -1421,12 +1416,12 @@
  },
  "43982": {
   "nome": "Arouca",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "43989": {
   "nome": "Danilo",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "43776": {
@@ -1441,7 +1436,7 @@
  },
  "38297": {
   "nome": "Willian",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "36877": {
@@ -1451,8 +1446,8 @@
  },
  "35250": {
   "nome": "Éver Banega",
-  "quando": "2026-11-23 12:22",
-  "motivo": "transferido"
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
  },
  "42452": {
   "nome": "G. Mercado",
@@ -1461,7 +1456,7 @@
  },
  "34982": {
   "nome": "Claudio Marchisio",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "34900": {
@@ -1471,7 +1466,7 @@
  },
  "42675": {
   "nome": "Paulinho",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-11-30 00:52",
   "motivo": "atributos alterados"
  },
  "38568": {
@@ -1496,7 +1491,7 @@
  },
  "136057": {
   "nome": "Adriano",
-  "quando": "2026-11-18 18:08",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "139980": {
@@ -1506,7 +1501,7 @@
  },
  "46879": {
   "nome": "Memphis Depay",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "36986": {
@@ -1541,18 +1536,18 @@
  },
  "43985": {
   "nome": "Alex Sandro",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "47318": {
   "nome": "Victor Ferraz",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 00:52",
   "motivo": "atributos alterados"
  },
  "41232": {
   "nome": "Oscar",
-  "quando": "2026-11-23 18:53",
-  "motivo": "transferido"
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
  },
  "40850": {
   "nome": "Douglas Costa",
@@ -1561,7 +1556,7 @@
  },
  "36943": {
   "nome": "Cássio",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "38589": {
@@ -1581,7 +1576,7 @@
  },
  "140690": {
   "nome": "David Villa",
-  "quando": "2026-11-18 18:08",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "1310": {
@@ -1601,7 +1596,7 @@
  },
  "822": {
   "nome": "Steven Gerrard",
-  "quando": "2026-11-18 18:08",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "817": {
@@ -1651,32 +1646,32 @@
  },
  "7327": {
   "nome": "Jesús Navas",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "15038": {
   "nome": "Hulk",
-  "quando": "2026-11-18 18:08",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "811": {
   "nome": "Gareth Barry",
-  "quando": "2026-11-18 18:08",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "43668": {
   "nome": "Óscar Romero",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "48009": {
   "nome": "Á. Romero",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "40407": {
   "nome": "Maicon",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "45582": {
@@ -1721,7 +1716,7 @@
  },
  "4918": {
   "nome": "Wesley Sneijder",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "1001": {
@@ -1739,11 +1734,6 @@
   "quando": "2026-11-18 18:08",
   "motivo": "atributos alterados"
  },
- "34908": {
-  "nome": "Marcelo",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
- },
  "5872": {
   "nome": "Gabriel Milito",
   "quando": "2026-11-17 20:43",
@@ -1751,8 +1741,8 @@
  },
  "7084": {
   "nome": "Felipe Melo",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-24 16:15",
+  "motivo": "transferido"
  },
  "141591": {
   "nome": "Fred",
@@ -1801,42 +1791,42 @@
  },
  "46373": {
   "nome": "Everton Ribeiro",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "33926": {
   "nome": "Fredy Guarín",
-  "quando": "2026-11-20 17:21",
-  "motivo": "transferido"
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
  },
  "40352": {
   "nome": "Neymar",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "41000": {
   "nome": "R. Cabella",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "36703": {
   "nome": "David Ospina",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-11-30 00:52",
   "motivo": "atributos alterados"
  },
  "41126": {
   "nome": "Thiago",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "41546": {
   "nome": "Agustín Marchesín",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "38590": {
   "nome": "Rafael",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "138446": {
@@ -1851,8 +1841,8 @@
  },
  "136074": {
   "nome": "Xavi",
-  "quando": "2026-11-23 12:22",
-  "motivo": "transferido"
+  "quando": "2026-11-30 16:00",
+  "motivo": "atributos alterados"
  },
  "918": {
   "nome": "Edwin van der Sar",
@@ -1881,8 +1871,8 @@
  },
  "68680": {
   "nome": "Julián Viáfara",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "4410": {
   "nome": "David Pizarro",
@@ -1891,7 +1881,7 @@
  },
  "6474": {
   "nome": "Lincoln",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "8823": {
@@ -1916,8 +1906,8 @@
  },
  "4747": {
   "nome": "Lucho González",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "32493": {
   "nome": "Ezequiel Lavezzi",
@@ -1941,8 +1931,8 @@
  },
  "9060": {
   "nome": "Bruno Alves",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "820": {
   "nome": "Rio Ferdinand",
@@ -1971,7 +1961,7 @@
  },
  "7183": {
   "nome": "Ricardinho",
-  "quando": "2026-11-18 18:08",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "30429": {
@@ -1986,7 +1976,7 @@
  },
  "139983": {
   "nome": "Diego Ribas",
-  "quando": "2026-11-18 18:08",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "33745": {
@@ -2041,7 +2031,7 @@
  },
  "2717": {
   "nome": "Landon Donovan",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "4071": {
@@ -2051,23 +2041,23 @@
  },
  "41142": {
   "nome": "Victor",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "7103": {
   "nome": "Alex",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "2010": {
   "nome": "Lionel Scaloni",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "35446": {
   "nome": "Maxi Pereira",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "5134": {
   "nome": "Sebastián Eguren",
@@ -2086,7 +2076,7 @@
  },
  "9612": {
   "nome": "Jorge Valdivia",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "5050": {
@@ -2121,7 +2111,7 @@
  },
  "41192": {
   "nome": "Chicão",
-  "quando": "2026-11-20 17:21",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "3682": {
@@ -2146,7 +2136,7 @@
  },
  "30391": {
   "nome": "Diego Tardelli",
-  "quando": "2026-11-23 18:53",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "5537": {
@@ -2201,32 +2191,27 @@
  },
  "3548": {
   "nome": "Fábio Aurélio",
-  "quando": "2026-11-20 17:21",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "6407": {
   "nome": "Kléber",
-  "quando": "2026-11-23 18:53",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "2520": {
   "nome": "Andrés D'Alessandro",
-  "quando": "2026-11-20 03:52",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "5717": {
   "nome": "José Bosingwa",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
- },
- "41230": {
-  "nome": "Júnior César",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "34783": {
   "nome": "Lucas Biglia",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "30173": {
@@ -2236,17 +2221,12 @@
  },
  "35003": {
   "nome": "Bolívar",
-  "quando": "2026-11-20 17:21",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "136070": {
   "nome": "Fernando Torres",
   "quando": "2026-11-23 12:22",
-  "motivo": "transferido"
- },
- "139869": {
-  "nome": "Didier Drogba",
-  "quando": "2026-11-23 18:53",
   "motivo": "transferido"
  },
  "1633": {
@@ -2291,13 +2271,13 @@
  },
  "9129": {
   "nome": "Franck Ribéry",
-  "quando": "2026-11-23 18:53",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "8949": {
   "nome": "Juan Arango",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "5610": {
   "nome": "Mario Santana",
@@ -2316,8 +2296,8 @@
  },
  "30113": {
   "nome": "Rodrigo Palacio",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "557": {
   "nome": "Park Ji-sung",
@@ -2361,8 +2341,8 @@
  },
  "42264": {
   "nome": "Juan",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "30238": {
   "nome": "Adriano",
@@ -2381,7 +2361,7 @@
  },
  "36253": {
   "nome": "Alex",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "2138": {
@@ -2431,7 +2411,7 @@
  },
  "4769": {
   "nome": "Luisão",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "34509": {
@@ -2486,7 +2466,7 @@
  },
  "68658": {
   "nome": "Domingos",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "34108": {
@@ -2536,8 +2516,8 @@
  },
  "30386": {
   "nome": "Souza",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "2120": {
   "nome": "Mark van Bommel",
@@ -2561,7 +2541,7 @@
  },
  "1630": {
   "nome": "Romário",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "964": {
@@ -2571,23 +2551,23 @@
  },
  "1274": {
   "nome": "Rivaldo",
-  "quando": "2026-11-20 03:52",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "1638": {
   "nome": "Zé Roberto",
-  "quando": "2026-11-20 17:21",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "1747": {
   "nome": "Pablo Aimar",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "30392": {
   "nome": "Grafite",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "816": {
   "nome": "Paul Scholes",
@@ -2606,7 +2586,7 @@
  },
  "42283": {
   "nome": "Dejan Petković",
-  "quando": "2026-11-20 03:52",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "1737": {
@@ -2621,17 +2601,17 @@
  },
  "840": {
   "nome": "Luís Figo",
-  "quando": "2026-11-23 12:22",
-  "motivo": "transferido"
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
  },
  "872": {
   "nome": "Fernando Morientes",
-  "quando": "2026-11-23 18:53",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "30200": {
   "nome": "Clint Dempsey",
-  "quando": "2026-11-20 03:52",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "2714": {
@@ -2661,8 +2641,8 @@
  },
  "2089": {
   "nome": "Rafael van der Vaart",
-  "quando": "2026-11-20 23:00",
-  "motivo": "transferido"
+  "quando": "2026-11-30 16:25",
+  "motivo": "atributos alterados"
  },
  "4347": {
   "nome": "Luca Toni",
@@ -2676,18 +2656,18 @@
  },
  "34029": {
   "nome": "André Dias",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "1600": {
   "nome": "Iván Córdoba",
-  "quando": "2026-11-20 03:52",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "2206": {
   "nome": "Marcos Assunção",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-25 00:19",
+  "motivo": "transferido"
  },
  "8032": {
   "nome": "Tim Cahill",
@@ -2716,7 +2696,7 @@
  },
  "450": {
   "nome": "Emerson Sheik",
-  "quando": "2026-11-17 20:43",
+  "quando": "2026-11-25 00:32",
   "motivo": "atributos alterados"
  },
  "5578": {
@@ -2746,8 +2726,8 @@
  },
  "2669": {
   "nome": "Marek Jankulovski",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "8362": {
   "nome": "Mariano Pernía",
@@ -2796,12 +2776,12 @@
  },
  "30385": {
   "nome": "Danilo",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "7526": {
   "nome": "Jorge Wagner",
-  "quando": "2026-11-20 03:52",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "30390": {
@@ -2821,8 +2801,8 @@
  },
  "883": {
   "nome": "Zinedine Zidane",
-  "quando": "2026-11-20 03:52",
-  "motivo": "transferido"
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
  },
  "84": {
   "nome": "David Beckham",
@@ -2901,8 +2881,8 @@
  },
  "1625": {
   "nome": "Cafu",
-  "quando": "2026-11-17 20:43",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-24 16:15",
+  "motivo": "transferido"
  },
  "1743": {
   "nome": "Juan Pablo Sorín",
@@ -2946,7 +2926,7 @@
  },
  "143766": {
   "nome": "Thierry Henry",
-  "quando": "2026-11-18 18:08",
+  "quando": "2026-11-30 14:00",
   "motivo": "atributos alterados"
  },
  "140693": {
@@ -2991,7 +2971,7 @@
  },
  "36764": {
   "nome": "Aleksandar Kolarov",
-  "quando": "2026-11-18 18:08",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "1560": {
@@ -3051,7 +3031,7 @@
  },
  "2826": {
   "nome": "Juan Román Riquelme",
-  "quando": "2026-11-20 03:52",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "5577": {
@@ -3061,27 +3041,27 @@
  },
  "37035": {
   "nome": "Moussa Sissoko",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "38081": {
   "nome": "Kieran Gibbs",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "40122": {
   "nome": "Romelu Lukaku",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "106609": {
   "nome": "Bruno Henrique",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "46859": {
   "nome": "Tonny Vilhena",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "134860": {
@@ -3091,72 +3071,72 @@
  },
  "58666": {
   "nome": "Santos",
-  "quando": "2026-11-20 03:52",
-  "motivo": "transferido"
+  "quando": "2026-11-30 00:52",
+  "motivo": "atributos alterados"
  },
  "36765": {
   "nome": "Bojan",
-  "quando": "2026-11-20 03:52",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "45351": {
   "nome": "Fernando Marçal",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "63509": {
   "nome": "Talisca",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "40937": {
   "nome": "Wojciech Szczęsny",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "104677": {
   "nome": "Antonio Rüdiger",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "37422": {
   "nome": "Miralem Pjanić",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "61568": {
   "nome": "F. Balbuena",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-11-30 00:52",
   "motivo": "atributos alterados"
  },
  "4502": {
   "nome": "Deco",
-  "quando": "2026-11-23 12:22",
-  "motivo": "transferido"
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
  },
  "32585": {
   "nome": "Naldo",
-  "quando": "2026-11-20 17:21",
+  "quando": "2026-11-25 00:19",
   "motivo": "transferido"
  },
  "35445": {
   "nome": "Walter Gargano",
-  "quando": "2026-11-20 17:21",
+  "quando": "2026-11-24 16:15",
   "motivo": "transferido"
  },
  "37918": {
   "nome": "Brad Guzan",
-  "quando": "2026-11-20 17:21",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "42706": {
   "nome": "C. Izquierdoz",
-  "quando": "2026-11-20 17:21",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "40220": {
   "nome": "Javier Pastore",
-  "quando": "2026-11-20 17:21",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "137009": {
@@ -3166,33 +3146,33 @@
  },
  "36867": {
   "nome": "Fábio Coentrão",
-  "quando": "2026-11-20 17:21",
-  "motivo": "transferido"
+  "quando": "2026-12-07 00:17",
+  "motivo": "atributos alterados"
  },
  "74202": {
   "nome": "Georgiy Dzhioev",
-  "quando": "2026-11-20 17:29",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "33643": {
   "nome": "Medhi Benatia",
-  "quando": "2026-11-23 12:22",
-  "motivo": "transferido"
+  "quando": "2026-11-30 00:52",
+  "motivo": "atributos alterados"
  },
  "45435": {
   "nome": "Pedro Mendes",
-  "quando": "2026-11-20 17:29",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "61012": {
   "nome": "Guillermo Maripán",
-  "quando": "2026-11-20 17:29",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "38346": {
   "nome": "Dejan Lovren",
-  "quando": "2026-11-20 17:29",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "33079": {
   "nome": "Leonardo Bonucci",
@@ -3201,23 +3181,23 @@
  },
  "59486": {
   "nome": "Fabian Schär",
-  "quando": "2026-11-20 17:29",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "34905": {
   "nome": "Jan Vertonghen",
-  "quando": "2026-11-20 17:29",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "38796": {
   "nome": "Toby Alderweireld",
-  "quando": "2026-11-20 17:29",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "40257": {
   "nome": "Chris Smalling",
-  "quando": "2026-11-20 17:29",
-  "motivo": "atributos alterados"
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
  },
  "4865": {
   "nome": "Kolo Touré",
@@ -3231,13 +3211,13 @@
  },
  "4509": {
   "nome": "Paulo Ferreira",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-11-30 22:16",
   "motivo": "transferido"
  },
  "5305": {
   "nome": "Kengo Nakamura",
-  "quando": "2026-11-23 12:22",
-  "motivo": "transferido"
+  "quando": "2026-11-30 16:25",
+  "motivo": "atributos alterados"
  },
  "30122": {
   "nome": "Fernando Gago",
@@ -3246,7 +3226,7 @@
  },
  "47348": {
   "nome": "Pedro Geromel",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-12-07 00:17",
   "motivo": "atributos alterados"
  },
  "36727": {
@@ -3261,7 +3241,7 @@
  },
  "42898": {
   "nome": "Lucas Moura",
-  "quando": "2026-11-23 12:22",
+  "quando": "2026-11-30 00:52",
   "motivo": "atributos alterados"
  },
  "5616": {
@@ -3271,8 +3251,8 @@
  },
  "6773": {
   "nome": "Elano",
-  "quando": "2026-11-23 12:22",
-  "motivo": "transferido"
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
  },
  "37824": {
   "nome": "Marouane Fellaini",
@@ -3281,18 +3261,18 @@
  },
  "32441": {
   "nome": "Anderson",
-  "quando": "2026-11-23 16:46",
-  "motivo": "transferido"
+  "quando": "2026-11-30 16:08",
+  "motivo": "atributos alterados"
  },
  "40347": {
   "nome": "Sami Khedira",
-  "quando": "2026-11-23 16:46",
-  "motivo": "transferido"
+  "quando": "2026-12-07 00:17",
+  "motivo": "atributos alterados"
  },
  "63408": {
   "nome": "Felipe Santana",
-  "quando": "2026-11-23 16:46",
-  "motivo": "transferido"
+  "quando": "2026-12-07 00:17",
+  "motivo": "atributos alterados"
  },
  "4304": {
   "nome": "Seydou Keita",
@@ -3308,5 +3288,2150 @@
   "nome": "Edinson Cavani",
   "quando": "2026-11-23 22:39",
   "motivo": "transferido"
+ },
+ "142907": {
+  "nome": "Luis Suárez",
+  "quando": "2026-12-07 00:17",
+  "motivo": "atributos alterados"
+ },
+ "15430": {
+  "nome": "Márcio Araújo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "47287": {
+  "nome": "Harry Kane",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "37403": {
+  "nome": "Yann M'Vila",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "38845": {
+  "nome": "Christian Benteke",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "39161": {
+  "nome": "Jeroen Zoet",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "63582": {
+  "nome": "Luigi Sepe",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "40173": {
+  "nome": "Teemu Pukki",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "38491": {
+  "nome": "Luuk de Jong",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "45393": {
+  "nome": "Davy Klaassen",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "41581": {
+  "nome": "James Rodríguez",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "103408": {
+  "nome": "Lucas Vázquez",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "40786": {
+  "nome": "Chris Wood",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "40541": {
+  "nome": "Bram Nuytinck",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "47011": {
+  "nome": "Alessandro Florenzi",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "40919": {
+  "nome": "Roberto Pereyra",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "43094": {
+  "nome": "Álvaro Morata",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "44379": {
+  "nome": "Kevin De Bruyne",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "40295": {
+  "nome": "Jordan Henderson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "59490": {
+  "nome": "Roman Bürki",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "45880": {
+  "nome": "Cristian Tello",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46819": {
+  "nome": "Ricardo Pereira",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42424": {
+  "nome": "Granit Xhaka",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "43467": {
+  "nome": "Ricardo Rodriguez",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "63457": {
+  "nome": "Luis Alberto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "113403": {
+  "nome": "Loris Karius",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "47542": {
+  "nome": "João Mário",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "41066": {
+  "nome": "Ciro Immobile",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42538": {
+  "nome": "Rodrigo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46598": {
+  "nome": "Jack Butland",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "40097": {
+  "nome": "Konstantinos Manolas",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "38352": {
+  "nome": "Danny Welbeck",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "60627": {
+  "nome": "William Carvalho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "41596": {
+  "nome": "Nicolás Tagliafico",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42874": {
+  "nome": "Nacho Fernández",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "102757": {
+  "nome": "Kalidou Koulibaly",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "101097": {
+  "nome": "Hakan Çalhanoğlu",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "57123": {
+  "nome": "M. Salah",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "44840": {
+  "nome": "V. van Dijk",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "105029": {
+  "nome": "Roberto Firmino",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "100297": {
+  "nome": "B. Mee",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "37065": {
+  "nome": "Morgan Schneiderlin",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "37827": {
+  "nome": "Axel Witsel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "101081": {
+  "nome": "Petros",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "38779": {
+  "nome": "Dani Parejo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "60698": {
+  "nome": "E. Más",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "59749": {
+  "nome": "Yannick Bolasie",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "32388": {
+  "nome": "Micah Richards",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42173": {
+  "nome": "E. Valencia",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42647": {
+  "nome": "K. Glik",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "130523": {
+  "nome": "Jô",
+  "quando": "2026-11-25 00:49",
+  "motivo": "atributos alterados"
+ },
+ "57119": {
+  "nome": "Islam Slimani",
+  "quando": "2026-11-25 00:49",
+  "motivo": "atributos alterados"
+ },
+ "42630": {
+  "nome": "Alejandro Gómez",
+  "quando": "2026-11-25 00:49",
+  "motivo": "atributos alterados"
+ },
+ "46666": {
+  "nome": "Iago Aspas",
+  "quando": "2026-11-25 00:49",
+  "motivo": "atributos alterados"
+ },
+ "45761": {
+  "nome": "Germán Cano",
+  "quando": "2026-11-25 00:49",
+  "motivo": "atributos alterados"
+ },
+ "33287": {
+  "nome": "Cheick Tioté",
+  "quando": "2026-11-25 00:49",
+  "motivo": "atributos alterados"
+ },
+ "101355": {
+  "nome": "Tom Heaton",
+  "quando": "2026-11-25 00:49",
+  "motivo": "atributos alterados"
+ },
+ "38627": {
+  "nome": "Olivier Giroud",
+  "quando": "2026-11-25 00:49",
+  "motivo": "atributos alterados"
+ },
+ "35110": {
+  "nome": "Nacho Monreal",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "35272": {
+  "nome": "Luiz Adriano",
+  "quando": "2026-11-25 00:49",
+  "motivo": "atributos alterados"
+ },
+ "100992": {
+  "nome": "Marcus Berg",
+  "quando": "2026-11-25 00:49",
+  "motivo": "atributos alterados"
+ },
+ "32828": {
+  "nome": "Martin Škrtel",
+  "quando": "2026-11-25 00:52",
+  "motivo": "atributos alterados"
+ },
+ "34102": {
+  "nome": "Guillermo Ochoa",
+  "quando": "2026-11-25 00:52",
+  "motivo": "atributos alterados"
+ },
+ "34657": {
+  "nome": "Phil Jagielka",
+  "quando": "2026-11-25 00:52",
+  "motivo": "atributos alterados"
+ },
+ "63474": {
+  "nome": "Alisson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46815": {
+  "nome": "Ederson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42556": {
+  "nome": "Isco",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46003": {
+  "nome": "Marco Verratti",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "59458": {
+  "nome": "Jorginho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "45946": {
+  "nome": "Julian Draxler",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "57304": {
+  "nome": "S. Mané",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "43076": {
+  "nome": "Raphaël Varane",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "41082": {
+  "nome": "Koke",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "107400": {
+  "nome": "Julien Laporte",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46037": {
+  "nome": "Bernard",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "57433": {
+  "nome": "Fred",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "44104": {
+  "nome": "Jan Oblak",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "45685": {
+  "nome": "Juan Fernando Quintero",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "141582": {
+  "nome": "Son Heung-min",
+  "quando": "2026-11-30 00:52",
+  "motivo": "atributos alterados"
+ },
+ "1275": {
+  "nome": "Cristian Chivu",
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
+ },
+ "9138": {
+  "nome": "João Moutinho",
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
+ },
+ "32776": {
+  "nome": "Matías Fernández",
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
+ },
+ "34698": {
+  "nome": "Michel Bastos",
+  "quando": "2026-11-30 14:00",
+  "motivo": "atributos alterados"
+ },
+ "34908": {
+  "nome": "Marcelo",
+  "quando": "2026-11-30 16:00",
+  "motivo": "atributos alterados"
+ },
+ "42402": {
+  "nome": "Josué",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14409": {
+  "nome": "Bruno Rios",
+  "quando": "2026-11-30 16:25",
+  "motivo": "atributos alterados"
+ },
+ "47311": {
+  "nome": "Diego Giaretta",
+  "quando": "2026-11-30 16:25",
+  "motivo": "atributos alterados"
+ },
+ "14543": {
+  "nome": "Amílton",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42676": {
+  "nome": "Bruno César",
+  "quando": "2026-11-30 16:25",
+  "motivo": "atributos alterados"
+ },
+ "42664": {
+  "nome": "Simon Mignolet",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "38211": {
+  "nome": "Sofiane Feghouli",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42931": {
+  "nome": "A. Musa",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46628": {
+  "nome": "Tiago Volpi",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "38181": {
+  "nome": "Nicolas N'Koulou",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "105083": {
+  "nome": "Sebastian Rudy",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "44619": {
+  "nome": "Rodrigo Moledo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "38512": {
+  "nome": "Henrique",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "22373": {
+  "nome": "Ramsés Bustos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "40715": {
+  "nome": "Holger Badstuber",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "45962": {
+  "nome": "Willian José",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "40456": {
+  "nome": "Ander Herrera",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "106788": {
+  "nome": "Bas Dost",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "63761": {
+  "nome": "Max Kruse",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "33639": {
+  "nome": "Denílson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "13014": {
+  "nome": "Keirrison",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46834": {
+  "nome": "Gerard Deulofeu",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "36286": {
+  "nome": "Gregory van der Wiel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "38366": {
+  "nome": "Giacomo Bonaventura",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "106605": {
+  "nome": "Thiago Galhardo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "38941": {
+  "nome": "Miguel Lopes",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42542": {
+  "nome": "Adam Maher",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "40557": {
+  "nome": "Fabian Delph",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "40422": {
+  "nome": "Xherdan Shaqiri",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "36358": {
+  "nome": "Sokratis Papastathopoulos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "37383": {
+  "nome": "Vicente Iborra",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "38947": {
+  "nome": "Alan Dzagoev",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "58734": {
+  "nome": "Édson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68479": {
+  "nome": "Juninho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46032": {
+  "nome": "Renan Ribeiro",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68480": {
+  "nome": "Bruno Fuso",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "40196": {
+  "nome": "Leandro Almeida",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68481": {
+  "nome": "Welton Felipe",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46149": {
+  "nome": "Werley",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68482": {
+  "nome": "Marcos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "113810": {
+  "nome": "Thiago Cardoso",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "13009": {
+  "nome": "Samuel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68483": {
+  "nome": "Diego Tavares",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "22328": {
+  "nome": "Thiago Feltri",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68484": {
+  "nome": "Júnior",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68490": {
+  "nome": "Marques",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68485": {
+  "nome": "Sheslon",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46029": {
+  "nome": "Marcos Rocha",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "30388": {
+  "nome": "Renan Teixeira",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46030": {
+  "nome": "Serginho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68487": {
+  "nome": "Rafael Jataí",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68488": {
+  "nome": "Fabiano",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46365": {
+  "nome": "Renan Oliveira",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68489": {
+  "nome": "Pedro Paulo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "44208": {
+  "nome": "Tchô",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "47316": {
+  "nome": "Chiquinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "101762": {
+  "nome": "Giovanni Augusto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42345": {
+  "nome": "Kléber",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42724": {
+  "nome": "Galatto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68491": {
+  "nome": "Vinícius",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46421": {
+  "nome": "Vagner",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "58662": {
+  "nome": "Renan Rocha",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "43202": {
+  "nome": "Neto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "33968": {
+  "nome": "Antônio Carlos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "45960": {
+  "nome": "Rhodolfo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46366": {
+  "nome": "Chico",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "35262": {
+  "nome": "Rafael Santos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "30020": {
+  "nome": "Gustavo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "58668": {
+  "nome": "Manoel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68492": {
+  "nome": "Carlão",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68493": {
+  "nome": "Bruno Costa",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42428": {
+  "nome": "Ronaldo Alves",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68494": {
+  "nome": "Éverton Luiz",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46005": {
+  "nome": "Márcio Azevedo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "63579": {
+  "nome": "Geilson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68495": {
+  "nome": "Raul",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "4406": {
+  "nome": "Alberto Valentim",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "43743": {
+  "nome": "Edwin Valencia",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "44209": {
+  "nome": "Rafael Miranda",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "60783": {
+  "nome": "Renan Foguinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "47492": {
+  "nome": "Zé Antônio",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "61415": {
+  "nome": "Jairo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "58667": {
+  "nome": "Deivid",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "32793": {
+  "nome": "Julio dos Santos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "42839": {
+  "nome": "Wesley",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "63765": {
+  "nome": "Fransérgio",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68496": {
+  "nome": "Douglas Maia",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "58661": {
+  "nome": "Paulo Baier",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68497": {
+  "nome": "Netinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "38723": {
+  "nome": "Marcinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "60413": {
+  "nome": "Jhonatan",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68498": {
+  "nome": "Wellington",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "37418": {
+  "nome": "Rafael Moura",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "101250": {
+  "nome": "Wallyson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68499": {
+  "nome": "Patrick Leonardo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14151": {
+  "nome": "Fabiano",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "55646": {
+  "nome": "Paulo Cesar",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14152": {
+  "nome": "Rogério Sodré",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14153": {
+  "nome": "Alison",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14154": {
+  "nome": "Douglas Mendes",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14155": {
+  "nome": "Diego",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14156": {
+  "nome": "Cléber Carioca",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46298": {
+  "nome": "Ávine",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14157": {
+  "nome": "Adílson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14158": {
+  "nome": "Luciano Baiano",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14361": {
+  "nome": "Leandro Padovani",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14159": {
+  "nome": "Émerson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "60784": {
+  "nome": "Marcone",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14160": {
+  "nome": "Willames",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46310": {
+  "nome": "Filipe Augusto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14161": {
+  "nome": "Bruno Lopes",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14162": {
+  "nome": "Fausto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14163": {
+  "nome": "Elias",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14164": {
+  "nome": "Pantico",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "119208": {
+  "nome": "Bruno Meneghel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46178": {
+  "nome": "Ananias",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14165": {
+  "nome": "Charles",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14166": {
+  "nome": "Paulo Roberto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "11000": {
+  "nome": "Fábio Júnior",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14349": {
+  "nome": "Guto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14350": {
+  "nome": "Osmair",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14351": {
+  "nome": "Artur",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "6328": {
+  "nome": "Júnior Baiano",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14352": {
+  "nome": "Ailson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "63169": {
+  "nome": "Matheus Ferraz",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14359": {
+  "nome": "Fabio Braz",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14354": {
+  "nome": "Everton Bezerra",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14356": {
+  "nome": "Gleidson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14353": {
+  "nome": "Edinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14358": {
+  "nome": "Edu Silva",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "2571": {
+  "nome": "Athirson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14357": {
+  "nome": "Diego Macedo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14362": {
+  "nome": "Patrick",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14364": {
+  "nome": "Bidu",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14365": {
+  "nome": "Coquinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14367": {
+  "nome": "Jardel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14368": {
+  "nome": "Léo Oliveira",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14370": {
+  "nome": "Thiaguinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14366": {
+  "nome": "Diogo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14363": {
+  "nome": "Fábio Baiano",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14369": {
+  "nome": "Osmar",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "63514": {
+  "nome": "Adrianinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14374": {
+  "nome": "Alex Dias",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "61060": {
+  "nome": "Kayke Rodrigues",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14371": {
+  "nome": "Alex Alves",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14372": {
+  "nome": "Dimba",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14378": {
+  "nome": "Victor Santana",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14375": {
+  "nome": "Diogo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14376": {
+  "nome": "Leandro Netto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14377": {
+  "nome": "Rodrigo Félix",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14167": {
+  "nome": "Marcelo Bonan",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14168": {
+  "nome": "Adílson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14169": {
+  "nome": "Rones",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14170": {
+  "nome": "Zé Adriano",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14171": {
+  "nome": "Dezinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14172": {
+  "nome": "Leandro",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14174": {
+  "nome": "Esquerdinha",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14175": {
+  "nome": "Alex Bráz",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14177": {
+  "nome": "Izaquiel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14178": {
+  "nome": "Michel Gaúcho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14179": {
+  "nome": "Dedé",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "58688": {
+  "nome": "Michel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14180": {
+  "nome": "André",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14181": {
+  "nome": "Chicão",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14183": {
+  "nome": "Marcos Mendes",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14182": {
+  "nome": "Cleison",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14184": {
+  "nome": "Willian César",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14185": {
+  "nome": "Pedro Costa",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14187": {
+  "nome": "Luiz Carlos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "58669": {
+  "nome": "Éderson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "58966": {
+  "nome": "Ciel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14188": {
+  "nome": "Vavá",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14186": {
+  "nome": "Luciano",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14547": {
+  "nome": "Jeferson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14548": {
+  "nome": "Jonatas",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14549": {
+  "nome": "Fernando Wellington",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14552": {
+  "nome": "Dão",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14559": {
+  "nome": "Plínio",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14557": {
+  "nome": "Alex Lima",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14556": {
+  "nome": "Nem",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14550": {
+  "nome": "Bruno Barros",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14558": {
+  "nome": "Anderson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14555": {
+  "nome": "Ivo Almeida",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14551": {
+  "nome": "Alex Santos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14553": {
+  "nome": "Glaydson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14561": {
+  "nome": "Johnnattan",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "37240": {
+  "nome": "Jorge Luís",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14563": {
+  "nome": "Hélder",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14566": {
+  "nome": "Reginaldo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14560": {
+  "nome": "Éder",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46302": {
+  "nome": "Diones",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14562": {
+  "nome": "Geninho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14565": {
+  "nome": "Mário André",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14564": {
+  "nome": "Igor",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14567": {
+  "nome": "Rodriguinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14571": {
+  "nome": "Edmar",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14568": {
+  "nome": "Carlinhos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14569": {
+  "nome": "Júnior Amorim",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14570": {
+  "nome": "Tozin",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14572": {
+  "nome": "Hugo Henrique",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14415": {
+  "nome": "Pedro Paulo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14416": {
+  "nome": "Zé Carlos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14320": {
+  "nome": "Vinícius",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14418": {
+  "nome": "Cláudio Luiz",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14420": {
+  "nome": "Evandro Nunes",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14421": {
+  "nome": "Léo Dagostini",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14422": {
+  "nome": "Reiner",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14439": {
+  "nome": "Edvânio",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14423": {
+  "nome": "Sílvio",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14424": {
+  "nome": "Ari Alves",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14430": {
+  "nome": "Willian Amaral",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14427": {
+  "nome": "Everton Luiz",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14428": {
+  "nome": "Heverton",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14426": {
+  "nome": "Émerson Ávila",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14429": {
+  "nome": "Reginaldo Araújo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14417": {
+  "nome": "Carlos César",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14425": {
+  "nome": "Cláudio",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14436": {
+  "nome": "Peter",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14434": {
+  "nome": "Luis André",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14442": {
+  "nome": "Mateus Cancian",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14438": {
+  "nome": "Basilio",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14437": {
+  "nome": "Alessandro Paraná",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14432": {
+  "nome": "Alex Sandro",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14435": {
+  "nome": "Marcelo Rosa",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14441": {
+  "nome": "Marcelo Manivela",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14431": {
+  "nome": "Adriano Camilo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14443": {
+  "nome": "Sidnei",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14433": {
+  "nome": "Coutinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14440": {
+  "nome": "Luciano Bebê",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14444": {
+  "nome": "Alexandre Acerola",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14445": {
+  "nome": "Elias",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14446": {
+  "nome": "Beto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14447": {
+  "nome": "Luís Mário",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "1627": {
+  "nome": "Mário Jardel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14448": {
+  "nome": "Zulu",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14126": {
+  "nome": "Raul",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "111384": {
+  "nome": "Tiago Cardoso",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14127": {
+  "nome": "Rodolpho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14128": {
+  "nome": "Roberto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14129": {
+  "nome": "Douglas Dias",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14130": {
+  "nome": "Juninho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14131": {
+  "nome": "Romário",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14132": {
+  "nome": "Léo Carvalho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14133": {
+  "nome": "Vitor",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14134": {
+  "nome": "Preto Costa",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14135": {
+  "nome": "Guto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14136": {
+  "nome": "Gilberto Matuto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14137": {
+  "nome": "Erandir",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14139": {
+  "nome": "Eusébio",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14140": {
+  "nome": "Handerson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14141": {
+  "nome": "Júnior Cearense",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14142": {
+  "nome": "Rogério",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14143": {
+  "nome": "Dude",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14144": {
+  "nome": "Leandro",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14145": {
+  "nome": "Simão",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14146": {
+  "nome": "Paulo Isidoro",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14147": {
+  "nome": "Lúcio",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "40686": {
+  "nome": "Osvaldo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14148": {
+  "nome": "Tailson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14149": {
+  "nome": "Marcos Bambam",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14150": {
+  "nome": "Léo Jaime",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "141675": {
+  "nome": "Zé Love",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "75046": {
+  "nome": "Mike Smet",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "38840": {
+  "nome": "Reynaldo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "8434": {
+  "nome": "Davy Schollen",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "36218": {
+  "nome": "Stanislav Vlček",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "58704": {
+  "nome": "Ivo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14225": {
+  "nome": "Agenor",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14318": {
+  "nome": "Lauro",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14319": {
+  "nome": "Max",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46279": {
+  "nome": "Weverton",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14322": {
+  "nome": "Carlinhos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14324": {
+  "nome": "Luís Carlos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14325": {
+  "nome": "Marcão",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14327": {
+  "nome": "Thiago Pereira",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14333": {
+  "nome": "Weverson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14328": {
+  "nome": "Higo",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14331": {
+  "nome": "Thiago Carvalho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "58757": {
+  "nome": "Jubal",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14330": {
+  "nome": "Marcel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14332": {
+  "nome": "Valença",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14323": {
+  "nome": "Jefferson Feijão",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14329": {
+  "nome": "Kléber Romero",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14326": {
+  "nome": "Osmar",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14321": {
+  "nome": "Adriano Ferreira",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14335": {
+  "nome": "Amaral",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14336": {
+  "nome": "Guilherme",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14337": {
+  "nome": "Leandro Assis",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14340": {
+  "nome": "Alisson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14343": {
+  "nome": "Heleno",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "44192": {
+  "nome": "Soares",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14341": {
+  "nome": "Caíco",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14342": {
+  "nome": "Filipe Oliveira",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14339": {
+  "nome": "Alex Oliveira",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14338": {
+  "nome": "Reinaldo Appolinario",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14345": {
+  "nome": "Wando",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14346": {
+  "nome": "Cristiano",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "127864": {
+  "nome": "Bruno Batata",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14344": {
+  "nome": "Johnny",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14347": {
+  "nome": "Marco Aurelio",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "39698": {
+  "nome": "Pablo Escobar",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "115509": {
+  "nome": "Sandro Manoel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14205": {
+  "nome": "Paulo Matos",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14203": {
+  "nome": "Marcelo Nicácio",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68586": {
+  "nome": "Fred",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "68592": {
+  "nome": "Patrick",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14317": {
+  "nome": "Ivan",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14316": {
+  "nome": "Warley",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "75914": {
+  "nome": "Luís Gueguel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "41308": {
+  "nome": "Val Baiano",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "75913": {
+  "nome": "Pedrão",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "75912": {
+  "nome": "Flavinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14267": {
+  "nome": "Marcelo Soares",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "108807": {
+  "nome": "Júnior Moraes",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14266": {
+  "nome": "Danilo Neco",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14265": {
+  "nome": "Rafael Ueta",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14546": {
+  "nome": "Betinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14545": {
+  "nome": "Ricardinho",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14544": {
+  "nome": "Marcelo Tevez",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14228": {
+  "nome": "Joelson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "16454": {
+  "nome": "Roberto",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "75892": {
+  "nome": "Evando",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "75891": {
+  "nome": "Jandson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14483": {
+  "nome": "Maia",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14482": {
+  "nome": "Landú",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14481": {
+  "nome": "Dendel",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14286": {
+  "nome": "Tatu",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14285": {
+  "nome": "Amoroso",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14284": {
+  "nome": "Tico",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "22000": {
+  "nome": "Ramazotti",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "60777": {
+  "nome": "Bruno Moraes",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "15977": {
+  "nome": "Júnior Dutra",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "46192": {
+  "nome": "Wilson",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14414": {
+  "nome": "Bruno Cazarine",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "14413": {
+  "nome": "Betão",
+  "quando": "2026-11-30 22:16",
+  "motivo": "transferido"
+ },
+ "41078": {
+  "nome": "Leandro Damiao",
+  "quando": "2026-12-01 14:37",
+  "motivo": "transferido"
+ },
+ "36599": {
+  "nome": "Walter Montillo",
+  "quando": "2026-12-01 14:33",
+  "motivo": "atributos alterados"
+ },
+ "41201": {
+  "nome": "Ralf",
+  "quando": "2026-12-01 14:33",
+  "motivo": "atributos alterados"
+ },
+ "41208": {
+  "nome": "Leonardo Silva",
+  "quando": "2026-12-01 14:33",
+  "motivo": "atributos alterados"
+ },
+ "47470": {
+  "nome": "Mayke",
+  "quando": "2026-12-01 14:37",
+  "motivo": "transferido"
+ },
+ "46614": {
+  "nome": "Lucas Silva",
+  "quando": "2026-12-01 14:37",
+  "motivo": "transferido"
+ },
+ "47128": {
+  "nome": "Rafael Tolói",
+  "quando": "2026-12-01 14:37",
+  "motivo": "transferido"
+ },
+ "41425": {
+  "nome": "Eduardo Vargas",
+  "quando": "2026-12-01 14:37",
+  "motivo": "transferido"
+ },
+ "36556": {
+  "nome": "Javier Hernández",
+  "quando": "2026-12-02 12:23",
+  "motivo": "atributos alterados"
+ },
+ "40423": {
+  "nome": "Diego Perotti",
+  "quando": "2026-12-04 03:01",
+  "motivo": "atributos alterados"
  }
 }
