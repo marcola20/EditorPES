@@ -6,14 +6,15 @@
    "formacao": "4-3-3",
    "titulares": [
     {
-     "site_id": 1853,
-     "nome": "Simon Mignolet",
+     "site_id": 2000,
+     "nome": "Jack Butland",
      "pos": "GK",
-     "idade": 23,
-     "overall": 81,
-     "pid": 42664,
+     "idade": 18,
+     "overall": 80,
+     "pid": 46598,
      "papel": "GK",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 12
     },
     {
      "site_id": 1757,
@@ -23,7 +24,8 @@
      "overall": 81,
      "pid": 39729,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 4
     },
     {
      "site_id": 2050,
@@ -33,17 +35,19 @@
      "overall": 82,
      "pid": 43076,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 3
     },
     {
-     "site_id": 1984,
-     "nome": "Bram Nuytinck",
+     "site_id": 2005,
+     "nome": "Nacho Fernández",
      "pos": "CB",
      "idade": 21,
-     "overall": 80,
-     "pid": 40541,
+     "overall": 79,
+     "pid": 42874,
      "papel": "RB",
-     "improvisado": true
+     "improvisado": true,
+     "camisa": 14
     },
     {
      "site_id": 1848,
@@ -53,7 +57,8 @@
      "overall": 81,
      "pid": 38054,
      "papel": "LB",
-     "improvisado": true
+     "improvisado": true,
+     "camisa": 6
     },
     {
      "site_id": 1972,
@@ -63,7 +68,8 @@
      "overall": 81,
      "pid": 37403,
      "papel": "DMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 5
     },
     {
      "site_id": 1989,
@@ -73,7 +79,8 @@
      "overall": 81,
      "pid": 40295,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 8
     },
     {
      "site_id": 2046,
@@ -83,17 +90,19 @@
      "overall": 81,
      "pid": 46003,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 10
     },
     {
-     "site_id": 1606,
-     "nome": "Sofiane Feghouli",
+     "site_id": 1769,
+     "nome": "Theo Walcott",
      "pos": "RWF",
      "idade": 22,
-     "overall": 81,
-     "pid": 38211,
+     "overall": 80,
+     "pid": 33700,
      "papel": "RWF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 13
     },
     {
      "site_id": 1617,
@@ -103,7 +112,8 @@
      "overall": 81,
      "pid": 42931,
      "papel": "LWF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 11
     },
     {
      "site_id": 1974,
@@ -113,33 +123,37 @@
      "overall": 81,
      "pid": 38845,
      "papel": "CF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 9
     }
    ],
    "reservas": [
     {
-     "site_id": 2000,
-     "nome": "Jack Butland",
+     "site_id": 1853,
+     "nome": "Simon Mignolet",
      "pos": "GK",
-     "idade": 18,
-     "overall": 80,
-     "pid": 46598
+     "idade": 23,
+     "overall": 81,
+     "pid": 42664,
+     "camisa": 1
     },
     {
-     "site_id": 1769,
-     "nome": "Theo Walcott",
+     "site_id": 1606,
+     "nome": "Sofiane Feghouli",
      "pos": "RWF",
      "idade": 22,
-     "overall": 80,
-     "pid": 33700
+     "overall": 81,
+     "pid": 38211,
+     "camisa": 7
     },
     {
-     "site_id": 2005,
-     "nome": "Nacho Fernández",
+     "site_id": 1984,
+     "nome": "Bram Nuytinck",
      "pos": "CB",
      "idade": 21,
-     "overall": 79,
-     "pid": 42874
+     "overall": 80,
+     "pid": 40541,
+     "camisa": 2
     },
     {
      "site_id": 1842,
@@ -147,9 +161,12 @@
      "pos": "LWF",
      "idade": 18,
      "overall": 78,
-     "pid": 63916
+     "pid": 63916,
+     "camisa": 15
     }
-   ]
+   ],
+   "formacao_site": "4-3-3",
+   "conjuntos": "00010103020405050a090c03340b400b280d580d10193419481920275427142b3400010103020405050a090c03340b400b280d580d10193419481920275427142b3400010103020405050a090c03340b400b280d580d10193419481920275427142b34"
   },
   {
    "tid": 1930,
@@ -164,17 +181,19 @@
      "overall": 80,
      "pid": 46628,
      "papel": "GK",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 1
     },
     {
-     "site_id": 1962,
-     "nome": "Pedro Mendes",
+     "site_id": 1883,
+     "nome": "Nicolas N'Koulou",
      "pos": "CB",
      "idade": 21,
-     "overall": 82,
-     "pid": 45435,
+     "overall": 80,
+     "pid": 38181,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 2
     },
     {
      "site_id": 1865,
@@ -184,27 +203,30 @@
      "overall": 81,
      "pid": 63592,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 3
     },
     {
-     "site_id": 1883,
-     "nome": "Nicolas N'Koulou",
+     "site_id": 1962,
+     "nome": "Pedro Mendes",
      "pos": "CB",
      "idade": 21,
-     "overall": 80,
-     "pid": 38181,
-     "papel": "RB",
-     "improvisado": true
+     "overall": 82,
+     "pid": 45435,
+     "papel": "CB",
+     "improvisado": false,
+     "camisa": 4
     },
     {
-     "site_id": 1951,
-     "nome": "Domenico Criscito",
-     "pos": "LB",
-     "idade": 25,
-     "overall": 84,
-     "pid": 36666,
-     "papel": "LB",
-     "improvisado": false
+     "site_id": 2063,
+     "nome": "Lucas Silva",
+     "pos": "CMF",
+     "idade": 18,
+     "overall": 81,
+     "pid": 46614,
+     "papel": "DMF",
+     "improvisado": true,
+     "camisa": 13
     },
     {
      "site_id": 1851,
@@ -214,27 +236,41 @@
      "overall": 79,
      "pid": 46825,
      "papel": "DMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 5
     },
     {
-     "site_id": 1997,
-     "nome": "João Mário",
-     "pos": "CMF",
+     "site_id": 2056,
+     "nome": "Juan Fernando Quintero",
+     "pos": "AMF",
      "idade": 18,
-     "overall": 79,
-     "pid": 47542,
-     "papel": "CMF",
-     "improvisado": false
+     "overall": 80,
+     "pid": 45685,
+     "papel": "RMF",
+     "improvisado": true,
+     "camisa": 14
     },
     {
-     "site_id": 1977,
-     "nome": "Sebastian Rudy",
-     "pos": "DMF",
-     "idade": 21,
-     "overall": 79,
-     "pid": 105083,
-     "papel": "CMF",
-     "improvisado": true
+     "site_id": 1951,
+     "nome": "Domenico Criscito",
+     "pos": "LB",
+     "idade": 25,
+     "overall": 84,
+     "pid": 36666,
+     "papel": "LMF",
+     "improvisado": true,
+     "camisa": 6
+    },
+    {
+     "site_id": 1988,
+     "nome": "Kevin De Bruyne",
+     "pos": "AMF",
+     "idade": 20,
+     "overall": 83,
+     "pid": 44379,
+     "papel": "AMF",
+     "improvisado": false,
+     "camisa": 12
     },
     {
      "site_id": 1321,
@@ -244,17 +280,8 @@
      "overall": 86,
      "pid": 40220,
      "papel": "AMF",
-     "improvisado": false
-    },
-    {
-     "site_id": 1978,
-     "nome": "Teemu Pukki",
-     "pos": "CF",
-     "idade": 21,
-     "overall": 79,
-     "pid": 40173,
-     "papel": "CF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 10
     },
     {
      "site_id": 1998,
@@ -264,33 +291,28 @@
      "overall": 82,
      "pid": 41066,
      "papel": "CF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 11
     }
    ],
    "reservas": [
     {
-     "site_id": 1988,
-     "nome": "Kevin De Bruyne",
-     "pos": "AMF",
-     "idade": 20,
-     "overall": 83,
-     "pid": 44379
+     "site_id": 1977,
+     "nome": "Sebastian Rudy",
+     "pos": "DMF",
+     "idade": 21,
+     "overall": 79,
+     "pid": 105083,
+     "camisa": 7
     },
     {
-     "site_id": 2063,
-     "nome": "Lucas Silva",
+     "site_id": 1997,
+     "nome": "João Mário",
      "pos": "CMF",
      "idade": 18,
-     "overall": 81,
-     "pid": 46614
-    },
-    {
-     "site_id": 2056,
-     "nome": "Juan Fernando Quintero",
-     "pos": "AMF",
-     "idade": 18,
-     "overall": 80,
-     "pid": 45685
+     "overall": 79,
+     "pid": 47542,
+     "camisa": 8
     },
     {
      "site_id": 1821,
@@ -298,9 +320,21 @@
      "pos": "AMF",
      "idade": 19,
      "overall": 79,
-     "pid": 40871
+     "pid": 40871,
+     "camisa": 15
+    },
+    {
+     "site_id": 1978,
+     "nome": "Teemu Pukki",
+     "pos": "CF",
+     "idade": 21,
+     "overall": 79,
+     "pid": 40173,
+     "camisa": 9
     }
-   ]
+   ],
+   "formacao_site": "3-4-2-1",
+   "conjuntos": "000101010404070608080c03340b340b480b20134013281f581f10214421242b34000101010404070608080c03340b340b480b20134013281f581f10214421242b34000101010404070608080c03340b340b480b20134013281f581f10214421242b34"
   },
   {
    "tid": 2453,
@@ -315,7 +349,8 @@
      "overall": 81,
      "pid": 44104,
      "papel": "GK",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 1
     },
     {
      "site_id": 903,
@@ -325,7 +360,8 @@
      "overall": 82,
      "pid": 44619,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 4
     },
     {
      "site_id": 932,
@@ -335,7 +371,8 @@
      "overall": 84,
      "pid": 38512,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 3
     },
     {
      "site_id": 1985,
@@ -345,7 +382,8 @@
      "overall": 81,
      "pid": 47011,
      "papel": "RB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 2
     },
     {
      "site_id": 2023,
@@ -355,7 +393,19 @@
      "overall": 78,
      "pid": 46338,
      "papel": "LB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 6
+    },
+    {
+     "site_id": 1880,
+     "nome": "Holger Badstuber",
+     "pos": "CB",
+     "idade": 22,
+     "overall": 80,
+     "pid": 40715,
+     "papel": "DMF",
+     "improvisado": true,
+     "camisa": 14
     },
     {
      "site_id": 1770,
@@ -364,8 +414,9 @@
      "idade": 21,
      "overall": 84,
      "pid": 38082,
-     "papel": "CMF",
-     "improvisado": false
+     "papel": "AMF",
+     "improvisado": true,
+     "camisa": 5
     },
     {
      "site_id": 1995,
@@ -374,18 +425,20 @@
      "idade": 19,
      "overall": 79,
      "pid": 63457,
-     "papel": "CMF",
-     "improvisado": false
+     "papel": "AMF",
+     "improvisado": true,
+     "camisa": 8
     },
     {
-     "site_id": 1822,
-     "nome": "Andriy Yarmolenko",
-     "pos": "RMF",
-     "idade": 22,
-     "overall": 80,
-     "pid": 38261,
-     "papel": "RMF",
-     "improvisado": false
+     "site_id": 1826,
+     "nome": "Raheem Sterling",
+     "pos": "RWF",
+     "idade": 18,
+     "overall": 79,
+     "pid": 45268,
+     "papel": "RWF",
+     "improvisado": false,
+     "camisa": 15
     },
     {
      "site_id": 1390,
@@ -394,28 +447,20 @@
      "idade": 21,
      "overall": 80,
      "pid": 40925,
-     "papel": "LMF",
-     "improvisado": true
+     "papel": "LWF",
+     "improvisado": false,
+     "camisa": 11
     },
     {
-     "site_id": 1973,
-     "nome": "Ramsés Bustos",
-     "pos": "CF",
-     "idade": 21,
-     "overall": 80,
-     "pid": 22373,
-     "papel": "CF",
-     "improvisado": false
-    },
-    {
-     "site_id": 1955,
-     "nome": "Steven Lennon",
+     "site_id": 2058,
+     "nome": "Leandro Damiao",
      "pos": "CF",
      "idade": 23,
-     "overall": 82,
-     "pid": 33710,
+     "overall": 83,
+     "pid": 41078,
      "papel": "CF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 13
     }
    ],
    "reservas": [
@@ -425,33 +470,39 @@
      "pos": "GK",
      "idade": 20,
      "overall": 80,
-     "pid": 59490
+     "pid": 59490,
+     "camisa": 12
     },
     {
-     "site_id": 2058,
-     "nome": "Leandro Damiao",
-     "pos": "CF",
-     "idade": 23,
-     "overall": 83,
-     "pid": 41078
-    },
-    {
-     "site_id": 1880,
-     "nome": "Holger Badstuber",
-     "pos": "CB",
+     "site_id": 1822,
+     "nome": "Andriy Yarmolenko",
+     "pos": "RMF",
      "idade": 22,
      "overall": 80,
-     "pid": 40715
+     "pid": 38261,
+     "camisa": 7
     },
     {
-     "site_id": 1826,
-     "nome": "Raheem Sterling",
-     "pos": "RWF",
-     "idade": 18,
-     "overall": 79,
-     "pid": 45268
+     "site_id": 1973,
+     "nome": "Ramsés Bustos",
+     "pos": "CF",
+     "idade": 21,
+     "overall": 80,
+     "pid": 22373,
+     "camisa": 9
+    },
+    {
+     "site_id": 1955,
+     "nome": "Steven Lennon",
+     "pos": "CF",
+     "idade": 23,
+     "overall": 82,
+     "pid": 33710,
+     "camisa": 10
     }
-   ]
+   ],
+   "formacao_site": "4-1-2-3",
+   "conjuntos": "00010103020408080a090c03340b400b280d580d10133421442124295429142b3400010103020408080a090c03340b400b280d580d10133421442124295429142b3400010103020408080a090c03340b400b280d580d10133421442124295429142b34"
   },
   {
    "tid": 4042,
@@ -466,7 +517,19 @@
      "overall": 81,
      "pid": 63582,
      "papel": "GK",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 1
+    },
+    {
+     "site_id": 2014,
+     "nome": "B. Mee",
+     "pos": "CB",
+     "idade": 22,
+     "overall": 80,
+     "pid": 100297,
+     "papel": "CB",
+     "improvisado": false,
+     "camisa": 13
     },
     {
      "site_id": 2039,
@@ -476,17 +539,8 @@
      "overall": 84,
      "pid": 41220,
      "papel": "CB",
-     "improvisado": false
-    },
-    {
-     "site_id": 2025,
-     "nome": "K. Glik",
-     "pos": "CB",
-     "idade": 23,
-     "overall": 81,
-     "pid": 42647,
-     "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 4
     },
     {
      "site_id": 1798,
@@ -496,7 +550,8 @@
      "overall": 81,
      "pid": 40283,
      "papel": "RB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 2
     },
     {
      "site_id": 1868,
@@ -506,7 +561,8 @@
      "overall": 79,
      "pid": 38797,
      "papel": "LB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 6
     },
     {
      "site_id": 2047,
@@ -516,7 +572,8 @@
      "overall": 81,
      "pid": 59458,
      "papel": "DMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 5
     },
     {
      "site_id": 2054,
@@ -526,7 +583,8 @@
      "overall": 80,
      "pid": 57433,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 8
     },
     {
      "site_id": 1980,
@@ -536,27 +594,19 @@
      "overall": 80,
      "pid": 45393,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 7
     },
     {
-     "site_id": 1319,
-     "nome": "Franco Vázquez",
+     "site_id": 2045,
+     "nome": "Isco",
      "pos": "AMF",
-     "idade": 22,
-     "overall": 84,
-     "pid": 45334,
+     "idade": 19,
+     "overall": 82,
+     "pid": 42556,
      "papel": "AMF",
-     "improvisado": false
-    },
-    {
-     "site_id": 1841,
-     "nome": "Artem Dzyuba",
-     "pos": "CF",
-     "idade": 23,
-     "overall": 81,
-     "pid": 36256,
-     "papel": "CF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 12
     },
     {
      "site_id": 1864,
@@ -566,25 +616,8 @@
      "overall": 79,
      "pid": 45962,
      "papel": "CF",
-     "improvisado": false
-    }
-   ],
-   "reservas": [
-    {
-     "site_id": 2045,
-     "nome": "Isco",
-     "pos": "AMF",
-     "idade": 19,
-     "overall": 82,
-     "pid": 42556
-    },
-    {
-     "site_id": 2014,
-     "nome": "B. Mee",
-     "pos": "CB",
-     "idade": 22,
-     "overall": 80,
-     "pid": 100297
+     "improvisado": false,
+     "camisa": 11
     },
     {
      "site_id": 1869,
@@ -592,9 +625,43 @@
      "pos": "CF",
      "idade": 21,
      "overall": 79,
-     "pid": 109076
+     "pid": 109076,
+     "papel": "CF",
+     "improvisado": false,
+     "camisa": 14
     }
-   ]
+   ],
+   "reservas": [
+    {
+     "site_id": 1319,
+     "nome": "Franco Vázquez",
+     "pos": "AMF",
+     "idade": 22,
+     "overall": 84,
+     "pid": 45334,
+     "camisa": 10
+    },
+    {
+     "site_id": 2025,
+     "nome": "K. Glik",
+     "pos": "CB",
+     "idade": 23,
+     "overall": 81,
+     "pid": 42647,
+     "camisa": 3
+    },
+    {
+     "site_id": 1841,
+     "nome": "Artem Dzyuba",
+     "pos": "CF",
+     "idade": 23,
+     "overall": 81,
+     "pid": 36256,
+     "camisa": 9
+    }
+   ],
+   "formacao_site": "4-1-2-1-2",
+   "conjuntos": "0001010302040505080c0c03340b400b280d580d1013341944192421342b402b280001010302040505080c0c03340b400b280d580d1013341944192421342b402b280001010302040505080c0c03340b400b280d580d1013341944192421342b402b28"
   },
   {
    "tid": 2454,
@@ -609,7 +676,8 @@
      "overall": 82,
      "pid": 63474,
      "papel": "GK",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 1
     },
     {
      "site_id": 1964,
@@ -619,7 +687,8 @@
      "overall": 83,
      "pid": 38346,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 4
     },
     {
      "site_id": 1968,
@@ -629,17 +698,19 @@
      "overall": 82,
      "pid": 38796,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 3
     },
     {
-     "site_id": 1763,
-     "nome": "Henrik Dalsgaard",
+     "site_id": 2062,
+     "nome": "Mayke",
      "pos": "RB",
-     "idade": 22,
+     "idade": 19,
      "overall": 81,
-     "pid": 101644,
+     "pid": 47470,
      "papel": "RB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 14
     },
     {
      "site_id": 2036,
@@ -649,7 +720,8 @@
      "overall": 84,
      "pid": 35110,
      "papel": "LB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 6
     },
     {
      "site_id": 1199,
@@ -659,7 +731,8 @@
      "overall": 80,
      "pid": 63898,
      "papel": "DMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 5
     },
     {
      "site_id": 1870,
@@ -669,7 +742,8 @@
      "overall": 78,
      "pid": 40456,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 8
     },
     {
      "site_id": 1861,
@@ -679,7 +753,8 @@
      "overall": 80,
      "pid": 32339,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 10
     },
     {
      "site_id": 1616,
@@ -689,17 +764,19 @@
      "overall": 81,
      "pid": 39216,
      "papel": "RWF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 7
     },
     {
-     "site_id": 2020,
-     "nome": "Yannick Bolasie",
-     "pos": "LWF",
-     "idade": 22,
+     "site_id": 1852,
+     "nome": "Max Kruse",
+     "pos": "SS",
+     "idade": 23,
      "overall": 81,
-     "pid": 59749,
+     "pid": 63761,
      "papel": "LWF",
-     "improvisado": false
+     "improvisado": true,
+     "camisa": 13
     },
     {
      "site_id": 2027,
@@ -709,7 +786,8 @@
      "overall": 79,
      "pid": 106788,
      "papel": "CF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 9
     }
    ],
    "reservas": [
@@ -719,23 +797,26 @@
      "pos": "GK",
      "idade": 22,
      "overall": 79,
-     "pid": 43976
+     "pid": 43976,
+     "camisa": 12
     },
     {
-     "site_id": 1852,
-     "nome": "Max Kruse",
-     "pos": "SS",
-     "idade": 23,
+     "site_id": 2020,
+     "nome": "Yannick Bolasie",
+     "pos": "LWF",
+     "idade": 22,
      "overall": 81,
-     "pid": 63761
+     "pid": 59749,
+     "camisa": 11
     },
     {
-     "site_id": 2062,
-     "nome": "Mayke",
+     "site_id": 1763,
+     "nome": "Henrik Dalsgaard",
      "pos": "RB",
-     "idade": 19,
+     "idade": 22,
      "overall": 81,
-     "pid": 47470
+     "pid": 101644,
+     "camisa": 2
     },
     {
      "site_id": 1982,
@@ -743,9 +824,12 @@
      "pos": "RWF",
      "idade": 20,
      "overall": 79,
-     "pid": 103408
+     "pid": 103408,
+     "camisa": 15
     }
-   ]
+   ],
+   "formacao_site": "4-3-3",
+   "conjuntos": "00010103020405050a090c03340b400b280d580d10193419481920275427142b3400010103020405050a090c03340b400b280d580d10193419481920275427142b3400010103020405050a090c03340b400b280d580d10193419481920275427142b34"
   },
   {
    "tid": 2506,
@@ -760,7 +844,8 @@
      "overall": 81,
      "pid": 38635,
      "papel": "GK",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 1
     },
     {
      "site_id": 2001,
@@ -770,7 +855,8 @@
      "overall": 81,
      "pid": 40097,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 4
     },
     {
      "site_id": 1966,
@@ -780,7 +866,8 @@
      "overall": 81,
      "pid": 59486,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 3
     },
     {
      "site_id": 1992,
@@ -790,7 +877,8 @@
      "overall": 79,
      "pid": 46819,
      "papel": "RB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 2
     },
     {
      "site_id": 2019,
@@ -800,7 +888,8 @@
      "overall": 81,
      "pid": 60698,
      "papel": "LB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 6
     },
     {
      "site_id": 1265,
@@ -809,8 +898,9 @@
      "idade": 23,
      "overall": 82,
      "pid": 33639,
-     "papel": "CMF",
-     "improvisado": false
+     "papel": "DMF",
+     "improvisado": true,
+     "camisa": 5
     },
     {
      "site_id": 1993,
@@ -820,7 +910,8 @@
      "overall": 80,
      "pid": 42424,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 8
     },
     {
      "site_id": 1986,
@@ -829,18 +920,31 @@
      "idade": 21,
      "overall": 81,
      "pid": 40919,
-     "papel": "RMF",
-     "improvisado": false
+     "papel": "CMF",
+     "improvisado": true,
+     "camisa": 7
     },
     {
-     "site_id": 1404,
-     "nome": "Lucca",
-     "pos": "LWF",
-     "idade": 21,
+     "site_id": 1866,
+     "nome": "Rafinha",
+     "pos": "AMF",
+     "idade": 19,
      "overall": 79,
-     "pid": 58717,
-     "papel": "LMF",
-     "improvisado": true
+     "pid": 47244,
+     "papel": "AMF",
+     "improvisado": false,
+     "camisa": 14
+    },
+    {
+     "site_id": 2022,
+     "nome": "E. Valencia",
+     "pos": "SS",
+     "idade": 23,
+     "overall": 81,
+     "pid": 42173,
+     "papel": "SS",
+     "improvisado": false,
+     "camisa": 13
     },
     {
      "site_id": 1458,
@@ -850,17 +954,8 @@
      "overall": 86,
      "pid": 13014,
      "papel": "CF",
-     "improvisado": false
-    },
-    {
-     "site_id": 1999,
-     "nome": "Rodrigo",
-     "pos": "CF",
-     "idade": 20,
-     "overall": 80,
-     "pid": 42538,
-     "papel": "CF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 9
     }
    ],
    "reservas": [
@@ -870,23 +965,26 @@
      "pos": "GK",
      "idade": 18,
      "overall": 78,
-     "pid": 47529
+     "pid": 47529,
+     "camisa": 12
     },
     {
-     "site_id": 2022,
-     "nome": "E. Valencia",
-     "pos": "SS",
-     "idade": 23,
-     "overall": 81,
-     "pid": 42173
+     "site_id": 1999,
+     "nome": "Rodrigo",
+     "pos": "CF",
+     "idade": 20,
+     "overall": 80,
+     "pid": 42538,
+     "camisa": 10
     },
     {
-     "site_id": 1866,
-     "nome": "Rafinha",
-     "pos": "AMF",
-     "idade": 19,
+     "site_id": 1404,
+     "nome": "Lucca",
+     "pos": "LWF",
+     "idade": 21,
      "overall": 79,
-     "pid": 47244
+     "pid": 58717,
+     "camisa": 11
     },
     {
      "site_id": 1871,
@@ -894,9 +992,12 @@
      "pos": "CF",
      "idade": 18,
      "overall": 78,
-     "pid": 46834
+     "pid": 46834,
+     "camisa": 15
     }
-   ]
+   ],
+   "formacao_site": "4-1-2-1-2",
+   "conjuntos": "0001010302040505080b0c03340b400b280d580d1013341b441b24213429402b280001010302040505080b0c03340b400b280d580d1013341b441b24213429402b280001010302040505080b0c03340b400b280d580d1013341b441b24213429402b28"
   },
   {
    "tid": 2460,
@@ -911,7 +1012,8 @@
      "overall": 81,
      "pid": 46815,
      "papel": "GK",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 1
     },
     {
      "site_id": 1849,
@@ -921,7 +1023,8 @@
      "overall": 85,
      "pid": 108838,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 4
     },
     {
      "site_id": 2009,
@@ -931,7 +1034,8 @@
      "overall": 83,
      "pid": 44840,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 3
     },
     {
      "site_id": 1862,
@@ -941,7 +1045,8 @@
      "overall": 79,
      "pid": 36286,
      "papel": "RB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 2
     },
     {
      "site_id": 1994,
@@ -951,7 +1056,8 @@
      "overall": 80,
      "pid": 43467,
      "papel": "LB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 6
     },
     {
      "site_id": 2018,
@@ -961,7 +1067,8 @@
      "overall": 82,
      "pid": 38779,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 5
     },
     {
      "site_id": 1857,
@@ -971,7 +1078,8 @@
      "overall": 80,
      "pid": 38366,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 8
     },
     {
      "site_id": 1858,
@@ -981,7 +1089,8 @@
      "overall": 79,
      "pid": 38338,
      "papel": "RMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 7
     },
     {
      "site_id": 2053,
@@ -991,7 +1100,8 @@
      "overall": 79,
      "pid": 46037,
      "papel": "LMF",
-     "improvisado": true
+     "improvisado": true,
+     "camisa": 11
     },
     {
      "site_id": 1971,
@@ -1001,7 +1111,39 @@
      "overall": 83,
      "pid": 47287,
      "papel": "CF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 9
+    },
+    {
+     "site_id": 1867,
+     "nome": "Bojan",
+     "pos": "SS",
+     "idade": 21,
+     "overall": 84,
+     "pid": 36765,
+     "papel": "SS",
+     "improvisado": false,
+     "camisa": 12
+    }
+   ],
+   "reservas": [
+    {
+     "site_id": 2012,
+     "nome": "Thiago Galhardo",
+     "pos": "AMF",
+     "idade": 22,
+     "overall": 79,
+     "pid": 106605,
+     "camisa": 13
+    },
+    {
+     "site_id": 2017,
+     "nome": "Petros",
+     "pos": "DMF",
+     "idade": 22,
+     "overall": 79,
+     "pid": 101081,
+     "camisa": 14
     },
     {
      "site_id": 1987,
@@ -1010,36 +1152,11 @@
      "idade": 19,
      "overall": 80,
      "pid": 43094,
-     "papel": "CF",
-     "improvisado": false
+     "camisa": 10
     }
    ],
-   "reservas": [
-    {
-     "site_id": 1867,
-     "nome": "Bojan",
-     "pos": "SS",
-     "idade": 21,
-     "overall": 84,
-     "pid": 36765
-    },
-    {
-     "site_id": 2012,
-     "nome": "Thiago Galhardo",
-     "pos": "AMF",
-     "idade": 22,
-     "overall": 79,
-     "pid": 106605
-    },
-    {
-     "site_id": 2017,
-     "nome": "Petros",
-     "pos": "DMF",
-     "idade": 22,
-     "overall": 79,
-     "pid": 101081
-    }
-   ]
+   "formacao_site": "4-4-2",
+   "conjuntos": "0001010302050507060c0b03340b400b280d580d10154015281f541f142b402b280001010302050507060c0b03340b400b280d580d10154015281f541f142b402b280001010302050507060c0b03340b400b280d580d10154015281f541f142b402b28"
   },
   {
    "tid": 5143,
@@ -1054,17 +1171,8 @@
      "overall": 81,
      "pid": 39161,
      "papel": "GK",
-     "improvisado": false
-    },
-    {
-     "site_id": 1967,
-     "nome": "Jan Vertonghen",
-     "pos": "CB",
-     "idade": 24,
-     "overall": 84,
-     "pid": 34905,
-     "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 1
     },
     {
      "site_id": 1960,
@@ -1074,7 +1182,19 @@
      "overall": 84,
      "pid": 74202,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 3
+    },
+    {
+     "site_id": 2064,
+     "nome": "Rafael Tolói",
+     "pos": "CB",
+     "idade": 21,
+     "overall": 81,
+     "pid": 47128,
+     "papel": "CB",
+     "improvisado": false,
+     "camisa": 14
     },
     {
      "site_id": 1659,
@@ -1084,17 +1204,19 @@
      "overall": 81,
      "pid": 38941,
      "papel": "RB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 2
     },
     {
-     "site_id": 2052,
-     "nome": "Julien Laporte",
+     "site_id": 1967,
+     "nome": "Jan Vertonghen",
      "pos": "CB",
-     "idade": 18,
-     "overall": 80,
-     "pid": 107400,
+     "idade": 24,
+     "overall": 84,
+     "pid": 34905,
      "papel": "LB",
-     "improvisado": true
+     "improvisado": true,
+     "camisa": 4
     },
     {
      "site_id": 2024,
@@ -1104,7 +1226,8 @@
      "overall": 81,
      "pid": 45626,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 5
     },
     {
      "site_id": 2051,
@@ -1114,17 +1237,19 @@
      "overall": 80,
      "pid": 41082,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 8
     },
     {
-     "site_id": 1845,
-     "nome": "Michele Forani",
-     "pos": "RMF",
-     "idade": 23,
-     "overall": 78,
-     "pid": 67786,
+     "site_id": 1847,
+     "nome": "Adel Taarabt",
+     "pos": "AMF",
+     "idade": 22,
+     "overall": 81,
+     "pid": 35189,
      "papel": "RMF",
-     "improvisado": false
+     "improvisado": true,
+     "camisa": 13
     },
     {
      "site_id": 1991,
@@ -1134,7 +1259,8 @@
      "overall": 80,
      "pid": 45880,
      "papel": "LMF",
-     "improvisado": true
+     "improvisado": true,
+     "camisa": 11
     },
     {
      "site_id": 2002,
@@ -1144,7 +1270,8 @@
      "overall": 82,
      "pid": 38352,
      "papel": "CF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 9
     },
     {
      "site_id": 1843,
@@ -1154,7 +1281,8 @@
      "overall": 80,
      "pid": 37094,
      "papel": "CF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 10
     }
    ],
    "reservas": [
@@ -1164,23 +1292,17 @@
      "pos": "GK",
      "idade": 20,
      "overall": 79,
-     "pid": 63371
+     "pid": 63371,
+     "camisa": 12
     },
     {
-     "site_id": 1847,
-     "nome": "Adel Taarabt",
-     "pos": "AMF",
-     "idade": 22,
-     "overall": 81,
-     "pid": 35189
-    },
-    {
-     "site_id": 2064,
-     "nome": "Rafael Tolói",
+     "site_id": 2052,
+     "nome": "Julien Laporte",
      "pos": "CB",
-     "idade": 21,
-     "overall": 81,
-     "pid": 47128
+     "idade": 18,
+     "overall": 80,
+     "pid": 107400,
+     "camisa": 6
     },
     {
      "site_id": 1854,
@@ -1188,9 +1310,21 @@
      "pos": "LWF",
      "idade": 22,
      "overall": 79,
-     "pid": 36990
+     "pid": 36990,
+     "camisa": 15
+    },
+    {
+     "site_id": 1845,
+     "nome": "Michele Forani",
+     "pos": "RMF",
+     "idade": 23,
+     "overall": 78,
+     "pid": 67786,
+     "camisa": 7
     }
-   ]
+   ],
+   "formacao_site": "4-4-2",
+   "conjuntos": "0001010302050507060c0c03340b400b280d580d10154015281f541f142b402b280001010302050507060c0c03340b400b280d580d10154015281f541f142b402b280001010302050507060c0c03340b400b280d580d10154015281f541f142b402b28"
   },
   {
    "tid": 1933,
@@ -1205,17 +1339,8 @@
      "overall": 80,
      "pid": 37388,
      "papel": "GK",
-     "improvisado": false
-    },
-    {
-     "site_id": 1963,
-     "nome": "Guillermo Maripán",
-     "pos": "CB",
-     "idade": 19,
-     "overall": 81,
-     "pid": 61012,
-     "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 1
     },
     {
      "site_id": 2006,
@@ -1225,7 +1350,19 @@
      "overall": 81,
      "pid": 102757,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 3
+    },
+    {
+     "site_id": 1963,
+     "nome": "Guillermo Maripán",
+     "pos": "CB",
+     "idade": 19,
+     "overall": 81,
+     "pid": 61012,
+     "papel": "CB",
+     "improvisado": false,
+     "camisa": 4
     },
     {
      "site_id": 1948,
@@ -1235,7 +1372,8 @@
      "overall": 85,
      "pid": 6566,
      "papel": "RB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 2
     },
     {
      "site_id": 2004,
@@ -1245,7 +1383,8 @@
      "overall": 79,
      "pid": 41596,
      "papel": "LB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 6
     },
     {
      "site_id": 2003,
@@ -1255,7 +1394,8 @@
      "overall": 80,
      "pid": 60627,
      "papel": "DMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 5
     },
     {
      "site_id": 1874,
@@ -1265,7 +1405,8 @@
      "overall": 78,
      "pid": 42542,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 8
     },
     {
      "site_id": 2026,
@@ -1275,7 +1416,8 @@
      "overall": 80,
      "pid": 40557,
      "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 7
     },
     {
      "site_id": 2057,
@@ -1285,17 +1427,19 @@
      "overall": 81,
      "pid": 42402,
      "papel": "AMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 10
     },
     {
-     "site_id": 1979,
-     "nome": "Luuk de Jong",
-     "pos": "CF",
+     "site_id": 1636,
+     "nome": "Remy Cabella",
+     "pos": "AMF",
      "idade": 21,
-     "overall": 79,
-     "pid": 38491,
-     "papel": "CF",
-     "improvisado": false
+     "overall": 86,
+     "pid": 41000,
+     "papel": "AMF",
+     "improvisado": false,
+     "camisa": 13
     },
     {
      "site_id": 2011,
@@ -1305,7 +1449,8 @@
      "overall": 82,
      "pid": 105029,
      "papel": "CF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 11
     }
    ],
    "reservas": [
@@ -1315,15 +1460,8 @@
      "pos": "GK",
      "idade": 18,
      "overall": 79,
-     "pid": 113403
-    },
-    {
-     "site_id": 1636,
-     "nome": "Remy Cabella",
-     "pos": "AMF",
-     "idade": 21,
-     "overall": 86,
-     "pid": 41000
+     "pid": 113403,
+     "camisa": 12
     },
     {
      "site_id": 2007,
@@ -1331,7 +1469,8 @@
      "pos": "AMF",
      "idade": 18,
      "overall": 79,
-     "pid": 101097
+     "pid": 101097,
+     "camisa": 14
     },
     {
      "site_id": 1873,
@@ -1339,9 +1478,21 @@
      "pos": "RWF",
      "idade": 20,
      "overall": 78,
-     "pid": 40422
+     "pid": 40422,
+     "camisa": 15
+    },
+    {
+     "site_id": 1979,
+     "nome": "Luuk de Jong",
+     "pos": "CF",
+     "idade": 21,
+     "overall": 79,
+     "pid": 38491,
+     "camisa": 9
     }
-   ]
+   ],
+   "formacao_site": "4-3-2-1",
+   "conjuntos": "000101030204050508080c03340b400b280d580d101334194c191c214421242b34000101030204050508080c03340b400b280d580d101334194c191c214421242b34000101030204050508080c03340b400b280d580d101334194c191c214421242b34"
   },
   {
    "tid": 2468,
@@ -1356,7 +1507,8 @@
      "overall": 80,
      "pid": 43415,
      "papel": "GK",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 1
     },
     {
      "site_id": 953,
@@ -1366,7 +1518,8 @@
      "overall": 83,
      "pid": 42706,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 4
     },
     {
      "site_id": 1969,
@@ -1376,7 +1529,8 @@
      "overall": 82,
      "pid": 40257,
      "papel": "CB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 3
     },
     {
      "site_id": 2021,
@@ -1386,7 +1540,8 @@
      "overall": 81,
      "pid": 32388,
      "papel": "RB",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 2
     },
     {
      "site_id": 1886,
@@ -1396,7 +1551,8 @@
      "overall": 80,
      "pid": 36358,
      "papel": "LB",
-     "improvisado": true
+     "improvisado": true,
+     "camisa": 6
     },
     {
      "site_id": 2015,
@@ -1406,17 +1562,8 @@
      "overall": 80,
      "pid": 37065,
      "papel": "DMF",
-     "improvisado": false
-    },
-    {
-     "site_id": 1899,
-     "nome": "Vicente Iborra",
-     "pos": "CMF",
-     "idade": 23,
-     "overall": 80,
-     "pid": 37383,
-     "papel": "CMF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 5
     },
     {
      "site_id": 2016,
@@ -1425,8 +1572,20 @@
      "idade": 22,
      "overall": 81,
      "pid": 37827,
-     "papel": "CMF",
-     "improvisado": false
+     "papel": "DMF",
+     "improvisado": true,
+     "camisa": 10
+    },
+    {
+     "site_id": 1981,
+     "nome": "James Rodríguez",
+     "pos": "AMF",
+     "idade": 21,
+     "overall": 82,
+     "pid": 41581,
+     "papel": "AMF",
+     "improvisado": false,
+     "camisa": 12
     },
     {
      "site_id": 2008,
@@ -1436,7 +1595,8 @@
      "overall": 83,
      "pid": 57123,
      "papel": "RWF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 7
     },
     {
      "site_id": 2049,
@@ -1446,7 +1606,8 @@
      "overall": 81,
      "pid": 57304,
      "papel": "LWF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 11
     },
     {
      "site_id": 1983,
@@ -1456,25 +1617,19 @@
      "overall": 80,
      "pid": 40786,
      "papel": "CF",
-     "improvisado": false
+     "improvisado": false,
+     "camisa": 9
     }
    ],
    "reservas": [
-    {
-     "site_id": 1981,
-     "nome": "James Rodríguez",
-     "pos": "AMF",
-     "idade": 21,
-     "overall": 82,
-     "pid": 41581
-    },
     {
      "site_id": 2065,
      "nome": "Eduardo Vargas",
      "pos": "CF",
      "idade": 23,
      "overall": 82,
-     "pid": 41425
+     "pid": 41425,
+     "camisa": 13
     },
     {
      "site_id": 1944,
@@ -1482,7 +1637,17 @@
      "pos": "AMF",
      "idade": 21,
      "overall": 80,
-     "pid": 38947
+     "pid": 38947,
+     "camisa": 14
+    },
+    {
+     "site_id": 1899,
+     "nome": "Vicente Iborra",
+     "pos": "CMF",
+     "idade": 23,
+     "overall": 80,
+     "pid": 37383,
+     "camisa": 8
     },
     {
      "site_id": 2048,
@@ -1490,12 +1655,16 @@
      "pos": "AMF",
      "idade": 18,
      "overall": 79,
-     "pid": 45946
+     "pid": 45946,
+     "camisa": 15
     }
-   ]
+   ],
+   "formacao_site": "4-2-3-1",
+   "conjuntos": "00010103020404080a090c03340b400b280d580d10134013282134295429142b3400010103020404080a090c03340b400b280d580d10134013282134295429142b3400010103020404080a090c03340b400b280d580d10134013282134295429142b34"
   }
  ],
  "fora": [],
  "semente": 402927,
- "gravado_em": "2026-12-01T14:37:45"
+ "gravado_em": "2026-12-01T14:37:45",
+ "ajustado_do_jogo_em": "2026-12-14T01:24:39"
 }

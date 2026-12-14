@@ -314,8 +314,9 @@ def camisas_do_plano(plano):
     com a SUA camisa, mesmo começando no banco."""
     out = {}
     for t in plano["times"]:
-        ordem = [j["pid"] for j in t["titulares"]] + [j["pid"] for j in t["reservas"]]
-        out.update(zip(ordem, _camisas_do_time(t)))
+        jogadores = t["titulares"] + t["reservas"]
+        # camisa gravada no plano (time ajustado à mão no jogo) vale mais que a da formação
+        out.update((j["pid"], j.get("camisa") or n) for j, n in zip(jogadores, _camisas_do_time(t)))
     return out
 
 
@@ -381,7 +382,9 @@ def ajustar_formacoes(plano, data, offs, modelos):
     por_papel = None
     times = []
     for t in plano["times"]:
-        conj = esc.conjuntos(data, elencos[modelos[t["formacao"]]])
+        # formação montada à mão no jogo (plano com `conjuntos`) fica; senão, a do time modelo
+        conj = (bytes.fromhex(t["conjuntos"]) if t.get("conjuntos")
+                else esc.conjuntos(data, elencos[modelos[t["formacao"]]]))
         if [POSICOES[x] for x in conj[:11]] != [j["papel"] for j in t["titulares"]] and por_papel is None:
             por_papel = esc.pontos_por_papel(esc.formacoes_do_save(data, elencos))
         times.append(ajustar_formacao(t, conj, por_papel))

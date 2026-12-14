@@ -832,7 +832,8 @@ class Sessao:
                          for k, j in enumerate(t["titulares"])]
             jogadores += [{"playerId": j["site_id"], "papel": "RES", "titular": False, "ordem": 11 + k}
                           for k, j in enumerate(t["reservas"])]
-            times.append({"nome": t["nome"], "formacao": t["formacao"], "jogadores": jogadores})
+            times.append({"nome": t["nome"], "formacao": t.get("formacao_site") or t["formacao"],
+                          "jogadores": jogadores})
         return Site.de_config(self.cfg).enviar_liga_base(times)
 
     def historico_rodizio(self):

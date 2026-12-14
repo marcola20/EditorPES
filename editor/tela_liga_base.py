@@ -88,7 +88,7 @@ class TelaLigaBase(tk.Toplevel):
             jog = t["titulares"] + t["reservas"]
             media = sum(j["overall"] for j in t["titulares"]) / 11
             it = self.tree.insert("", "end", text=t["nome"], open=False, tags=("time",),
-                                  values=(t["formacao"], f"{len(jog)} jogadores", "", "", f"{media:.1f}",
+                                  values=(t.get("formacao_site") or t["formacao"], f"{len(jog)} jogadores", "", "", f"{media:.1f}",
                                           "média dos titulares"))
             for j in t["titulares"]:
                 obs = f"improvisado ({SIGLA_PT[j['pos']]})" if j["improvisado"] else ""
