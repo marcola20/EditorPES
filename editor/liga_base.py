@@ -167,7 +167,7 @@ def equilibrar_titulares(plano, voltas=50):
         t["soma"] = soma(t)
 
 
-def sortear(pool, times, semente=None, por_time_max=POR_TIME_MAX):
+def sortear(pool, times, semente=None, por_time_max=POR_TIME_MAX, formacoes=None, improviso_geral=False):
     """Monta os times. times = [(tid, nome)]. Devolve (plano, avisos).
 
     plano = {"times": [{tid, nome, formacao, titulares: [jog + papel], reservas: [jog]}], "fora": [jog]}.
@@ -179,7 +179,7 @@ def sortear(pool, times, semente=None, por_time_max=POR_TIME_MAX):
     avisos = []
     n = len(times)
     restantes = sorted(pool, key=lambda j: (-j["overall"], rng.random()))
-    formacoes = escolher_formacoes(restantes, n, rng)
+    formacoes = list(formacoes) if formacoes else escolher_formacoes(restantes, n, rng)
     plano = [{"tid": tid, "nome": nome, "formacao": f, "titulares": [None] * 11, "reservas": [], "soma": 0}
              for (tid, nome), f in zip(times, formacoes)]
 
@@ -202,6 +202,17 @@ def sortear(pool, times, semente=None, por_time_max=POR_TIME_MAX):
                     t["soma"] += j["overall"]
                     restantes.remove(j)
                     vagas.remove((t, k))
+    if improviso_geral:   # elenco fixo (academia): vaga que sobrou fica com o melhor que sobrou (goleiro só no gol)
+        for t in plano:
+            for k, papel in enumerate(FORMACOES[t["formacao"]]):
+                if t["titulares"][k] is not None:
+                    continue
+                opcoes = [j for j in restantes if (j["pos"] == "GK") == (papel == "GK")]
+                if opcoes:
+                    j = opcoes[0]
+                    t["titulares"][k] = dict(j, papel=papel, improvisado=j["pos"] != papel)
+                    t["soma"] += j["overall"]
+                    restantes.remove(j)
     faltando = [(t["nome"], FORMACOES[t["formacao"]][k]) for t in plano for k, j in enumerate(t["titulares"])
                 if j is None]
     if faltando:
@@ -257,6 +268,27 @@ def jogadores_da_academia(itens, jogadores, correcoes=None):
     return out, avisos
 
 
+def melhor_formacao(pool, tid, nome, semente=None):
+    """Elenco fixo de uma academia: a formação (das 3) que ele fecha com MENOS improvisados (desempate: maior soma
+    dos titulares). Se nenhuma fecha só com a posição e os improvisos normais, a vaga que sobra fica com o melhor
+    jogador de linha que sobrou. Devolve (plano de 1 time, avisos)."""
+    tentativas = []
+    for geral in (False, True):
+        for f in FORMACOES:
+            try:
+                p, av = sortear(pool, [(tid, nome)], semente, por_time_max=MAXIMO, formacoes=[f], improviso_geral=geral)
+            except ErroElenco:
+                continue
+            t = p["times"][0]
+            tentativas.append(((sum(j["improvisado"] for j in t["titulares"]), -t["soma"]), p, av))
+        if tentativas:
+            break
+    if not tentativas:
+        raise ErroElenco(f"{nome}: o elenco não fecha 11 titulares em nenhuma formação (falta goleiro?).")
+    _, p, av = min(tentativas, key=lambda x: x[0])
+    return p, av
+
+
 def montar_das_academias(academias, times, jogadores, correcoes=None, semente=None):
     """Cada time da base do jogo fica com o elenco da academia do site de MESMO NOME (o time da base no site tem o
     nome do jogo). Formação e titulares pelo maior overall, como no sorteio; a escalação do site, quando os donos
@@ -273,7 +305,7 @@ def montar_das_academias(academias, times, jogadores, correcoes=None, semente=No
         avisos += [f"{a.get('academia')}: {x}" for x in av]
         if len(pool) < 11:
             raise ErroElenco(f"{a.get('academia')} ({nome}): só {len(pool)} jogador(es) no jogo — precisa de 11.")
-        p, av = sortear(pool, [(tid, nome)], semente, por_time_max=MAXIMO)
+        p, av = melhor_formacao(pool, tid, nome, semente)
         avisos += [f"{a.get('academia')}: {x}" for x in av]
         for t in p["times"]:
             t["academia"] = a.get("academia")
