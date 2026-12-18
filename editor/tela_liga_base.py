@@ -126,7 +126,8 @@ class TelaLigaBase(tk.Toplevel):
         self.lbl_resumo.config(text=(
             f"{n} jogadores em {len(self.plano['times'])} times · {len(self.plano['fora'])} de fora · "
             f"{tipos['entra']} entram nos times da base · {tipos['veterano']} sem clube do site vão para os "
-            f"veteranos · {tipos['jogo']} jogadores só do jogo vão para Colômbia/Chile"))
+            f"veteranos · {tipos['jogo']} jogadores só do jogo vão para Colômbia/Chile"
+            + (f" · {tipos['clube']} voltam/sobem para o clube no site" if tipos['clube'] else "")))
         avisos = list(self.avisos)
         if self.plano["fora"]:
             avisos.append("De fora: " + ", ".join(f"{j['nome']} ({j['overall']})" for j in self.plano["fora"]))

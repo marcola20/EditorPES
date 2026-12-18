@@ -24,6 +24,12 @@ def normalizar(texto):
     return "".join(c for c in t if not unicodedata.combining(c))
 
 
+
+def _time_no_jogo(j):
+    """Time onde o jogador do site joga agora: o clube dele ou, no sobe e desce das academias, onde foi cedido
+    (o time da base para quem desceu, o clube do sócio para quem subiu)."""
+    return j.get("cedidoPara") or j.get("teamName")
+
 class Sessao:
     def __init__(self, cfg):
         self.cfg = cfg
@@ -642,8 +648,13 @@ class Sessao:
         nome_site = {tid: nome for nome, tid in times.items()}
         avisos, desconhecidos = [], {}
         quer, sem_time, quem = {}, set(), {}   # pid -> tid no site; pids sem time no site; pid -> nome no site
+        na_base = set()   # desceram do clube para a base (sobe e desce): quem põe no time da base é a "Liga de base…"
         for j in lista:
-            time, pid = j.get("teamName"), j.get("pesId")
+            if j.get("cedidoBase"):
+                if j.get("pesId") is not None:
+                    na_base.add(correcoes.get(j["pesId"], j["pesId"]))
+                continue
+            time, pid = _time_no_jogo(j), j.get("pesId")
             if time and time not in times:
                 desconhecidos[time] = desconhecidos.get(time, 0) + 1
                 continue
@@ -700,7 +711,7 @@ class Sessao:
                     na_posicao[chave] = na_posicao.get(chave, 0) + 1
         for tid in times.values():
             for pid, _ in self.elencos.get(tid, []):
-                if pid in quer:
+                if pid in quer or pid in na_base:
                     continue
                 if pid in sem_time:
                     if pid in ja:
@@ -804,15 +815,22 @@ class Sessao:
 
     def _movimentos_base(self, plano, lista, aposentados, correcoes):
         aposentados_ids = {a.get("playerId") for a in aposentados}
-        sem_clube = set()
+        clubes = self._clubes_dos_times_do_site(lista)
+        sem_clube, clube_site = set(), {}
         for j in lista:
             pid = correcoes.get(j.get("pesId"), j.get("pesId"))
-            if not j.get("teamName") and j.get("playerId") not in aposentados_ids and pid is not None:
+            if pid is None:
+                continue
+            time = _time_no_jogo(j)
+            if not time and j.get("playerId") not in aposentados_ids:
                 sem_clube.add(pid)
+            elif time and not j.get("cedidoBase") and clubes.get(time) is not None:
+                clube_site[pid] = clubes[time]
         ligas = self.ligas_do_save()
         pids_site = {correcoes.get(j.get("pesId"), j.get("pesId")) for j in lista if j.get("pesId") is not None}
         return lb.planejar_movimentos(plano, self.elencos, self.times_do, self.selecoes,
-                                      self.times_veteranos(), ligas["colombia"], ligas["chile"], sem_clube, pids_site)
+                                      self.times_veteranos(), ligas["colombia"], ligas["chile"], sem_clube, pids_site,
+                                      clube_site)
 
     def aplicar_liga_base(self, plano, movimentos):
         """Deixa pendente (vai para o save em "Gravar alterações"). Antes monta numa cópia em memória e confere

@@ -99,7 +99,7 @@ def candidatos(lista_site, aposentados, jogadores, correcoes=None):
     fora = {a.get("playerId") for a in aposentados or []}
     out, avisos = [], []
     for j in lista_site:
-        if j.get("teamName") or j.get("playerId") in fora:
+        if j.get("teamName") or j.get("cedidoPara") or j.get("playerId") in fora:   # cedido: sobe e desce das academias
             continue
         idade, pos_site = j.get("age"), j.get("positionId")
         if idade is None or pos_site not in SITE_POS:
@@ -321,13 +321,16 @@ def montar_das_academias(academias, times, jogadores, correcoes=None, semente=No
 # ------------------------------------------------------------------ movimentos
 
 def planejar_movimentos(plano, elencos, times_do, selecoes, veteranos, colombia, chile, sem_clube_site,
-                        pids_site=None):
+                        pids_site=None, clube_site=None):
     """Transferências para deixar cada time da base só com os sorteados.
 
     elencos = tid -> [(pid, camisa)]; times_do = pid -> [tids]; sem_clube_site = pids do PES dos sem clube do
     site; pids_site = pids do PES de TODOS os jogadores do site (quem não está aqui é "só do jogo").
     Devolve (movimentos, avisos); movimento = {pid, destino, tipo} com tipo "entra" (para a base), "veterano"
     (sem clube do site saindo da base) ou "jogo" (só do jogo, para Colômbia/Chile).
+
+    clube_site = pid -> tid do clube do jogo onde ele joga pelo site: quem sai da base e tem clube no site (voltou
+    do sobe e desce, ou subiu da academia) vai para ele (tipo "clube").
 
     Os times dos veteranos são para os sem clube do site: eles entram até lotar, e quem é só do jogo SAI de lá
     (para Colômbia/Chile) até o time voltar a QUASE_CHEIO — sobra vaga para os próximos dispensados."""
@@ -354,10 +357,15 @@ def planejar_movimentos(plano, elencos, times_do, selecoes, veteranos, colombia,
         livres = [t for t in lista if t in tamanho and tamanho[t] < limite]
         return min(livres, key=lambda t: (tamanho[t], lista.index(t)), default=None)
 
+    clube_site = clube_site or {}
     sai_veterano, sai_jogo = [], []
     for tid, pids in base.items():
         for pid, _ in elencos.get(tid, []):
             if pid in vai_para_base:
+                continue
+            if clube_site.get(pid) is not None and clube_site[pid] not in base:   # tem clube no site: vai para ele
+                movimentos.append({"pid": pid, "destino": clube_site[pid], "tipo": "clube"})
+                ida(pid, clube_site[pid])
                 continue
             (sai_veterano if pid in sem_clube_site else sai_jogo).append(pid)
     for pid in sai_veterano:                        # sem clube do site: times dos veteranos (até lotar)
