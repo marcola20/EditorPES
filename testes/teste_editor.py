@@ -234,6 +234,7 @@ def teste_gravacao(s_real):
         teste_transferencias_site(cfg)
         teste_escalacoes(cfg)
         teste_liga_base(cfg)
+        teste_liga_base_academias(cfg)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -400,6 +401,62 @@ def teste_liga_base(cfg):
     confere(os.path.exists(cfg.liga_base) and len(json.load(open(cfg.liga_base, encoding="utf-8"))["times"]) == 10,
             "sorteio guardado em liga_base.json")
 
+
+
+def teste_liga_base_academias(cfg):
+    """Liga de base pelas academias do site: cada time da base fica com o elenco da academia de mesmo nome."""
+    print("liga de base pelas academias do site")
+    from editor import liga_base as lb
+    from editor.elencos import abrir_elencos
+    from editor.formato import POSICOES
+    s = Sessao(cfg)
+    s.carregar()
+    base = s.times_base()
+    site_pos = {v: k for k, v in lb.SITE_POS.items()}
+    intocaveis = s.times_intocaveis()
+    rnd = random.Random(11)
+    pool = [p for p, j in s.jogadores.items() if j.idade <= 27 and j.pos < len(POSICOES)
+            and p in s.times_do and not any(t in intocaveis for t in s.times_do[p])]
+    rnd.shuffle(pool)
+    por_pos = {}
+    for p in pool:
+        por_pos.setdefault(POSICOES[s.jogadores[p].pos], []).append(p)
+    # 10 academias de 16: 2 GK, 5 defesa, 5 meio, 4 ataque (o que o sorteio do site entrega)
+    molde = ["GK", "GK", "CB", "CB", "CB", "LB", "RB", "DMF", "CMF", "CMF", "AMF", "CMF", "CF", "CF", "LWF", "RWF"]
+    academias, lista = [], []
+    for k, tid in enumerate(base):
+        jogs = []
+        for pos in molde:
+            p = por_pos[pos].pop()
+            item = {"playerId": 800000 + len(lista), "pesId": p, "nome": s.jogadores[p].nome,
+                    "positionId": site_pos[pos], "idade": s.jogadores[p].idade,
+                    "overall": arredondar(s.overall(p)), "complemento": False}
+            jogs.append(item)
+            lista.append({"playerId": item["playerId"], "name": item["nome"], "positionId": item["positionId"],
+                          "age": item["idade"], "overall": item["overall"], "teamName": None, "pesId": p})
+        academias.append({"academia": f"Academia {k}", "teamName": s.times[tid], "temEscalacao": k == 0,
+                          "jogadores": jogs})
+    plano, movs, avisos = s.liga_base_das_academias(lista, [], academias, semente=1)
+    certo = all(sorted(j["pid"] for j in t["titulares"] + t["reservas"])
+                == sorted(j["pesId"] for j in next(a for a in academias if a["teamName"] == t["nome"])["jogadores"])
+                for t in plano["times"])
+    confere(len(plano["times"]) == 10 and certo and not plano["fora"],
+            f"10 times, cada um com os 16 da sua academia ({avisos[:3]})")
+    confere(plano["times"][0].get("tem_escalacao_site") and plano["times"][0].get("academia") == "Academia 0",
+            "marca o time com escalação no site")
+    s.aplicar_liga_base(plano, movs)
+    s.gravar()
+    s2 = Sessao(cfg)
+    s2.carregar()
+    el = abrir_elencos(s2.data, s2.offs_elencos)
+    confere(all(el[t["tid"]].ids == [j["pid"] for j in t["titulares"] + t["reservas"]] for t in plano["times"]),
+            "no save: cada time da base com o elenco da academia, titulares na frente")
+    mapa = s2._clubes_dos_times_do_site([])
+    confere(all(mapa.get(s2.times[tid]) == tid for tid in base), "escalação do site acha o time da base pelo nome")
+    nome0 = plano["times"][0]["nome"]
+    da_rodada, _, _ = s2.rodizio_da_rodada(1, pular={nome0})
+    confere(nome0 not in [t["nome"] for t in da_rodada["times"]] and len(da_rodada["times"]) == 9,
+            "time com escalação no site fica fora do rodízio")
 
 
 def teste_escalacoes(cfg):

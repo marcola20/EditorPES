@@ -15,17 +15,24 @@ from .liga_base import SIGLA_PT
 
 
 class TelaLigaBase(tk.Toplevel):
-    def __init__(self, app, lista, aposentados):
+    def __init__(self, app, lista, aposentados, academias=None):
         super().__init__(app)
         self.app, self.s = app, app.sessao
         self.lista, self.aposentados = lista, aposentados
+        # Academias do site com gente: os times da base vêm delas (o sorteio fica como opção).
+        self.academias = academias or []
+        self.modo_academias = any(a.get("jogadores") for a in self.academias)
         self.title("Liga de base")
         self.geometry(f"1000x700+{app.winfo_rootx() + 50}+{app.winfo_rooty() + 30}")
         self.transient(app)
 
         topo = ttk.Frame(self, padding=(14, 10, 14, 4))
         topo.pack(fill="x")
-        ttk.Label(topo, text="Liga de base — Série B do jogo", style="Nome.TLabel").pack(side="left")
+        self.lbl_titulo = ttk.Label(topo, style="Nome.TLabel")
+        self.lbl_titulo.pack(side="left")
+        self.btn_modo = ttk.Button(topo, command=self.trocar_modo)
+        if self.academias:
+            self.btn_modo.pack(side="right")
         self.lbl_resumo = ttk.Label(self, style="Sub.TLabel", padding=(14, 0), wraplength=960, justify="left")
         self.lbl_resumo.pack(anchor="w")
         ttk.Label(self, style="Sub.TLabel", padding=(14, 2), wraplength=960, justify="left", text=(
@@ -62,18 +69,32 @@ class TelaLigaBase(tk.Toplevel):
         ttk.Button(base, text="Fechar", command=self.destroy).pack(side="right")
         self.btn = ttk.Button(base, text="Preparar para gravar", command=self.confirmar)
         self.btn.pack(side="right", padx=8)
-        ttk.Button(base, text="Sortear de novo", command=self.sortear).pack(side="left")
+        self.btn_sortear = ttk.Button(base, text="Sortear de novo", command=self.sortear)
+        self.btn_sortear.pack(side="left")
         ttk.Button(base, text="Enviar o gravado ao site", command=self.enviar_ao_site).pack(side="left", padx=(6, 18))
         ttk.Button(base, text="Abrir todos", command=lambda: self._abrir(True)).pack(side="left", padx=6)
         ttk.Button(base, text="Fechar todos", command=lambda: self._abrir(False)).pack(side="left")
         self.sortear(semente=0)
 
+    def trocar_modo(self):
+        self.modo_academias = not self.modo_academias
+        self.sortear(semente=0)
+
     def sortear(self, semente=None):
         if semente is None:
             semente = random.randrange(1, 10 ** 6)
+        self.lbl_titulo.config(text="Liga de base — elencos das academias do site" if self.modo_academias
+                               else "Liga de base — sorteio com os sem clube do site")
+        self.btn_modo.config(text="Usar o sorteio (sem academias)" if self.modo_academias
+                             else "Usar as academias do site")
+        self.btn_sortear.config(text="Montar de novo" if self.modo_academias else "Sortear de novo")
         try:
-            self.plano, self.movimentos, self.avisos = self.s.sortear_liga_base(self.lista, self.aposentados,
-                                                                              semente)
+            if self.modo_academias:
+                self.plano, self.movimentos, self.avisos = self.s.liga_base_das_academias(
+                    self.lista, self.aposentados, self.academias, semente)
+            else:
+                self.plano, self.movimentos, self.avisos = self.s.sortear_liga_base(self.lista, self.aposentados,
+                                                                                  semente)
         except ErroElenco as e:
             messagebox.showerror("Liga de base", str(e), parent=self)
             self.plano, self.movimentos, self.avisos = None, [], [str(e)]
@@ -87,7 +108,9 @@ class TelaLigaBase(tk.Toplevel):
         for t in self.plano["times"]:
             jog = t["titulares"] + t["reservas"]
             media = sum(j["overall"] for j in t["titulares"]) / 11
-            it = self.tree.insert("", "end", text=t["nome"], open=False, tags=("time",),
+            nome_time = t["nome"] + (f" · {t['academia']}" if t.get("academia") else "") \
+                + (" · escalação do site" if t.get("tem_escalacao_site") else "")
+            it = self.tree.insert("", "end", text=nome_time, open=False, tags=("time",),
                                   values=(t.get("formacao_site") or t["formacao"], f"{len(jog)} jogadores", "", "", f"{media:.1f}",
                                           "média dos titulares"))
             for j in t["titulares"]:

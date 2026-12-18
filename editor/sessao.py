@@ -557,6 +557,11 @@ class Sessao:
             tid, n = max(c.items(), key=lambda x: x[1])
             if n * 2 >= total[time]:
                 mapa[time] = tid
+        # Times da Liga de Base (academias): o time no site tem o nome do jogo; os jogadores são sem clube no site.
+        for tid in self.times_base():
+            nome = self.times.get(tid)
+            if nome and nome not in mapa:
+                mapa[nome] = tid
         return mapa
 
     def camisas_do_jogo(self, lista):
@@ -754,7 +759,7 @@ class Sessao:
         lista = site.ligacoes()
         if lista is None:
             raise ErroSite("O site não tem a lista de jogadores com ID do PES (/api/admin/pes/ligacoes).")
-        return lista, site.aposentados() or []
+        return lista, site.aposentados() or [], site.academias_elencos()
 
     def _correcoes_id(self):
         try:
@@ -784,7 +789,20 @@ class Sessao:
         if len(times) < lb.TIMES_NA_BASE:
             raise ErroElenco(f"A Série B do jogo tem só {len(times)} times na lista do save.")
         plano, av = lb.sortear(pool, times, semente)
-        avisos += av
+        movimentos, av2 = self._movimentos_base(plano, lista, aposentados, correcoes)
+        return plano, movimentos, avisos + av + av2
+
+    def liga_base_das_academias(self, lista, aposentados, academias, semente=None):
+        """Monta os 10 times da base com o elenco das academias do site e planeja as transferências. Não deixa nada
+        pendente. Devolve (plano, movimentos, avisos)."""
+        self.modelos_formacao()   # falha cedo se faltar formação
+        correcoes = self._correcoes_id()
+        times = [(tid, self.times.get(tid, f"Time {tid}")) for tid in self.times_base()]
+        plano, avisos = lb.montar_das_academias(academias, times, self.jogadores, correcoes, semente)
+        movimentos, av = self._movimentos_base(plano, lista, aposentados, correcoes)
+        return plano, movimentos, avisos + av
+
+    def _movimentos_base(self, plano, lista, aposentados, correcoes):
         aposentados_ids = {a.get("playerId") for a in aposentados}
         sem_clube = set()
         for j in lista:
@@ -793,10 +811,8 @@ class Sessao:
                 sem_clube.add(pid)
         ligas = self.ligas_do_save()
         pids_site = {correcoes.get(j.get("pesId"), j.get("pesId")) for j in lista if j.get("pesId") is not None}
-        movimentos, av = lb.planejar_movimentos(plano, self.elencos, self.times_do, self.selecoes,
-                                                self.times_veteranos(), ligas["colombia"], ligas["chile"], sem_clube,
-                                                pids_site)
-        return plano, movimentos, avisos + av
+        return lb.planejar_movimentos(plano, self.elencos, self.times_do, self.selecoes,
+                                      self.times_veteranos(), ligas["colombia"], ligas["chile"], sem_clube, pids_site)
 
     def aplicar_liga_base(self, plano, movimentos):
         """Deixa pendente (vai para o save em "Gravar alterações"). Antes monta numa cópia em memória e confere
@@ -840,11 +856,15 @@ class Sessao:
         """{"N": {"tid": [pids dos 11]}}: o que o rodízio gravou no save em cada rodada da base."""
         return self._ler_json(self.cfg.rodizio_base).get("rodadas", {})
 
-    def rodizio_da_rodada(self, rodada):
-        """(plano da rodada, trocas, já está no save?) — não deixa nada pendente."""
+    def rodizio_da_rodada(self, rodada, pular=()):
+        """(plano da rodada, trocas, já está no save?) — não deixa nada pendente. `pular` = nomes dos times da base
+        que têm escalação no site (os donos da academia escalaram): esses não entram no rodízio."""
         plano = self.plano_base_gravado()
         if not plano:
             raise ErroElenco("Nenhuma liga de base gravada ainda (dados/liga_base.json).")
+        pular = set(pular or ())
+        if pular:
+            plano = dict(plano, times=[t for t in plano["times"] if t.get("nome") not in pular])
         dados = self._ler_json(self.cfg.rodizio_base)
         escolhidas = dados.get("escolhidas", {}).get(str(rodada))   # trocas escolhidas à mão para a rodada
         da_rodada, trocas = lb.rodizio(plano, dados.get("rodadas", {}), rodada, escolhidas=escolhidas)

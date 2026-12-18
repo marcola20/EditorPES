@@ -87,7 +87,9 @@ def main(argv):
     base_muda = False
     if rodada_base:
         try:
-            da_rodada, trocas, igual = s.rodizio_da_rodada(rodada_base)
+            # time da base com escalação no site (os donos da academia escalaram) não entra no rodízio
+            com_site = {x.get("teamName") for x in (dados or {}).get("escalacoes", [])}
+            da_rodada, trocas, igual = s.rodizio_da_rodada(rodada_base, pular=com_site)
             if igual:
                 print(f"Liga de base, rodada {rodada_base}: o jogo já está com os titulares da rodada.")
             else:

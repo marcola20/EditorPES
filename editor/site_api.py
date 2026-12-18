@@ -153,6 +153,14 @@ class Site:
             raise ErroSite(SEM_TOKEN)
         return self._pedir("POST", "/api/admin/pes/escalacoes/vistas", itens)
 
+    def academias_elencos(self):
+        """GET /api/admin/pes/academias-elencos -> [{academia, teamName, temEscalacao, jogadores: [{playerId, pesId,
+        nome, positionId, idade, overall, complemento}]}] ou None (site sem essa rota)."""
+        try:
+            return self._get("/api/admin/pes/academias-elencos")
+        except ErroSite:
+            return None
+
     def escalacoes(self):
         """Só a escalação ATIVA de cada time: [{teamName, formacao, atualizadaEmUtc, titulares: [{codigo, nome,
         posicao, posicaoPes, podemJogar, x, y, playerId, jogador, pesId}], reservas: [{playerId, nome, pesId}]}].

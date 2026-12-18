@@ -167,7 +167,7 @@ def equilibrar_titulares(plano, voltas=50):
         t["soma"] = soma(t)
 
 
-def sortear(pool, times, semente=None):
+def sortear(pool, times, semente=None, por_time_max=POR_TIME_MAX):
     """Monta os times. times = [(tid, nome)]. Devolve (plano, avisos).
 
     plano = {"times": [{tid, nome, formacao, titulares: [jog + papel], reservas: [jog]}], "fora": [jog]}.
@@ -220,7 +220,7 @@ def sortear(pool, times, semente=None):
         restantes.remove(g)
     fora = []
     for j in list(restantes):
-        livres = [t for t in plano if tamanho(t) < POR_TIME_MAX]
+        livres = [t for t in plano if tamanho(t) < por_time_max]
         if not livres:
             fora.append(j)
             continue
@@ -230,8 +230,60 @@ def sortear(pool, times, semente=None):
     for t in plano:   # goleiro reserva antes, depois do melhor para o pior
         t["reservas"].sort(key=lambda j: (j["pos"] != "GK", -j["overall"]))
     if fora:
-        avisos.append(f"{len(fora)} jogador(es) ficaram de fora: os {n} times já estão com {POR_TIME_MAX}.")
+        avisos.append(f"{len(fora)} jogador(es) ficaram de fora: os {n} times já estão com {por_time_max}.")
     return {"times": plano, "fora": fora, "semente": semente}, avisos
+
+
+# ------------------------------------------------------------------ academias do site
+
+def jogadores_da_academia(itens, jogadores, correcoes=None):
+    """Elenco de uma academia (/api/admin/pes/academias-elencos) no formato do sorteio. Devolve (jogadores, avisos)."""
+    correcoes = correcoes or {}
+    out, avisos = [], []
+    for j in itens:
+        pos_site = j.get("positionId")
+        pid = j.get("pesId")
+        pid = correcoes.get(pid, pid)
+        if pos_site not in SITE_POS:
+            avisos.append(f"{j.get('nome')}: posição do site desconhecida — ficou fora.")
+            continue
+        if pid is None or pid not in jogadores:
+            avisos.append(f"{j.get('nome')} ({j.get('idade')}, {j.get('overall')}): "
+                          + ("sem ID do PES no site" if pid is None else f"o ID do PES {pid} não existe no jogo")
+                          + " — ficou fora do time.")
+            continue
+        out.append({"site_id": j.get("playerId"), "nome": j.get("nome"), "pos": SITE_POS[pos_site],
+                    "idade": j.get("idade"), "overall": j.get("overall") or 0, "pid": pid})
+    return out, avisos
+
+
+def montar_das_academias(academias, times, jogadores, correcoes=None, semente=None):
+    """Cada time da base do jogo fica com o elenco da academia do site de MESMO NOME (o time da base no site tem o
+    nome do jogo). Formação e titulares pelo maior overall, como no sorteio; a escalação do site, quando os donos
+    salvaram uma, entra por cima nas Escalações. times = [(tid, nome)]. Devolve (plano, avisos)."""
+    por_nome = {a.get("teamName"): a for a in academias or []}
+    nomes = {n for _, n in times}
+    plano_times, fora, avisos = [], [], []
+    for tid, nome in times:
+        a = por_nome.get(nome)
+        if a is None:
+            avisos.append(f"{nome}: nenhuma academia do site com esse time — o time ficou como está.")
+            continue
+        pool, av = jogadores_da_academia(a.get("jogadores") or [], jogadores, correcoes)
+        avisos += [f"{a.get('academia')}: {x}" for x in av]
+        if len(pool) < 11:
+            raise ErroElenco(f"{a.get('academia')} ({nome}): só {len(pool)} jogador(es) no jogo — precisa de 11.")
+        p, av = sortear(pool, [(tid, nome)], semente, por_time_max=MAXIMO)
+        avisos += [f"{a.get('academia')}: {x}" for x in av]
+        for t in p["times"]:
+            t["academia"] = a.get("academia")
+            t["tem_escalacao_site"] = bool(a.get("temEscalacao"))
+        plano_times += p["times"]
+        fora += p["fora"]
+    sobrando = [a.get("teamName") for a in academias or [] if a.get("teamName") not in nomes]
+    if sobrando:
+        avisos.append("Academias cujo time não está entre os da base no jogo: " + ", ".join(map(str, sobrando)))
+    return {"times": plano_times, "fora": fora, "semente": semente, "academias": True}, avisos
 
 
 # ------------------------------------------------------------------ movimentos
