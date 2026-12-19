@@ -915,7 +915,21 @@ class Sessao:
     def _gravar_plano_base(self):
         plano = dict(self.base_plano, gravado_em=datetime.datetime.now().isoformat(timespec="seconds"))
         plano["times"] = [{k: v for k, v in t.items() if k != "soma"} for t in plano["times"]]
+        self._arquivar_rodizio_se_liga_nova(self.plano_base_gravado(), plano)
         self._gravar_json(self.cfg.liga_base, plano)
+
+    def _arquivar_rodizio_se_liga_nova(self, antigo, novo):
+        """Liga de base nova (2ª edição, elencos das academias): o rodízio da anterior não vale mais. Se menos da
+        metade dos jogadores continua, guarda dados/rodizio_base.json com a data no nome e começa do zero."""
+        if not antigo or not os.path.exists(self.cfg.rodizio_base):
+            return
+        def pids(p):
+            return {j["pid"] for t in p["times"] for j in t.get("titulares", []) + t.get("reservas", [])}
+        velhos, novos = pids(antigo), pids(novo)
+        if novos and len(velhos & novos) * 2 >= len(novos):
+            return   # mesma liga, só trocas de elenco
+        base, ext = os.path.splitext(self.cfg.rodizio_base)
+        os.replace(self.cfg.rodizio_base, f"{base}_{datetime.datetime.now():%Y%m%d_%H%M%S}{ext}")
 
     def aplicar_transferencias_do_site(self, movimentos):
         """Deixa os movimentos pendentes (vão para o save ao gravar). Antes confere numa cópia em memória que todos
